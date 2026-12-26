@@ -27,7 +27,10 @@ export type TurnResult = { draft: Draft | null; failedTries: number; language: L
 export function connect(url: string) {
   // Supabase signs its own certificate, so we have to say which one to trust.
   const ca = readFileSync(new URL('../db/prod-ca-2021.crt', import.meta.url), 'utf8')
-  return new pg.Pool({ connectionString: url, ssl: { ca }, max: 5 })
+  const pool = new pg.Pool({ connectionString: url, ssl: { ca }, max: 5 })
+  // Without a listener, one dropped idle connection stops the whole server.
+  pool.on('error', error => console.warn(`Lost a database connection: ${error.message}`))
+  return pool
 }
 
 export type Db = ReturnType<typeof createDb>
@@ -120,14 +123,23 @@ export function createDb(pool: pg.Pool) {
     })
   }
 
-  async function getPendingWrites(): Promise<{ saved: SavedWrite; tmsKey: string | null }[]> {
+  // Leaves out writes from the last two minutes, which may still be on their way,
+  // and old plans: resending "morning" after the customer moved to "evening" would undo it.
+  async function getPendingWrites(): Promise<{ saved: SavedWrite; chatId: string; tmsKey: string | null }[]> {
     const { rows } = await pool.query(
-      `select key, action, body, awb, tms_key
+      `select key, action, body, chat_id, awb, tms_key
        from writes join chats on chats.id = chat_id join ndrs on ndrs.id = chats.ndr_id
-       where writes.state = 'pending' order by writes.created_at`,
+       where writes.state = 'pending' and created_at < now() - interval '2 minutes'
+         and not exists (
+           select 1 from writes newer
+           where newer.chat_id = writes.chat_id and newer.created_at > writes.created_at
+             and newer.action in (writes.action, 'rto', 'opt-out')
+         )
+       order by created_at`,
     )
-    return rows.map(({ key, awb, action, body, tms_key }) => ({
+    return rows.map(({ key, awb, action, body, chat_id, tms_key }) => ({
       saved: { key, awb, write: { action, body } },
+      chatId: chat_id,
       tmsKey: tms_key,
     }))
   }

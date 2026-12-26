@@ -131,3 +131,13 @@ Asking for the list also added a slow call in front of the first message. On a b
 Now we stay on one model that works, and look at the list only when Google refuses it. The next question was where to remember the switch. In memory it's gone after a restart. The server can't change its own env settings, and Render's free plan wipes files. So it's one row in the database.
 
 One more trap: Google also refuses us when we hit the free limit, and that passes. If we saved the switch then, one busy minute would leave us on an older model for good. So "busy" uses another model for that message only, and only "gone" (a 404) changes what we saved.
+
+## 10. Finishing a booking we never got an answer for
+
+Status: built
+
+Sometimes the TMS stays down through all six tries. The customer has said yes, and we can't tell if the booking was saved. So we say "we have noted this", keep the booking as pending in our database, and a job looks for pending ones every minute. It resends them with the key they already had, so one that did arrive isn't booked twice.
+
+That looked finished until we played it through with a customer who changes their mind. Monday morning is pending. They move to Monday evening, and that one goes through. A minute later the job finds the old morning booking and sends it. If the TMS never got it the first time, the parcel is back on the morning, and nobody asked for that.
+
+The key can't help here, because these really are two different bookings. So the job only sends the newest plan of a chat. It also checks the clock first, for the same reason as in number 8: a booking for this morning is useless in the evening, and the TMS would accept it.

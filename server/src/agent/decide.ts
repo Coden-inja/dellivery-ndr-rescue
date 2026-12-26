@@ -123,7 +123,7 @@ function ask(draft: Draft, now: number): Decision {
   return { draft, failedTries: 0, say: findQuestion(draft, now) }
 }
 
-function findQuestion(draft: Draft, now: number): Say {
+export function findQuestion(draft: Draft, now: number): Say {
   if (draft.fix === 'address') {
     const missing = findMissingParts(draft.address ?? {})
     if (missing.length > 0) return { goal: 'ask address', missing, isPincodeUnserved: false }

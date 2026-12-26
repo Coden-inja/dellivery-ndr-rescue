@@ -19,6 +19,9 @@ const ndr: Ndr = {
 const booked: TurnResult = { draft: null, failedTries: 0, language: 'hinglish', needsDesk: false }
 const visit = { action: 'reattempt', body: { date: '2026-12-28', slot: 'morning' } } as const
 
+const makeOlder = (key: string) =>
+  pool.query("update writes set created_at = created_at - interval '5 minutes' where key = $1", [key])
+
 before(async () => {
   await pool.query('drop schema if exists db_test cascade')
   await pool.query('create schema db_test')
@@ -34,7 +37,9 @@ test('saves a turn, finds the unsent booking, and marks the chat booked', async 
   const id = await db.openChat(ndr, 'grader key', 'en')
   const saved = prepareWrite('A1', visit)
   await db.saveTurn(id, 'haan', booked, saved)
-  assert.deepEqual(await db.getPendingWrites(), [{ saved, tmsKey: 'grader key' }])
+  assert.deepEqual(await db.getPendingWrites(), []) // it may still be on its way
+  await makeOlder(saved.key)
+  assert.deepEqual(await db.getPendingWrites(), [{ saved, chatId: id, tmsKey: 'grader key' }])
 
   await db.setWriteState(saved, 'done')
   const chat = await db.getChat(id)
@@ -50,6 +55,17 @@ test('keeps nothing when one part of the turn fails', async () => {
   const draft = { fix: 'visit' } as const
   await assert.rejects(db.saveTurn(id, 'again', { ...booked, draft }, saved)) // the key is already used
   assert.equal((await db.getChat(id))?.draft, null)
+})
+
+test('forgets an unsent morning once the customer moved to evening', async () => {
+  const id = await db.openChat(ndr, null, 'en')
+  const morning = prepareWrite('A1', visit)
+  const evening = prepareWrite('A1', { action: 'reattempt', body: { date: '2026-12-28', slot: 'evening' } })
+  await db.saveTurn(id, 'haan', booked, morning)
+  await makeOlder(morning.key)
+  assert.ok((await db.getPendingWrites()).some(row => row.saved.key === morning.key))
+  await db.saveTurn(id, 'haan', booked, evening)
+  assert.ok(!(await db.getPendingWrites()).some(row => row.saved.key === morning.key))
 })
 
 test('STOP covers the phone for our own chats, but only one chat for a grader', async () => {

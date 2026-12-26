@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { StoredChat } from '../src/db.ts'
 import type { Ndr } from '../src/tms/types.ts'
 import type { SavedWrite } from '../src/tms/writes.ts'
@@ -20,7 +21,7 @@ export function createMemoryDb(now: () => number) {
     writes,
     addMessage,
     openChat: async (ndr: Ndr, tmsKey: string | null, language: StoredChat['language']) => {
-      const id = `chat-${chats.size + 1}`
+      const id = randomUUID()
       chats.set(id, {
         id, tmsKey, language, draft: null, failedTries: 0, outcome: null, handledBy: 'agent', needsDesk: false,
         lastMessageAt: null, awb: ndr.awb, brand: ndr.brand, reasonCode: ndr.reason_code,
@@ -55,6 +56,10 @@ export function createMemoryDb(now: () => number) {
     markForDesk: async (chatId: string) => {
       chats.get(chatId)!.needsDesk = true
     },
+    getPendingWrites: async () =>
+      writes
+        .filter(row => row.state === 'pending')
+        .map(({ saved, chatId }) => ({ saved, chatId, tmsKey: chats.get(chatId)!.tmsKey })),
     setWriteState: async (saved: SavedWrite, state: 'done' | 'rejected') => {
       const row = writes.find(row => row.saved.key === saved.key)!
       row.state = state

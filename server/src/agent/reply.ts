@@ -1,7 +1,7 @@
 import type { AddressParts } from '../address.ts'
 import { findOpenDays } from '../dates.ts'
-import type { Ndr, Slot } from '../tms/types.ts'
-import type { Decision, Draft, Say } from './decide.ts'
+import type { Ndr, Slot, Write } from '../tms/types.ts'
+import { findQuestion, type Chat, type Decision, type Draft, type Say } from './decide.ts'
 import type { AskLlm } from './gemini.ts'
 import { ADDRESS_PART_NAMES, SENTENCES, SLOT_NAMES, type SentenceName } from './sentences.ts'
 import type { Language } from './understand.ts'
@@ -43,6 +43,14 @@ export function writeOpening(ndr: Ndr, language: Language, now: number) {
   const facts = collectFacts({ draft: null, failedTries: 0, say }, language)
   const firstName = ndr.customer.name.split(' ')[0]!
   return fillIn(joinSentences(names, language), { ...facts, NAME: firstName, BRAND: ndr.brand })
+}
+
+// For a write that went through after we had to say "we have noted this".
+export function writeLateNews(write: Write, chat: Chat & { language: Language }, now: number, paymentLink: string | null) {
+  const say: Say = chat.draft ? findQuestion(chat.draft, now) : { goal: 'all done' }
+  const decision: Decision = { draft: chat.draft, failedTries: chat.failedTries, write, say }
+  const facts = collectFacts(decision, chat.language, paymentLink)
+  return fillIn(joinSentences(pickSentences(decision, paymentLink), chat.language), facts)
 }
 
 function pickFirstQuestion(reasonCode: string, now: number): Say {

@@ -6,6 +6,7 @@ import { guessLanguage, readYesOrNo } from '../src/agent/quick.ts'
 import type { Understanding } from '../src/agent/understand.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
+import { finishWrites } from '../src/unfinished.ts'
 import { createTestClock } from './helpers.ts'
 import { createMemoryDb } from './memory-db.ts'
 
@@ -40,7 +41,8 @@ async function openChat({ reason = 'CUSTOMER_NOT_REACHABLE', language = null as 
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
   const agent = createAgent({ db, ask, getTms: () => client, clock })
   const chat = await agent.startChat(awb, tmsKey)
-  return { awb, id: chat!.id, opening: chat!.text, say: (text: string) => agent.handleMessage(chat!.id, text) }
+  const finish = () => finishWrites({ db, getTms: () => client, clock })
+  return { awb, finish, id: chat!.id, opening: chat!.text, say: (text: string) => agent.handleMessage(chat!.id, text) }
 }
 
 test('books a new day from start to end', async () => {
@@ -73,6 +75,28 @@ test('never says booked while the TMS is down', async () => {
   assert.match((await chat.say('haan'))!, /note kar liya/)
   assert.equal(db.writes[0]!.state, 'pending')
   assert.equal(db.chats.get(chat.id)!.needsDesk, true)
+})
+
+test('finishes the booking when the TMS is back, and tells the customer', async () => {
+  const chat = await openChat()
+  await chat.say('kal subah aa jao')
+  tms.trouble.push('500', '500', '500', '500', '500', '500')
+  await chat.say('haan')
+  await chat.finish()
+  await chat.finish()
+  assert.equal(tms.countBookings(chat.awb), 1)
+  assert.match(db.messages.at(-1)!.text, /subah ke liye book hai/)
+})
+
+test('does not send a late booking for a slot that has passed', async () => {
+  const chat = await openChat()
+  await chat.say('kal subah aa jao')
+  tms.trouble.push('500', '500', '500', '500', '500', '500')
+  await chat.say('haan')
+  await clock.sleep(24 * 3_600_000) // Tuesday, 11:30 AM
+  await chat.finish()
+  assert.equal(tms.countBookings(chat.awb), 0)
+  assert.equal(db.writes[0]!.state, 'rejected')
 })
 
 test('fixes an address without showing it to the LLM', async () => {

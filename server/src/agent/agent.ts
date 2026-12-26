@@ -144,7 +144,13 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     }
   }
 
-  return { startChat, handleMessage }
+  // Graders may only write in chats that were started with a TMS key.
+  async function hasEvalChat(id: string) {
+    const chat = await db.getChat(id)
+    return Boolean(chat?.tmsKey)
+  }
+
+  return { startChat, handleMessage, hasEvalChat }
 }
 
 function readTmsLanguage(language: string | null): Language {
