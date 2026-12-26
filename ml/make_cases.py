@@ -63,6 +63,19 @@ PEOPLE = {
     "ta": "ராகுல் பிரியா குமார் செல்வி அப்பா அம்மா அண்ணன்".split(),
 }
 
+DAYS = {
+    "en": "today|tomorrow|day after tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|this weekend|next monday".split("|"),
+    "hinglish": "aaj|kal|parso|somwar|mangalwar|budhwar|guruwar|shukrawar|shanivar|itwar|monday|tuesday|friday|saturday".split("|"),
+    "hi": "आज|कल|परसों|सोमवार|मंगलवार|बुधवार|गुरुवार|शुक्रवार|शनिवार|रविवार".split("|"),
+    "ta": "இன்று|நாளை|நாளைக்கு|நாளை மறுநாள்|திங்கள்|செவ்வாய்|புதன்|வியாழன்|வெள்ளி|சனி|ஞாயிறு".split("|"),
+}
+TIMES = {
+    "en": "morning|afternoon|evening|night|noon|after lunch|before lunch".split("|"),
+    "hinglish": "subah|dopahar|shaam|sham|raat|dopahar ke baad|morning|evening".split("|"),
+    "hi": "सुबह|दोपहर|शाम|रात|दोपहर के बाद".split("|"),
+    "ta": "காலை|மதியம்|மாலை|இரவு|சாயங்காலம்".split("|"),
+}
+
 SENTENCES = {
     "en": """[H {house}], [H {area}], near [L {place}], [P {pin}]|the address is wrong, it is [H {house} {area}] near [L {place}] [P {pin}]|[L {place}]|[H {house}]|[P {pin}]|near [L {place}]|[H {house} {area}]|[H {area}]
 [L opposite {place}], [H {area}]|[L behind {place}] [P {pin}]|its [H {house}] , [H {area}] {city}|[P {pin}] , [L {place}]|I moved, new address [H {house}, {area}] {city} [P {pin}]|landmark is [L {place}]|landmark: [L {place}]|pincode is [P {pin}]|pin [P {pin}]
@@ -95,7 +108,9 @@ bill says {money} not {money2}|can I pay {money} online|{n2} items missing|I ord
 the address is same|same address|address is fine|you have the wrong address|let me send the address|which address do you have?|what address is on it|can I change the pincode|is my pincode wrong|the landmark is wrong|I will share location|same house|I am home all day|I am at home now|not at home|I live alone
 come to my house|come home|leave it at the door|leave it at the gate|keep it with the neighbour|the guard will take it|the lift is broken|I don't want it any more|too late, I bought it from a shop|cheaper in the market|why so late|very bad service|you people are useless|hello|hi|ok|yes|no|thanks|sorry|wait|who is this|is this a bot
 send me a photo|can I open it first|is it fragile|return it|please return the parcel|I want to talk to someone|talk to a human|evening works|morning is fine|any time|tomorrow|day after|next week|sunday|monday after lunch|on saturday between {hour} and {hour2}|I sleep till {hour}
-the {place} is closed today|I went to {place} to buy it|{place} sells it for {money}|met him near the door|the road is blocked|traffic is bad today|it is raining here|power cut here|I am in a meeting|driving, talk later|in the train|flight at {hour}""",
+the {place} is closed today|I went to {place} to buy it|{place} sells it for {money}|met him near the door|the road is blocked|traffic is bad today|it is raining here|power cut here|I am in a meeting|driving, talk later|in the train|flight at {hour}
+{weekday}|{weekday} {time}|{weekday} {time} please|come {weekday} {time}|yes {weekday} {time} is good|not {weekday}, {weekday2}|{weekday} I am out, {weekday2} at home|send it {weekday} in the {time}|{weekday} after {hour}|I still want it, send it {weekday}|deliver it {weekday} {time}|after {place} I am free|pick up from {place} at {hour}
+my phone was off|my phone was switched off|I missed the call|I could not pick up|I was asleep|stop messaging me|stop calling|do not disturb me|you are all idiots|what nonsense is this|this is a joke|worst company|I will complain|are you mad|leave me alone|why do you keep asking|I already told you|he shouted at me|somebody took it|everybody was home""",
     "hinglish": """{place} gaya hu|{place} me hu abhi|{place} pe hu, baad me aana|kal {place} jana hai|{place} se {hour} baje aaunga|{place} me kaam karta hu|baccha {place} me hai|{person} {place} gaye hai|abhi {city} me hu|{city} se {day} ko aaunga|gaon gaya hu {day} tak|bahar hu {day2} din|shaadi hai {city} me
 {day}|{day} ko|{day} ko aao|{day} nahi {day2} ko|{day2} theek rahega|{day} december ko subah|{hour} baje|{hour} baje aana|{hour} baje ke baad|{hour} baje se pehle|{hour} se {hour2} ke beech|sham {hour} baje|subah {hour} baje tak|saade {hour} baje|{hour} baje so ke uthta hu|duty {hour} baje khatam hoti hai
 {person} ko de dena|{person} le lega|main {person} bol raha hu|{person} kaun hai|galat number|{phone} pe phone karo|naya number {phone}|{phone}|order {order}|order {order} kaha hai|{order} ka kya hua|otp {n}|otp {n} aaya|{money} dene hai na|{money} cash hai mere paas|{money} upi kar diya|paise wapas karo {money}
@@ -103,13 +118,19 @@ the {place} is closed today|I went to {place} to buy it|{place} sells it for {mo
 address same hai|wahi address hai|pata theek hai|galat address dala hai|address bhejta hu|kaunsa address hai|address kya likha hai|pincode galat hai kya|landmark galat hai|location bhej du|wahi ghar hai|ghar pe hu|ghar pe hi hu aaj|ghar pe koi nahi|main akela rehta hu|ghar aa jao
 darwaze pe rakh do|gate pe chhod do|padosi ko de do|guard le lega|lift kharab hai|nahi chahiye ab|dukaan se le liya|bazaar me sasta hai|itna late kyu|bekar service hai|kya bakwas hai|namaste|haan|ji|nahi|theek hai|ok bhai|accha|ruko|kaun|bot ho kya
 photo bhejo|khol ke dekh sakta hu|wapas kar do|parcel wapas bhej do|kisi se baat karao|insaan se baat karni hai|shaam ko|subah aana|kabhi bhi|kal|parso|agle hafte|itwar ko|somwar ko dopahar ke baad|shanivar ko {hour} baje|kal nahi parso
-{place} band hai aaj|{place} se kharid liya|{place} me {money} ka mil raha hai|raasta band hai|traffic bahut hai|baarish ho rahi hai|light nahi hai|meeting me hu|gaadi chala raha hu|train me hu|{hour} baje ki train hai|puja hai ghar me|mehman aaye hai ghar pe|tabiyat kharab hai|so raha tha""",
+{place} band hai aaj|{place} se kharid liya|{place} me {money} ka mil raha hai|raasta band hai|traffic bahut hai|baarish ho rahi hai|light nahi hai|meeting me hu|gaadi chala raha hu|train me hu|{hour} baje ki train hai|puja hai ghar me|mehman aaye hai ghar pe|tabiyat kharab hai|so raha tha
+{weekday}|{weekday} {time}|{weekday} {time} ko|{weekday} {time} ko aana|{weekday} {time} ko bhej do|haan {weekday} {time} theek hai|{weekday} nahi {weekday2}|{weekday} bahar hu, {weekday2} ghar pe|{weekday} {time} me aa jana bhai|{weekday} {hour} baje ke baad|chahiye mujhe, {weekday} bhej do|{place} ke baad free hu|{place} khatam hone ke baad
+phone band tha|phone switch off tha|call miss ho gaya|call nahi utha paya|bhaiya phone silent pe tha|baar baar call mat karo|message mat karo|pareshan mat karo|dimag kharab mat karo|pagal samjha hai kya|tum log chor ho|ghatiya company|complaint karunga|mazaak hai kya|time barbaad mat karo|kitni baar bolu|pehle hi bata diya|kyu puch rahe ho baar baar""",
     "hi": """{place} गया हूँ|अभी {place} में हूँ|{place} से {hour} बजे आऊँगा|{person} {place} गए हैं|अभी {city} में हूँ|{day} तक बाहर हूँ|{day}|{day} को|{day} को आओ|{day} नहीं {day2} को|{hour} बजे|{hour} बजे आना|{hour} बजे के बाद|{hour} से {hour2} के बीच|सुबह {hour} बजे|{person} को दे देना|मैं {person} बोल रहा हूँ
 {phone} पर फोन करो|{phone}|ऑर्डर {order}|ऑर्डर {order} कहाँ है|ओटीपी {n}|{money} देने हैं|{money} दे दिए|{money} नहीं {money2}|{n2} दिन हो गए|साइज़ {n2} चाहिए|कोई नहीं आया|किसी ने फोन नहीं किया|वही पता है|पता ठीक है|पता भेजता हूँ|पिनकोड गलत है क्या|घर पर हूँ|घर पर कोई नहीं
-गेट पर रख दो|पड़ोसी को दे दो|नहीं चाहिए|दुकान से ले लिया|नमस्ते|हाँ|जी|नहीं|ठीक है|कौन|वापस कर दो|किसी से बात कराओ|शाम को|कल|परसों|रविवार को|{place} बंद है आज|रास्ता बंद है|बारिश हो रही है|ट्रेन में हूँ|तबीयत खराब है""",
+गेट पर रख दो|पड़ोसी को दे दो|नहीं चाहिए|दुकान से ले लिया|नमस्ते|हाँ|जी|नहीं|ठीक है|कौन|वापस कर दो|किसी से बात कराओ|शाम को|कल|परसों|रविवार को|{place} बंद है आज|रास्ता बंद है|बारिश हो रही है|ट्रेन में हूँ|तबीयत खराब है
+{weekday}|{weekday} {time}|{weekday} {time} को|{weekday} {time} को आना|{weekday} {time} को भेजिए|हाँ, {weekday} {time} ठीक है|{weekday} नहीं, {weekday2}|{weekday} बाहर हूँ|मुझे चाहिए, {weekday} भेज दो|{weekday} {hour} बजे के बाद|{place} के बाद खाली हूँ|{place} में था
+फ़ोन बंद था|फ़ोन साइलेंट पर था|फ़ोन नहीं उठा पाया|कॉल मिस हो गई|माफ़ करना|परेशान मत करना|बार बार फ़ोन मत करो|मैसेज मत करो|बेकार कंपनी है|शिकायत करूँगा|दिमाग मत खाओ|पागल हो क्या|मज़ाक है क्या|कितनी बार बताऊँ|दुकान बंद करके आऊँगा""",
     "ta": """{place} போயிருக்கேன்|இப்போ {place} இருக்கேன்|{person} {place} போயிருக்காங்க|இப்போ {city} இருக்கேன்|{day} வரை ஊரில் இல்லை|{day}|{day} வாங்க|{day} இல்லை {day2}|{hour} மணிக்கு|{hour} மணிக்கு வாங்க|{hour} மணிக்கு பிறகு|{hour} முதல் {hour2} வரை|காலை {hour} மணி|{person} கிட்ட கொடுங்க|நான் {person} பேசுறேன்
 {phone} கூப்பிடுங்க|{phone}|ஆர்டர் {order}|ஆர்டர் {order} எங்கே|ஓடிபி {n}|{money} கொடுக்கணுமா|{money} கொடுத்துட்டேன்|{n2} நாள் ஆச்சு|சைஸ் {n2} வேணும்|யாரும் வரல|யாரும் கூப்பிடல|அதே முகவரி|முகவரி அனுப்புறேன்|வீட்டில் இருக்கேன்|வீட்டில் யாரும் இல்லை|வாசலில் வைங்க
-வேண்டாம்|கடையில் வாங்கிட்டேன்|வணக்கம்|ஆமா|சரி|இல்லை|யார்|திருப்பி அனுப்புங்க|மாலை|நாளை|நாளை மறுநாள்|ஞாயிறு|{place} இன்று மூடியிருக்கு|மழை பெய்யுது|ரயிலில் இருக்கேன்|உடம்பு சரியில்லை""",
+வேண்டாம்|கடையில் வாங்கிட்டேன்|வணக்கம்|ஆமா|சரி|இல்லை|யார்|திருப்பி அனுப்புங்க|மாலை|நாளை|நாளை மறுநாள்|ஞாயிறு|{place} இன்று மூடியிருக்கு|மழை பெய்யுது|ரயிலில் இருக்கேன்|உடம்பு சரியில்லை
+{weekday}|{weekday} {time}|{weekday} {time} வாங்க|{weekday} {time} அனுப்புங்க|{weekday} {time} வரலாம்|ஆமா, {weekday} {time} சரி|{weekday} வேண்டாம், {weekday2}|{weekday} வெளியே இருப்பேன்|எனக்கு வேணும், {weekday} அனுப்புங்க|{weekday} {hour} மணிக்கு பிறகு|{day} தேதி {time}|{day} தேதி அனுப்புங்க|{place} முடிஞ்சு வரேன்
+போன் ஆஃப்ல இருந்தது|போன் எடுக்க முடியல|கால் மிஸ் ஆயிடுச்சு|மன்னிச்சிடுங்க|தொந்தரவு செய்யாதீங்க|திரும்ப திரும்ப கூப்பிடாதீங்க|மெசேஜ் அனுப்பாதீங்க|மோசமான சேவை|புகார் கொடுப்பேன்|பைத்தியமா|எத்தனை தடவை சொல்றது|ஏன் இவ்வளவு லேட்""",
 }
 
 MARK = re.compile(r"\[([HLP]) ([^\]]*)\]")
@@ -142,6 +163,7 @@ def make_words(language):
         "place": make_place_words(PLACES[language], language),
         "city": random.choice(CITIES[language]),
         "person": random.choice(PEOPLE[language]), "person2": random.choice(PEOPLE[language]),
+        "weekday": random.choice(DAYS[language]), "weekday2": random.choice(DAYS[language]), "time": random.choice(TIMES[language]),
         "pin": random.choice([pin, pin, f"{pin[:3]} {pin[3:]}"]),
         "day": random.randint(1, 31), "day2": random.randint(1, 31),
         "hour": random.randint(1, 12), "hour2": random.randint(1, 12),
@@ -173,12 +195,20 @@ def read_marks(marked):
     return {"text": text + marked[end:], "spans": spans}
 
 
+def add_plain_talk(sentence, language):
+    """"Sorry, my phone was off. 12 MG Road." People say two things in one message."""
+    plain = random.choice(split_sentences(PLAIN[language]))
+    both = [sentence, plain] if random.random() < 0.5 else [plain, sentence]
+    return random.choice([". ", ", ", " "]).join(both)
+
+
 def make_cases(sentences_by_language, times):
     cases = []
     for language, sentences in sentences_by_language.items():
         for sentence in split_sentences(sentences):
             for _ in range(times):
-                case = read_marks(make_messy(sentence.format(**make_words(language))))
+                whole = add_plain_talk(sentence, language) if random.random() < 0.3 else sentence
+                case = read_marks(make_messy(whole.format(**make_words(language))))
                 if random.random() < 0.4:
                     case["text"] = case["text"].lower()
                 cases.append(case)

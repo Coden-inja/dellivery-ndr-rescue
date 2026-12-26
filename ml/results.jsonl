@@ -10,3 +10,11 @@
 {"stage": "first cases, round 3", "test": "by_hand.jsonl", "house": 0.44, "landmark": 0.45, "pincode": 0.74, "noticed": "35/35", "false alarms": "14/31"}
 {"stage": "first cases, round 4", "test": "new_sentences.jsonl", "house": 0.17, "landmark": 0.03, "pincode": 0.98, "noticed": "592/601", "false alarms": "106/250"}
 {"stage": "first cases, round 4", "test": "by_hand.jsonl", "house": 0.44, "landmark": 0.38, "pincode": 0.74, "noticed": "35/35", "false alarms": "12/31"}
+{"stage": "second cases, round 1", "test": "new_sentences.jsonl", "house": 0.52, "landmark": 0.27, "pincode": 1.0, "noticed": "599/601", "false alarms": "25/250"}
+{"stage": "second cases, round 1", "test": "by_hand.jsonl", "house": 0.6, "landmark": 0.55, "pincode": 1.0, "noticed": "35/35", "false alarms": "5/31"}
+{"stage": "second cases, round 2", "test": "new_sentences.jsonl", "house": 0.64, "landmark": 0.22, "pincode": 0.97, "noticed": "597/601", "false alarms": "29/250"}
+{"stage": "second cases, round 2", "test": "by_hand.jsonl", "house": 0.69, "landmark": 0.43, "pincode": 1.0, "noticed": "35/35", "false alarms": "4/31"}
+{"stage": "second cases, round 3", "test": "new_sentences.jsonl", "house": 0.67, "landmark": 0.2, "pincode": 0.99, "noticed": "592/601", "false alarms": "13/250"}
+{"stage": "second cases, round 3", "test": "by_hand.jsonl", "house": 0.71, "landmark": 0.54, "pincode": 1.0, "noticed": "34/35", "false alarms": "3/31"}
+{"stage": "second cases, round 4", "test": "new_sentences.jsonl", "house": 0.56, "landmark": 0.22, "pincode": 1.0, "noticed": "596/601", "false alarms": "23/250"}
+{"stage": "second cases, round 4", "test": "by_hand.jsonl", "house": 0.62, "landmark": 0.61, "pincode": 1.0, "noticed": "35/35", "false alarms": "5/31"}
