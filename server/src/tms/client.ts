@@ -28,7 +28,7 @@ export function createTmsClient(config: TmsConfig) {
   // We read from the last page to the first. New NDRs land at the end, and when
   // one closes, the ones after it move towards page 1. Reading forwards would
   // miss some. Reading backwards can only show one twice.
-  async function readOpenNdrs(onPage: (ndrs: Ndr[]) => Promise<void>) {
+  async function readOpenNdrs(onPage: (ndrs: Ndr[]) => Promise<'next page' | 'stop'>) {
     const seen = new Set<string>()
     const firstPage = await getOpenPage(1)
     const lastPageNumber = Math.ceil(firstPage.total / firstPage.per_page)
@@ -37,7 +37,7 @@ export function createTmsClient(config: TmsConfig) {
       const page = await getOpenPage(number)
       const unseen = page.data.filter(ndr => !seen.has(ndr.ndr_id))
       unseen.forEach(ndr => seen.add(ndr.ndr_id))
-      await onPage(unseen)
+      if ((await onPage(unseen)) === 'stop') return
     }
   }
 

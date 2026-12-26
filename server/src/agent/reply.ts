@@ -53,7 +53,7 @@ export function writeLateNews(write: Write, chat: Chat & { language: Language },
   return fillIn(joinSentences(pickSentences(decision, paymentLink), chat.language), facts)
 }
 
-function pickFirstQuestion(reasonCode: string, now: number): Say {
+export function pickFirstQuestion(reasonCode: string, now: number): Say {
   switch (reasonCode) {
     case 'ADDRESS_ISSUE':
       return { goal: 'ask address', missing: ['line1', 'landmark', 'pincode'], isPincodeUnserved: false }
@@ -170,7 +170,7 @@ function collectFacts({ write, say }: Decision, language: Language, paymentLink?
   return facts
 }
 
-function nameDay(date: string, language: Language) {
+export function nameDay(date: string, language: Language) {
   const format = new Intl.DateTimeFormat(DATE_LOCALES[language], {
     weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC', numberingSystem: 'latn',
   })

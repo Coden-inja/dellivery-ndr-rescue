@@ -4,26 +4,40 @@ import { createApp } from './app.ts'
 import { realClock } from './clock.ts'
 import { connect, createDb } from './db.ts'
 import { createTmsClient, type TmsClient } from './tms/client.ts'
+import { createDeskDb } from './desk-db.ts'
+import { createLogin } from './login.ts'
+import { syncNdrs } from './sync.ts'
 import { finishWrites } from './unfinished.ts'
 
-const FINISH_WRITES_EVERY_MS = 60_000
+const MINUTE_MS = 60_000
 
-const db = createDb(connect(readSetting('DATABASE_URL')))
+const pool = connect(readSetting('DATABASE_URL'))
+const db = createDb(pool)
 const savedModel = await db.getModel().catch(() => undefined)
 const ask = createGemini(readSetting('GEMINI_API_KEY'), savedModel, db.saveModel)
 const getTms = createTmsClients(readSetting('TMS_BASE_URL'), readSetting('TMS_API_KEY'))
 const agent = createAgent({ db, ask, getTms, clock: realClock })
 
-const app = createApp({ agent, hasEvalEndpoints: process.env.EVAL_ENDPOINTS === 'on' })
+const parts = {
+  agent,
+  db,
+  deskDb: createDeskDb(pool),
+  login: createLogin(readSetting('DESK_PASSWORD'), Date.now),
+  tms: getTms(null),
+  clock: realClock,
+}
+const app = createApp(parts, process.env.EVAL_ENDPOINTS === 'on')
 const port = process.env.PORT ?? 3000
 app.listen(port, () => console.log(`Listening on ${port}`))
 
-await finishWritesForever()
+repeat('Finishing writes', 1 * MINUTE_MS, () => finishWrites({ db, getTms, clock: realClock }))
+repeat('Reading new failed deliveries', 5 * MINUTE_MS, () => syncNdrs({ db, tms: getTms(null), startChat: agent.startChat }))
 
-async function finishWritesForever() {
+// Waits for the job to end before it counts the minutes, so a slow one never overlaps itself.
+async function repeat(name: string, pauseMs: number, job: () => Promise<void>) {
   while (true) {
-    await finishWrites({ db, getTms, clock: realClock }).catch(error => console.warn(`Could not finish writes: ${error}`))
-    await realClock.sleep(FINISH_WRITES_EVERY_MS)
+    await job().catch(error => console.warn(`${name} failed: ${error}`))
+    await realClock.sleep(pauseMs)
   }
 }
 

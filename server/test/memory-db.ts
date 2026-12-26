@@ -9,10 +9,14 @@ export function createMemoryDb(now: () => number) {
   const messages: { chatId: string; sender: string; text: string }[] = []
   const writes: { saved: SavedWrite; chatId: string; state: string }[] = []
   const stoppedPhones = new Set<string>()
+  const knownNdrs = new Set<string>()
+  let backlogLoaded = false
 
   async function addMessage(chatId: string, sender: string, text: string) {
     messages.push({ chatId, sender, text })
-    chats.get(chatId)!.lastMessageAt = new Date(now())
+    const chat = chats.get(chatId)!
+    chat.lastMessageAt = new Date(now())
+    if (sender === 'customer') chat.hasCustomerWritten = true
   }
 
   return {
@@ -21,13 +25,24 @@ export function createMemoryDb(now: () => number) {
     writes,
     addMessage,
     openChat: async (ndr: Ndr, tmsKey: string | null, language: StoredChat['language']) => {
+      const existing = [...chats.values()].find(chat => chat.awb === ndr.awb && tmsKey === null)
+      if (existing) return { id: existing.id, isNew: false }
       const id = randomUUID()
       chats.set(id, {
         id, tmsKey, language, draft: null, failedTries: 0, outcome: null, handledBy: 'agent', needsDesk: false,
-        lastMessageAt: null, awb: ndr.awb, brand: ndr.brand, reasonCode: ndr.reason_code,
+        lastMessageAt: null, hasCustomerWritten: false, awb: ndr.awb, brand: ndr.brand, reasonCode: ndr.reason_code,
         customerName: ndr.customer.name, phone: ndr.customer.phone, address: ndr.address, codAmount: ndr.cod_amount,
       })
-      return id
+      return { id, isNew: true }
+    },
+    saveNewNdrs: async (ndrs: Ndr[]) => {
+      const added = ndrs.filter(ndr => !knownNdrs.has(ndr.ndr_id))
+      added.forEach(ndr => knownNdrs.add(ndr.ndr_id))
+      return added
+    },
+    isBacklogLoaded: async () => backlogLoaded,
+    markBacklogLoaded: async () => {
+      backlogLoaded = true
     },
     getChat: async (id: string) => structuredClone(chats.get(id)),
     saveTurn: async (

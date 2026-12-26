@@ -42,7 +42,7 @@ async function openChat({ reason = 'CUSTOMER_NOT_REACHABLE', language = null as 
   const agent = createAgent({ db, ask, getTms: () => client, clock })
   const chat = await agent.startChat(awb, tmsKey)
   const finish = () => finishWrites({ db, getTms: () => client, clock })
-  return { awb, finish, id: chat!.id, opening: chat!.text, say: (text: string) => agent.handleMessage(chat!.id, text) }
+  return { awb, finish, id: chat!.id, opening: chat!.messages[0]!, say: (text: string) => agent.handleMessage(chat!.id, text) }
 }
 
 test('books a new day from start to end', async () => {

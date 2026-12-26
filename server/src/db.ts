@@ -12,6 +12,7 @@ export type StoredChat = Chat & {
   handledBy: 'agent' | 'desk'
   language: Language
   lastMessageAt: Date | null
+  hasCustomerWritten: boolean
   awb: string
   tmsKey: string | null
   brand: string
@@ -36,25 +37,47 @@ export function connect(url: string) {
 export type Db = ReturnType<typeof createDb>
 
 export function createDb(pool: pg.Pool) {
-  // The TMS account key is null for our own parcels.
-  async function openChat(ndr: Ndr, tmsKey: string | null, language: Language): Promise<string> {
-    const { customer } = ndr
-    const saved = await pool.query(
-      `insert into ndrs (ndr_id, awb, tms_key, brand, reason_code, customer_name, phone, language, address, cod_amount, failed_at)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-       on conflict (tms_key, ndr_id) do update set address = excluded.address
-       returning id`,
-      [ndr.ndr_id, ndr.awb, tmsKey, ndr.brand, ndr.reason_code, customer.name, customer.phone,
-        customer.preferred_language, ndr.address, ndr.cod_amount, ndr.attempted_at],
-    )
-    const chat = await pool.query('insert into chats (ndr_id, language) values ($1, $2) returning id', [saved.rows[0].id, language])
-    return chat.rows[0].id
+  // Our own parcel gets one chat, however often someone starts it. Graders may start as many as
+  // they like. The TMS account key is null for our own parcels.
+  async function openChat(ndr: Ndr, tmsKey: string | null, language: Language): Promise<{ id: string; isNew: boolean }> {
+    return inTransaction(async client => {
+      // The update locks the row, so two clicks on "Start chat" wait for each other here.
+      const saved = await client.query(
+        `insert into ndrs (${NDR_COLUMNS}) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+         on conflict (tms_key, ndr_id) do update set address = excluded.address
+         returning id`,
+        toRow(ndr, tmsKey),
+      )
+      const ndrId = saved.rows[0].id
+      if (tmsKey === null) {
+        const existing = await client.query('select id from chats where ndr_id = $1', [ndrId])
+        if (existing.rows[0]) return { id: existing.rows[0].id, isNew: false }
+      }
+      const chat = await client.query('insert into chats (ndr_id, language) values ($1, $2) returning id', [ndrId, language])
+      return { id: chat.rows[0].id, isNew: true }
+    })
+  }
+
+  // Returns only the ones we didn't have yet.
+  async function saveNewNdrs(ndrs: Ndr[]): Promise<Ndr[]> {
+    return inTransaction(async client => {
+      const added: Ndr[] = []
+      for (const ndr of ndrs) {
+        const { rowCount } = await client.query(
+          `insert into ndrs (${NDR_COLUMNS}) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11) on conflict do nothing`,
+          toRow(ndr, null),
+        )
+        if (rowCount === 1) added.push(ndr)
+      }
+      return added
+    })
   }
 
   async function getChat(id: string): Promise<StoredChat | undefined> {
     const { rows } = await pool.query(
       `select chats.id, chats.language, draft, failed_tries as "failedTries", outcome, handled_by as "handledBy",
          (select max(sent_at) from messages where chat_id = chats.id) as "lastMessageAt",
+         exists (select 1 from messages where chat_id = chats.id and sender = 'customer') as "hasCustomerWritten",
          awb, tms_key as "tmsKey", brand, reason_code as "reasonCode", customer_name as "customerName",
          phone, address, cod_amount as "codAmount"
        from chats join ndrs on ndrs.id = chats.ndr_id
@@ -149,25 +172,31 @@ export function createDb(pool: pg.Pool) {
     return rowCount === 1
   }
 
-  async function getModel(): Promise<string | undefined> {
-    const { rows } = await pool.query("select value from settings where name = 'gemini_model'")
+  const getModel = () => getSetting('gemini_model')
+  const saveModel = (model: string) => saveSetting('gemini_model', model)
+  const isBacklogLoaded = async () => (await getSetting('backlog_loaded')) === 'yes'
+  const markBacklogLoaded = () => saveSetting('backlog_loaded', 'yes')
+
+  async function getSetting(name: string): Promise<string | undefined> {
+    const { rows } = await pool.query('select value from settings where name = $1', [name])
     return rows[0]?.value
   }
 
-  async function saveModel(model: string) {
+  async function saveSetting(name: string, value: string) {
     await pool.query(
-      `insert into settings (name, value) values ('gemini_model', $1)
+      `insert into settings (name, value) values ($1, $2)
        on conflict (name) do update set value = excluded.value`,
-      [model],
+      [name, value],
     )
   }
 
-  async function inTransaction(work: (client: pg.PoolClient) => Promise<void>) {
+  async function inTransaction<Result>(work: (client: pg.PoolClient) => Promise<Result>) {
     const client = await pool.connect()
     try {
       await client.query('begin')
-      await work(client)
+      const result = await work(client)
       await client.query('commit')
+      return result
     } catch (error) {
       await client.query('rollback')
       throw error
@@ -178,8 +207,19 @@ export function createDb(pool: pg.Pool) {
 
   return {
     openChat, getChat, addMessage, saveTurn, setWriteState, getPendingWrites, markForDesk,
-    isStopped, stopChat, allowChat, getModel, saveModel,
+    isStopped, stopChat, allowChat, getModel, saveModel, saveNewNdrs, isBacklogLoaded, markBacklogLoaded,
   }
+}
+
+const NDR_COLUMNS =
+  'ndr_id, awb, tms_key, brand, reason_code, customer_name, phone, language, address, cod_amount, failed_at'
+
+function toRow(ndr: Ndr, tmsKey: string | null) {
+  const { customer } = ndr
+  return [
+    ndr.ndr_id, ndr.awb, tmsKey, ndr.brand, ndr.reason_code, customer.name, customer.phone,
+    customer.preferred_language, ndr.address, ndr.cod_amount, ndr.attempted_at,
+  ]
 }
 
 function findOutcome(action: string) {

@@ -163,6 +163,15 @@ export const SLOT_NAMES = {
   evening: { en: 'evening', hi: 'शाम', hinglish: 'shaam', ta: 'மாலை' },
 }
 
+export const CHOICE_NAMES = {
+  yes: { en: 'Yes', hi: 'हाँ', hinglish: 'Haan', ta: 'ஆம்' },
+  no: { en: 'No', hi: 'नहीं', hinglish: 'Nahi', ta: 'இல்லை' },
+  reattempt: { en: 'New day', hi: 'नया दिन', hinglish: 'Naya din', ta: 'வேறு நாள்' },
+  address: { en: 'Change address', hi: 'पता बदलें', hinglish: 'Address badlein', ta: 'முகவரி மாற்றம்' },
+  'pay online': { en: 'Pay online', hi: 'ऑनलाइन भुगतान', hinglish: 'Online pay', ta: 'ஆன்லைனில் செலுத்த' },
+  return: { en: 'Cancel', hi: 'कैंसल', hinglish: 'Cancel', ta: 'ரத்து' },
+}
+
 export const ADDRESS_PART_NAMES = {
   line1: { en: 'house number and street', hi: 'मकान नंबर और गली', hinglish: 'ghar ka number aur gali', ta: 'வீட்டு எண் மற்றும் தெரு' },
   landmark: { en: 'a landmark nearby', hi: 'पास की कोई जानी-मानी जगह', hinglish: 'paas ka landmark', ta: 'அருகிலுள்ள அடையாளம்' },

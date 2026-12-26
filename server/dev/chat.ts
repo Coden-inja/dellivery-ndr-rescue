@@ -17,7 +17,7 @@ const ask = createGemini(process.env.GEMINI_API_KEY!, undefined, async () => {})
 const agent = createAgent({ db: createMemoryDb(Date.now), ask, getTms: () => client, clock: realClock })
 
 const chat = await agent.startChat(awb, null)
-console.log(`\nAgent: ${chat!.text}`)
+console.log(`\nAgent: ${chat!.messages[0]}`)
 
 const terminal = createInterface({ input: process.stdin, output: process.stdout, prompt: '\nYou: ' })
 terminal.prompt()

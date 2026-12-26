@@ -3,6 +3,8 @@ import type { AddressInfo } from 'node:net'
 import { after, before, test } from 'node:test'
 import { createAgent } from '../src/agent/agent.ts'
 import { createApp } from '../src/app.ts'
+import type { DeskDb } from '../src/desk-db.ts'
+import { createLogin } from '../src/login.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
 import { createTestClock } from './helpers.ts'
@@ -17,8 +19,17 @@ const agent = createAgent({
   db, clock, getTms: () => client,
   ask: async ({ message }) => (message === 'tomorrow morning' ? { kind: 'ok', text: JSON.stringify(meaning) } : { kind: 'no answer' }),
 })
-const server = createApp({ agent, hasEvalEndpoints: true }).listen(0)
-const closedServer = createApp({ agent, hasEvalEndpoints: false }).listen(0)
+// The real queries are checked on Postgres in live/db.ts.
+const deskDb = {
+  getMessages: async (chatId: string) => db.messages.filter(message => message.chatId === chatId),
+  getNumbers: async () => ({ contacted: 0 }),
+  setHandler: async (chatId: string, handledBy: 'agent' | 'desk') => {
+    db.chats.get(chatId)!.handledBy = handledBy
+  },
+} as unknown as DeskDb
+const parts = { agent, db, deskDb, login: createLogin('open sesame', clock.now), tms: client, clock }
+const server = createApp(parts, true).listen(0)
+const closedServer = createApp(parts, false).listen(0)
 
 after(() => {
   server.close()
@@ -67,10 +78,58 @@ test('explains what is wrong with a bad request', async () => {
 
 test('cannot write in a real customer chat', async () => {
   const ndr = tms.addNdr()
-  const id = await db.openChat({ ...ndr, status: 'open' }, null, 'en')
+  const { id } = await db.openChat({ ...ndr, status: 'open' }, null, 'en')
   assert.equal((await post(`/${id}/messages`, { text: 'STOP' })).status, 404)
 })
 
 test('is closed unless the env flag is on', async () => {
   assert.equal((await post('', { awb, tms_api_key: 'their key' }, closedServer)).status, 404)
+})
+
+async function call(method: string, path: string, body?: unknown, cookie = '') {
+  const { port } = server.address() as AddressInfo
+  const response = await fetch(`http://127.0.0.1:${port}/api${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+    body: JSON.stringify(body),
+  })
+  const text = await response.text()
+  const newCookie = response.headers.get('set-cookie')?.split(';')[0] ?? ''
+  return { status: response.status, body: text ? JSON.parse(text) : undefined, cookie: newCookie }
+}
+
+test('a customer sees their chat with buttons, and a tap books it', async () => {
+  const { awb } = tms.addNdr({ language: 'ta' })
+  const { id } = (await agent.startChat(awb, 'their key'))!
+  const first = await call('GET', `/chat/${id}`)
+  assert.equal(first.body.choices[1], 'டிசம்பர் 29, செவ்வாய்')
+
+  await call('POST', `/chat/${id}/messages`, { text: 'டிசம்பர் 29, செவ்வாய்' })
+  assert.deepEqual((await call('GET', `/chat/${id}`)).body.choices, ['காலை', 'மதியம்', 'மாலை'])
+  await call('POST', `/chat/${id}/messages`, { text: 'மாலை' })
+  await call('POST', `/chat/${id}/messages`, { text: 'ஆம்' })
+  assert.deepEqual(tms.getParcel(awb).next_attempt, { date: '2026-12-29', slot: 'evening' })
+  assert.deepEqual((await call('GET', `/chat/${id}`)).body.choices, [])
+})
+
+test('the desk needs the password, and a made-up pass does not work', async () => {
+  assert.equal((await call('GET', '/desk/numbers')).status, 401)
+  assert.equal((await call('GET', '/desk/numbers', undefined, 'desk=9999999999999.abc')).status, 401)
+  assert.equal((await call('POST', '/desk/login', { password: 'guess' })).status, 401)
+  const { cookie } = await call('POST', '/desk/login', { password: 'open sesame' })
+  assert.equal((await call('GET', '/desk/numbers', undefined, cookie)).status, 200)
+})
+
+test('the desk takes over, the agent goes quiet, and STOP silences the desk too', async () => {
+  const { cookie } = await call('POST', '/desk/login', { password: 'open sesame' })
+  const { id } = (await agent.startChat(tms.addNdr().awb, null))!
+  const write = (text: string) => call('POST', `/desk/chats/${id}/messages`, { text }, cookie)
+
+  assert.equal((await write('Hello')).status, 409) // the agent is still talking
+  await call('POST', `/desk/chats/${id}/take-over`, undefined, cookie)
+  assert.equal((await write('Hello, this is Fatima')).status, 204)
+  assert.equal(await agent.handleMessage(id, 'tomorrow morning'), undefined)
+
+  await agent.handleMessage(id, 'STOP')
+  assert.equal((await write('One more thing')).status, 409)
 })

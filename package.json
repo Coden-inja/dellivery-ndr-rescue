@@ -6,7 +6,8 @@
     "node": ">=22.18"
   },
   "workspaces": [
-    "server"
+    "server",
+    "web"
   ],
   "scripts": {
     "start": "npm start -w server",
@@ -15,6 +16,7 @@
     "test": "npm test -w server",
     "test:live": "npm run test:live -w server",
     "test:db": "npm run test:db -w server",
-    "typecheck": "npm run typecheck -w server"
+    "typecheck": "npm run typecheck --workspaces",
+    "dev:web": "npm run dev -w web"
   }
 }

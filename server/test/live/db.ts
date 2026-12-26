@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { after, before, test } from 'node:test'
 import { connect, createDb, type TurnResult } from '../../src/db.ts'
+import { createDeskDb } from '../../src/desk-db.ts'
 import type { Ndr } from '../../src/tms/types.ts'
 import { prepareWrite } from '../../src/tms/writes.ts'
 
@@ -9,6 +10,7 @@ import { prepareWrite } from '../../src/tms/writes.ts'
 const pool = connect(process.env.DATABASE_URL!)
 pool.options.max = 1 // search_path belongs to one connection
 const db = createDb(pool)
+const deskDb = createDeskDb(pool)
 
 const ndr: Ndr = {
   ndr_id: 'N1', awb: 'A1', brand: 'Plum', reason_code: 'ADDRESS_ISSUE', courier_remark: '', attempt_no: 1,
@@ -34,7 +36,7 @@ after(async () => {
 })
 
 test('saves a turn, finds the unsent booking, and marks the chat booked', async () => {
-  const id = await db.openChat(ndr, 'grader key', 'en')
+  const { id } = await db.openChat(ndr, 'grader key', 'en')
   const saved = prepareWrite('A1', visit)
   await db.saveTurn(id, 'haan', booked, saved)
   assert.deepEqual(await db.getPendingWrites(), []) // it may still be on its way
@@ -49,7 +51,7 @@ test('saves a turn, finds the unsent booking, and marks the chat booked', async 
 })
 
 test('keeps nothing when one part of the turn fails', async () => {
-  const id = await db.openChat(ndr, null, 'en')
+  const { id } = await db.openChat(ndr, null, 'en')
   const saved = prepareWrite('A1', visit)
   await db.saveTurn(id, 'haan', booked, saved)
   const draft = { fix: 'visit' } as const
@@ -58,7 +60,7 @@ test('keeps nothing when one part of the turn fails', async () => {
 })
 
 test('forgets an unsent morning once the customer moved to evening', async () => {
-  const id = await db.openChat(ndr, null, 'en')
+  const { id } = await db.openChat({ ...ndr, ndr_id: 'N4' }, null, 'en')
   const morning = prepareWrite('A1', visit)
   const evening = prepareWrite('A1', { action: 'reattempt', body: { date: '2026-12-28', slot: 'evening' } })
   await db.saveTurn(id, 'haan', booked, morning)
@@ -70,12 +72,12 @@ test('forgets an unsent morning once the customer moved to evening', async () =>
 
 test('STOP covers the phone for our own chats, but only one chat for a grader', async () => {
   const optOut = () => prepareWrite('A1', { action: 'opt-out', body: {} })
-  const theirs = (await db.getChat(await db.openChat(ndr, 'grader key', 'en')))!
+  const theirs = (await db.getChat((await db.openChat(ndr, 'grader key', 'en')).id))!
   await db.stopChat(theirs, 'STOP', optOut())
   assert.equal((await db.getChat(theirs.id))?.outcome, 'stopped')
   assert.equal(await db.isStopped(ndr.customer.phone), false)
 
-  const ours = (await db.getChat(await db.openChat(ndr, null, 'en')))!
+  const ours = (await db.getChat((await db.openChat({ ...ndr, ndr_id: 'N2' }, null, 'en')).id))!
   await db.stopChat(ours, 'STOP', optOut())
   assert.equal(await db.isStopped(ndr.customer.phone), true)
   await db.allowChat(ours, 'START')
@@ -88,4 +90,40 @@ test('remembers the newest model only', async () => {
   await db.saveModel('gemini-3.5-flash-lite')
   await db.saveModel('gemini-4-flash-lite')
   assert.equal(await db.getModel(), 'gemini-4-flash-lite')
+})
+
+test('one chat per parcel for us, and only new failed deliveries come back', async () => {
+  const fresh = { ...ndr, ndr_id: 'N3', awb: 'A3' }
+  assert.equal((await db.saveNewNdrs([fresh, ndr])).length, 1)
+  assert.equal((await db.saveNewNdrs([fresh])).length, 0)
+  const [first, second] = await Promise.all([db.openChat(fresh, null, 'en'), db.openChat(fresh, null, 'en')])
+  assert.equal(first.id, second.id)
+})
+
+test('the desk list, the filters and the numbers', async () => {
+  const waiting = { ...ndr, ndr_id: 'N5', awb: 'A5', customer: { ...ndr.customer, name: 'Meena Iyer' } }
+  await db.saveNewNdrs([waiting])
+  const find = async (search: string) => (await deskDb.listParcels({ status: null, search, page: 1 })).parcels
+  assert.deepEqual((await find('meena')).map(parcel => [parcel.awb, parcel.status]), [['A5', 'not contacted']])
+
+  const { id } = await db.openChat(waiting, null, 'en')
+  await db.addMessage(id, 'agent', 'Hello')
+  assert.equal((await find('A5'))[0].status, 'chatting')
+  await db.markForDesk(id)
+  assert.equal((await find('A5'))[0].status, 'needs desk')
+  await deskDb.setHandler(id, 'agent')
+
+  const before = await deskDb.getNumbers()
+  const saved = prepareWrite('A5', visit)
+  await db.saveTurn(id, 'haan', booked, saved)
+  await db.setWriteState(saved, 'done')
+  const after = await deskDb.getNumbers()
+  assert.equal(after.booked, before.booked + 1)
+  assert.equal(typeof after.medianMinutes, 'number')
+  assert.equal((await deskDb.listParcels({ status: 'booked', search: 'A5', page: 1 })).parcels.length, 1)
+  assert.equal((await deskDb.getWrites(id))[0].state, 'done')
+  assert.equal((await deskDb.getMessages(id)).length, 2)
+
+  const [theirs] = (await deskDb.listParcels({ status: null, search: '', page: 1 })).parcels.filter(parcel => parcel.tmsKey)
+  assert.equal(theirs, undefined)
 })

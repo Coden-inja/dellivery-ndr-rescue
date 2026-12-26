@@ -99,7 +99,7 @@ test('waits out a 429 when someone else used up the minute', async () => {
 test('a customer does not queue behind the sync', async () => {
   for (let i = 0; i < 1500; i++) tms.addNdr()
   const ours = createClient()
-  const sync = ours.readOpenNdrs(async () => {})
+  const sync = ours.readOpenNdrs(async () => 'next page')
   const awb = tms.addNdr().awb
   await ours.getShipment(awb)
   assert.ok(clock.elapsed() < 60_000)
@@ -113,6 +113,7 @@ test('reads every open NDR even when some close halfway', async () => {
     seen.push(...page.map(ndr => ndr.awb))
     const isFirstPageRead = seen.length <= 50
     if (isFirstPageRead) all.slice(0, 60).forEach(ndr => tms.closeNdr(ndr.awb))
+    return 'next page'
   })
   const stillOpen = all.slice(60).map(n => n.awb)
   assert.deepEqual(stillOpen.filter(awb => !seen.includes(awb)), [])

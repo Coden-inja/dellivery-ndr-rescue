@@ -4,6 +4,7 @@ import type { Db, StoredChat } from '../db.ts'
 import type { TmsClient } from '../tms/client.ts'
 import { TmsRejected, TmsUnavailable } from '../tms/http.ts'
 import { prepareWrite, sendSavedWrite, type SavedWrite } from '../tms/writes.ts'
+import { findChoices } from './choices.ts'
 import { decide } from './decide.ts'
 import type { AskLlm } from './gemini.ts'
 import { hidePrivate } from './privacy.ts'
@@ -29,16 +30,30 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     if (tmsKey === null && (await db.isStopped(ndr.customer.phone))) return undefined
 
     const language = readTmsLanguage(ndr.customer.preferred_language)
-    const id = await db.openChat(ndr, tmsKey, language)
-    const text = writeOpening(ndr, language, clock.now())
-    await db.addMessage(id, 'agent', text)
-    return { id, text }
+    const { id, isNew } = await db.openChat(ndr, tmsKey, language)
+    if (!isNew) return { id, messages: [] }
+    const opening = writeOpening(ndr, language, clock.now())
+    await db.addMessage(id, 'agent', opening)
+    return { id, messages: [opening] }
   }
 
-  // One message at a time per chat. Two quick "haan"s must not both see the same draft.
-  function handleMessage(chatId: string, text: string): Promise<string | undefined> {
+  const handleMessage = (chatId: string, text: string) => waitForTurn(chatId, () => takeTurn(chatId, text))
+
+  // Goes through the same line as the customer's messages, so a STOP that arrives
+  // while the desk is typing still wins.
+  const sendFromDesk = (chatId: string, text: string) =>
+    waitForTurn(chatId, async () => {
+      const chat = (await db.getChat(chatId))!
+      if (await isSilenced(chat)) return 'stopped'
+      if (chat.handledBy !== 'desk') return 'agent is talking'
+      await db.addMessage(chatId, 'desk', text)
+      return 'sent'
+    })
+
+  // One at a time per chat. Two quick "haan"s must not both see the same draft.
+  function waitForTurn<Result>(chatId: string, work: () => Promise<Result>): Promise<Result> {
     const previous = lastTurns.get(chatId) ?? Promise.resolve()
-    const turn = previous.catch(() => {}).then(() => takeTurn(chatId, text))
+    const turn = previous.catch(() => {}).then(work)
     lastTurns.set(chatId, turn)
     const forget = () => {
       if (lastTurns.get(chatId) === turn) lastTurns.delete(chatId)
@@ -52,16 +67,20 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     const chat = await db.getChat(chatId)
     if (!chat) throw new Error(`No chat ${chatId}`)
 
-    const isSilenced = chat.outcome === 'stopped' || (chat.tmsKey === null && (await db.isStopped(chat.phone)))
+    const wasSilenced = await isSilenced(chat)
     const wantsBack = /^\s*start\s*$/i.test(text)
-    if (isSilenced && !wantsBack) {
+    if (wasSilenced && !wantsBack) {
       await db.addMessage(chat.id, 'customer', text)
       return undefined
     }
 
-    const reply = await findReply(chat, text, isSilenced)
+    const reply = await findReply(chat, text, wasSilenced)
     if (reply) await db.addMessage(chat.id, 'agent', reply)
     return reply
+  }
+
+  async function isSilenced(chat: StoredChat) {
+    return chat.outcome === 'stopped' || (chat.tmsKey === null && (await db.isStopped(chat.phone)))
   }
 
   async function findReply(chat: StoredChat, text: string, isComingBack: boolean) {
@@ -114,6 +133,9 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
   }
 
   async function readMessage(chat: StoredChat, text: string, masked: string): Promise<Understanding | undefined> {
+    const tapped = findChoices(chat, clock.now()).find(choice => choice.text === text.trim())
+    if (tapped) return { ...tapped.means, language: chat.language }
+
     const language = guessLanguage(text, chat.language)
     const yesOrNo = readYesOrNo(text)
     if (yesOrNo) return { intent: yesOrNo, day: 'none', slot: 'none', language }
@@ -144,13 +166,7 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     }
   }
 
-  // Graders may only write in chats that were started with a TMS key.
-  async function hasEvalChat(id: string) {
-    const chat = await db.getChat(id)
-    return Boolean(chat?.tmsKey)
-  }
-
-  return { startChat, handleMessage, hasEvalChat }
+  return { startChat, handleMessage, sendFromDesk }
 }
 
 function readTmsLanguage(language: string | null): Language {
