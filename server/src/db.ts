@@ -182,8 +182,8 @@ export function createDb(pool: pg.Pool) {
     return rowCount === 1
   }
 
-  const getModel = () => getSetting('gemini_model')
-  const saveModel = (model: string) => saveSetting('gemini_model', model)
+  const getModel = (provider: 'gemini' | 'groq') => getSetting(`${provider}_model`)
+  const saveModel = (provider: 'gemini' | 'groq', model: string) => saveSetting(`${provider}_model`, model)
   const isBacklogLoaded = async () => (await getSetting('backlog_loaded')) === 'yes'
   const markBacklogLoaded = () => saveSetting('backlog_loaded', 'yes')
 

@@ -89,10 +89,11 @@ test('STOP covers the phone for our own chats, but only one chat for a grader', 
 })
 
 test('remembers the newest model only', async () => {
-  assert.equal(await db.getModel(), undefined)
-  await db.saveModel('gemini-3.5-flash-lite')
-  await db.saveModel('gemini-4-flash-lite')
-  assert.equal(await db.getModel(), 'gemini-4-flash-lite')
+  assert.equal(await db.getModel('gemini'), undefined)
+  await db.saveModel('gemini', 'gemini-3.5-flash-lite')
+  await db.saveModel('gemini', 'gemini-4-flash-lite')
+  assert.equal(await db.getModel('gemini'), 'gemini-4-flash-lite')
+  assert.equal(await db.getModel('groq'), undefined)
 })
 
 test('one chat per parcel for us, and only new failed deliveries come back', async () => {

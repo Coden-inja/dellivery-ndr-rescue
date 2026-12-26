@@ -1,6 +1,8 @@
 import { createInterface } from 'node:readline/promises'
 import { createAgent } from '../src/agent/agent.ts'
 import { createGemini } from '../src/agent/gemini.ts'
+import { createGroq } from '../src/agent/groq.ts'
+import { withBackup } from '../src/agent/models.ts'
 import { realClock } from '../src/clock.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from '../test/fake-tms.ts'
@@ -13,7 +15,8 @@ const [reason = 'CUSTOMER_NOT_REACHABLE', language = null] = process.argv.slice(
 const tms = await startFakeTms()
 const { awb } = tms.addNdr({ reason_code: reason, language })
 const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock: realClock })
-const ask = createGemini(process.env.GEMINI_API_KEY!, undefined, async () => {})
+const gemini = createGemini(process.env.GEMINI_API_KEY!, undefined, async () => {})
+const ask = withBackup(gemini, createGroq(process.env.GROQ_API_KEY!, undefined, async () => {}))
 const agent = createAgent({ db: createMemoryDb(Date.now), ask, getTms: () => client, clock: realClock })
 
 const chat = await agent.startChat(awb, null)

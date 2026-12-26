@@ -1,5 +1,7 @@
 import { createAgent } from './agent/agent.ts'
 import { createGemini } from './agent/gemini.ts'
+import { createGroq } from './agent/groq.ts'
+import { withBackup } from './agent/models.ts'
 import { createApp } from './app.ts'
 import { realClock } from './clock.ts'
 import { connect, createDb } from './db.ts'
@@ -13,8 +15,10 @@ const MINUTE_MS = 60_000
 
 const pool = connect(readSetting('DATABASE_URL'))
 const db = createDb(pool)
-const savedModel = await db.getModel().catch(() => undefined)
-const ask = createGemini(readSetting('GEMINI_API_KEY'), savedModel, db.saveModel)
+const [geminiModel, groqModel] = await Promise.all([readModel('gemini'), readModel('groq')])
+const gemini = createGemini(readSetting('GEMINI_API_KEY'), geminiModel, model => db.saveModel('gemini', model))
+const groq = createGroq(readSetting('GROQ_API_KEY'), groqModel, model => db.saveModel('groq', model))
+const ask = withBackup(gemini, groq)
 const getTms = createTmsClients(readSetting('TMS_BASE_URL'), readSetting('TMS_API_KEY'))
 const agent = createAgent({ db, ask, getTms, clock: realClock })
 
@@ -50,6 +54,11 @@ function createTmsClients(baseUrl: string, ourKey: string) {
     clients.set(apiKey, client)
     return client
   }
+}
+
+// The server can start without the database. It then uses the model in the code.
+function readModel(provider: 'gemini' | 'groq') {
+  return db.getModel(provider).catch(() => undefined)
 }
 
 function readSetting(name: string) {

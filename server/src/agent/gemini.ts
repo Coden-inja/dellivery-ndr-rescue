@@ -1,7 +1,8 @@
+import { stayOnWorkingModel, type ModelAnswer } from './models.ts'
+
 const API = 'https://generativelanguage.googleapis.com/v1beta'
 const TIMEOUT_MS = 8_000
 const FIRST_MODEL = 'gemini-3.5-flash-lite'
-const OTHERS_TO_TRY = 2
 
 // Google's own format. A part can also carry a "thoughtSignature" that has to go back untouched.
 export type Part = {
@@ -17,30 +18,14 @@ export type SaveModel = (model: string) => Promise<void>
 
 export type AskLlm = (question: Question) => Promise<{ kind: 'ok'; content: Content } | { kind: 'no answer' }>
 
-// Google retires models every few months. We stay on one that works, and only
-// ask what else exists when it is refused. saveModel makes the switch survive a restart.
 export function createGemini(apiKey: string, savedModel: string | undefined, saveModel: SaveModel): AskLlm {
-  let current = savedModel ?? FIRST_MODEL
-
-  return async function ask(question) {
-    const answer = await askModel(apiKey, current, question)
-    if (answer.kind === 'ok') return answer
-    // Another model won't help when we can't reach Google at all.
-    if (answer.kind === 'unreachable') return { kind: 'no answer' }
-
-    const others = (await listModels(apiKey)).filter(model => model !== current)
-    for (const model of others.slice(0, OTHERS_TO_TRY)) {
-      const next = await askModel(apiKey, model, question)
-      if (next.kind !== 'ok') continue
-      // A busy model is fine again in a minute, so we only move away from a retired one.
-      if (answer.kind === 'retired') {
-        current = model
-        await saveModel(model).catch(error => console.warn(`Could not save the new model: ${error}`))
-      }
-      return next
-    }
-    return { kind: 'no answer' }
-  }
+  return stayOnWorkingModel({
+    savedModel,
+    saveModel,
+    firstModel: FIRST_MODEL,
+    askModel: (model, question) => askModel(apiKey, model, question),
+    listModels: () => listModels(apiKey),
+  })
 }
 
 // Newest first. Only the lite ones: the full models think for 20 seconds before they answer.
@@ -62,8 +47,6 @@ async function listModels(apiKey: string): Promise<string[]> {
     return []
   }
 }
-
-type ModelAnswer = { kind: 'ok'; content: Content } | { kind: 'retired' | 'busy' | 'unreachable' }
 
 async function askModel(apiKey: string, model: string, question: Question): Promise<ModelAnswer> {
   try {
