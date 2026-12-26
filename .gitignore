@@ -1,0 +1,6 @@
+.env
+node_modules/
+dist/
+# contest material, not ours to republish
+pilot-pack/
+PROJECT_BRIEF.md

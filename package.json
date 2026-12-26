@@ -1,0 +1,12 @@
+{
+  "name": "dellivery-ndr-rescue",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "workspaces": ["server"],
+  "scripts": {
+    "test": "npm test -w server",
+    "test:live": "npm run test:live -w server",
+    "typecheck": "npm run typecheck -w server"
+  }
+}
