@@ -27,6 +27,11 @@ test('a new day keeps the time, and has to be shown again', () => {
   assert.deepEqual([draft.date, draft.slot, draft.isShown], ['2026-12-29', 'morning', undefined])
 })
 
+test('moving a booked visit keeps its time of day', () => {
+  const draft = planOf(run('propose_visit', { date: '2026-12-29' }, null, { outcome: 'booked', visit: { date: monday, slot: 'evening' } }))!
+  assert.deepEqual([draft.date, draft.slot], ['2026-12-29', 'evening'])
+})
+
 test('refuses days that are not open, and says which are', () => {
   for (const date of ['2026-12-25', '2026-12-27', '2026-12-31', 'soon']) {
     const result = run('propose_visit', { date })

@@ -13,6 +13,8 @@ const MAX_CALLS = 5
 
 export type WriteAnswer = { kind: 'done'; paymentLink: string | null } | { kind: 'refused' | 'unknown' }
 
+type ToolAnswer = { ok: boolean; problem?: string; plan?: string; done?: string; link?: string; note?: string }
+
 export type Turn = {
   chat: StoredChat
   history: Content[]
@@ -30,14 +32,14 @@ export type Talk =
 
 // One turn of the conversation. Gemini either calls tools, and gets their answers back, or writes the reply.
 export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
-  const { now, message } = turn
+  const { now } = turn
   let { chat } = turn
   let needsDesk = false
   let paymentLink: string | null = null
   let hasDoneSomething = false
   let wasCorrected = false
   const steps: string[] = [] // for the log
-  const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: message }] }]
+  const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: turn.message }] }]
 
   for (let call = 1; call <= MAX_CALLS; call++) {
     const answer = await ask({ instructions: buildInstructions(chat, now), contents, tools: TOOLS })
@@ -47,18 +49,22 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     const toolCalls = answer.content.parts.flatMap(part => part.functionCall ?? [])
     if (toolCalls.length > 0) {
       const responses: Part[] = []
+      let isApproved = true
       for (const { id, name, args = {} } of toolCalls) {
         steps.push(name)
         const result = await runAndDescribe({ name, args })
         if (result === 'refused' || result === 'unknown') return { kind: result, steps }
+        if (name === 'confirm' || !result.ok || result.problem) isApproved = false
         responses.push({ functionResponse: { id, name, response: result } })
       }
+      const message = String(toolCalls.at(-1)!.args?.message ?? '').trim()
+      if (isApproved && !findReplyProblem(message)) return finish(message)
       contents.push({ role: 'user', parts: responses })
       continue
     }
 
     const reply = answer.content.parts.map(part => part.text ?? '').join('').trim()
-    const problem = findProblem(reply, { chat, customerText: message, now, hasDoneSomething, mustShowLink: paymentLink !== null })
+    const problem = findReplyProblem(reply)
     if (!problem) return finish(reply)
 
     steps.push(`problem: ${problem}`)
@@ -69,7 +75,11 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   }
   return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
 
-  async function runAndDescribe(call: ToolCall): Promise<object | 'refused' | 'unknown'> {
+  function findReplyProblem(reply: string) {
+    return findProblem(reply, { chat, customerText: turn.message, now, hasDoneSomething, mustShowLink: paymentLink !== null })
+  }
+
+  async function runAndDescribe(call: ToolCall): Promise<ToolAnswer | 'refused' | 'unknown'> {
     if (call.name === 'call_desk') {
       needsDesk = true
       return { ok: true, note: 'A colleague will read the chat and reply here.' }

@@ -74,7 +74,9 @@ export function runTool({ name, args }: ToolCall, situation: Situation): ToolRes
 function proposeVisit({ date, slot }: Record<string, unknown>, { chat, now }: Situation): ToolResult {
   const hasAddress = chat.draft?.fix === 'address' && Object.values(chat.draft.address ?? {}).some(Boolean)
   // A day in the middle of fixing the address is good to know, but the address comes first.
-  const draft: Draft = { ...keepVisit(chat.draft), fix: hasAddress ? 'address' : 'visit' }
+  // Moving a booked visit to another day keeps its time of day.
+  const known = chat.draft ? keepVisit(chat.draft) : { ...chat.visit }
+  const draft: Draft = { ...known, fix: hasAddress ? 'address' : 'visit' }
 
   if (typeof date === 'string') {
     const problem = isDate(date) ? checkDay(now, date) : 'not a date'

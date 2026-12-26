@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
 import { createAgent } from '../src/agent/agent.ts'
 import { guessLanguage, isPlainYes } from '../src/agent/language.ts'
+import type { ToolCall } from '../src/agent/plan.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
 import { finishWrites } from '../src/unfinished.ts'
@@ -16,7 +17,7 @@ let gemini: ReturnType<typeof createFakeGemini>
 let replies: string[] // what Gemini writes, when a test needs that
 
 const visit = (args: object) => [{ name: 'propose_visit', args: { ...args } }]
-const toolsFor = {
+const toolsFor: Record<string, ToolCall[]> = {
   'kal subah aa jao': visit({ date: '2026-12-29', slot: 'morning' }),
   'actually no make it 30': visit({ date: '2026-12-30' }),
   'come on 27': visit({ date: '2026-12-27' }),
@@ -149,6 +150,14 @@ test('Gemini gets the chat as real turns, and its own words go out', async () =>
   const roles = gemini.questions.at(-1)!.contents.map(content => content.role)
   assert.deepEqual(roles, ['user', 'model', 'user', 'model', 'user', 'model', 'user'])
   assert.match(gemini.questions.at(-1)!.instructions, /date: 2026-12-30, slot: morning/)
+})
+
+test('an approved plan with a good message needs one Gemini call', async () => {
+  const chat = await openChat()
+  const message = 'Shall we come on Tuesday, 29 December, evening?'
+  toolsFor['evening is better'] = visit({ date: '2026-12-29', slot: 'evening', message })
+  assert.equal(await chat.say('evening is better'), message)
+  assert.equal(gemini.questions.length, 1)
 })
 
 test('a yes to a plan they have not seen books nothing', async () => {
