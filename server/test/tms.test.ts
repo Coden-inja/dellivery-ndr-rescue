@@ -4,7 +4,7 @@ import { createTmsClient } from '../src/tms/client.ts'
 import { TmsRejected, TmsUnavailable } from '../src/tms/http.ts'
 import { createLimiter } from '../src/tms/limiter.ts'
 import type { Write } from '../src/tms/types.ts'
-import { sendSavedWrite, submitWrite } from '../src/tms/writes.ts'
+import { sendSavedWrite } from '../src/tms/writes.ts'
 import { startFakeTms } from './fake-tms.ts'
 import { createMemoryStore, createTestClock } from './helpers.ts'
 
@@ -26,7 +26,7 @@ afterEach(() => tms.stop())
 test('keeps trying through 500s and books once', async () => {
   const { awb } = tms.addNdr()
   tms.trouble.push('500', '500')
-  await submitWrite(createClient(), store, awb, tuesday)
+  await store.submit(createClient(), awb, tuesday)
   assert.equal(tms.countBookings(awb), 1)
   assert.deepEqual(store.getStates(), ['done'])
 })
@@ -35,7 +35,7 @@ for (const trouble of ['lose-answer', 'half-answer'] as const) {
   test(`books once when the TMS saves it but we get a ${trouble}`, async () => {
     const { awb } = tms.addNdr()
     tms.trouble.push(trouble)
-    const result = await submitWrite(createClient(), store, awb, tuesday)
+    const result = await store.submit(createClient(), awb, tuesday)
     assert.equal(result.status, 'REATTEMPT_SCHEDULED')
     assert.equal(tms.countBookings(awb), 1)
     assert.equal(new Set(tms.calls.map(c => c.key)).size, 1)
@@ -45,10 +45,10 @@ for (const trouble of ['lose-answer', 'half-answer'] as const) {
 test('books once when we crash after the save and pick it up on restart', async () => {
   const { awb } = tms.addNdr()
   tms.trouble.push(...Array(6).fill('lose-answer'))
-  await assert.rejects(submitWrite(createClient(), store, awb, tuesday), TmsUnavailable)
+  await assert.rejects(store.submit(createClient(), awb, tuesday), TmsUnavailable)
   assert.deepEqual(store.getStates(), ['pending'])
 
-  for (const saved of await store.getPending()) await sendSavedWrite(createClient(), store, saved)
+  for (const saved of store.getPending()) await sendSavedWrite(createClient(), store.setState, saved)
   assert.equal(tms.countBookings(awb), 1)
   assert.deepEqual(store.getStates(), ['done'])
 })
@@ -56,14 +56,14 @@ test('books once when we crash after the save and pick it up on restart', async 
 test('a customer who goes morning, evening, morning ends up on morning', async () => {
   const { awb } = tms.addNdr()
   for (const slot of ['morning', 'evening', 'morning'] as const)
-    await submitWrite(createClient(), store, awb, { action: 'reattempt', body: { date: '2026-12-29', slot } })
+    await store.submit(createClient(), awb, { action: 'reattempt', body: { date: '2026-12-29', slot } })
   assert.equal(tms.getParcel(awb).next_attempt.slot, 'morning')
 })
 
 test('a clear no is not retried', async () => {
   const { awb } = tms.addNdr()
   const sunday: Write = { action: 'reattempt', body: { date: '2027-01-03', slot: 'morning' } }
-  await assert.rejects(submitWrite(createClient(), store, awb, sunday), hasCode('BAD_DATE'))
+  await assert.rejects(store.submit(createClient(), awb, sunday), hasCode('BAD_DATE'))
   assert.equal(tms.calls.length, 1)
   assert.deepEqual(store.getStates(), ['rejected'])
 })

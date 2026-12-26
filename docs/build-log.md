@@ -88,11 +88,11 @@ So the main number is "Marked for redelivery": the customer agreed and the TMS h
 
 ## 6. Testing against a TMS that allows 30 calls a minute
 
-Status: designed, not built yet
+Status: built
 
 One run of the 300 sample chats would take more than half an hour on the sandbox. Worse, the bug that matters most, a booking that is saved but whose answer gets lost, never happened once while we were poking at it. You can't fix what you can't make happen.
 
-So we're building our own small copy of the TMS. It follows the rules we saw in the real one, has no speed limit unless we ask for it, and can lose an answer on command. The risk is a copy that behaves differently from the original, so a few tests always run on the real sandbox too.
+So we built our own small copy of the TMS. It follows the rules we saw in the real one, has no speed limit unless we ask for it, and can lose an answer on command. The risk is a copy that behaves differently from the original, so a few tests always run on the real sandbox too.
 
 ## 7. Who writes the replies
 
@@ -105,3 +105,29 @@ So the LLM writes, inside a fence. Our code decides what the reply is for ("conf
 Addresses stay out of it. The LLM writes `[ADDRESS]` and our server fills in the real one.
 
 It costs a second LLM call for most messages, so we'll have to watch the free limits.
+
+## 8. A "haan" that arrives late
+
+Status: built
+
+We ask "This evening, sahi hai?" at 10 AM. The customer answers "haan" at 7:30 PM. The answer is fine, but the evening isn't: a courier can't get there any more. The TMS won't save us here. It let us book "today, morning" at 9:40 at night.
+
+The first idea was a timer: after 24 hours, the same window WhatsApp uses, an old question no longer counts and we ask again. That catches the customer who comes back two days later. It misses the one above, who was only nine hours late. And 23 hours and 59 minutes would still pass.
+
+So the timer isn't the real check. Every "haan" is checked against the clock at the moment it arrives: is that day still allowed, and is there time left in that slot? We close a slot two hours before it ends, so the courier has a chance. If the plan no longer works, nothing is booked and we offer what is still open. The 24 hours stays as a second limit, for a plan that is still possible but that the customer has probably forgotten.
+
+"Kal" has the same trap. We turn it into a date when the customer says it. If we kept the word and read it again at the "haan", tomorrow could have moved by a day.
+
+## 9. Which Gemini model to call
+
+Status: built
+
+Google retires models every few months, and this app has to stay up without anyone watching it. A model name written in the code will stop working one day.
+
+So first we asked Google for its list of models and took the newest. Two surprises. The list still had the 2.5 models, but Google refused them for our key. And the three newest full models hadn't answered after 20 seconds, while the "flash-lite" ones took about 2. Being on the list doesn't mean it works, and newest doesn't mean best for a chat.
+
+Asking for the list also added a slow call in front of the first message. On a bad connection that call timed out, and the customer's message was never even sent.
+
+Now we stay on one model that works, and look at the list only when Google refuses it. The next question was where to remember the switch. In memory it's gone after a restart. The server can't change its own env settings, and Render's free plan wipes files. So it's one row in the database.
+
+One more trap: Google also refuses us when we hit the free limit, and that passes. If we saved the switch then, one busy minute would leave us on an older model for good. So "busy" uses another model for that message only, and only "gone" (a 404) changes what we saved.

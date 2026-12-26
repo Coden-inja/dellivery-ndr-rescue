@@ -41,7 +41,7 @@ export function createTmsClient(config: TmsConfig) {
     }
   }
 
-  // The agent uses submitWrite instead, because it saves the key first.
+  // The agent goes through sendSavedWrite, so the key is always saved first.
   async function write(awb: string, { action, body }: Write, idempotencyKey: string): Promise<WriteResult> {
     const path = `/v1/shipments/${encodeURIComponent(awb)}/${action}`
     const result: WriteResult = await request({ method: 'POST', path, body, idempotencyKey })

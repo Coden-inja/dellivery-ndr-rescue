@@ -3,12 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "chat": "node --env-file=../.env dev/chat.ts",
     "test": "node --test \"test/*.test.ts\"",
     "test:live": "node --env-file=../.env --test test/live/sandbox.ts",
+    "test:db": "node --env-file=../.env --test test/live/db.ts",
     "typecheck": "tsc"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
     "typescript": "^7.1.2"
   }
 }

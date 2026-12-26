@@ -4,7 +4,6 @@ import { realClock } from '../../src/clock.ts'
 import { createTmsClient } from '../../src/tms/client.ts'
 import type { TmsRejected } from '../../src/tms/http.ts'
 import type { Write } from '../../src/tms/types.ts'
-import { submitWrite } from '../../src/tms/writes.ts'
 import { startFakeTms } from '../fake-tms.ts'
 import { createMemoryStore } from '../helpers.ts'
 
@@ -28,7 +27,7 @@ for (const [name, baseUrl, apiKey] of [['fake', fake.url, 'test'], ['real', TMS_
     })
     assert.equal(made.status, 201, `could not create a test NDR: ${made.status}`)
     const { awb } = (await made.json()) as { awb: string }
-    const write = (w: Write) => submitWrite(tms, store, awb, w)
+    const write = (w: Write) => store.submit(tms, awb, w)
 
     assert.equal((await tms.getNdr(awb))?.status, 'open')
     await assert.rejects(write({ action: 'reattempt', body: { date: day(4), slot: 'morning' } }), refused('BAD_DATE'))

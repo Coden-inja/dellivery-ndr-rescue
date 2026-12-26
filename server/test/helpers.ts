@@ -1,4 +1,6 @@
-import type { SavedWrite, WriteStore } from '../src/tms/writes.ts'
+import type { TmsClient } from '../src/tms/client.ts'
+import type { Write } from '../src/tms/types.ts'
+import { prepareWrite, sendSavedWrite, type SavedWrite, type SetWriteState } from '../src/tms/writes.ts'
 
 // Sleeping moves the clock instead of making us wait.
 export function createTestClock() {
@@ -13,17 +15,21 @@ export function createTestClock() {
   }
 }
 
+// The database's job, in memory.
 export function createMemoryStore() {
-  const rows: SavedWrite[] = []
-  const store: WriteStore = {
-    add: async saved => {
-      rows.push(saved)
-    },
-    setState: async (key, state) => {
-      const row = rows.find(saved => saved.key === key)
-      if (row) row.state = state
-    },
-    getPending: async () => rows.filter(saved => saved.state === 'pending'),
+  const rows: { saved: SavedWrite; state: string }[] = []
+  const setState: SetWriteState = async (saved, state) => {
+    const row = rows.find(row => row.saved.key === saved.key)
+    if (row) row.state = state
   }
-  return { ...store, getStates: () => rows.map(saved => saved.state) }
+  return {
+    setState,
+    submit: (tms: TmsClient, awb: string, write: Write) => {
+      const saved = prepareWrite(awb, write)
+      rows.push({ saved, state: 'pending' })
+      return sendSavedWrite(tms, setState, saved)
+    },
+    getPending: () => rows.filter(row => row.state === 'pending').map(row => row.saved),
+    getStates: () => rows.map(row => row.state),
+  }
 }
