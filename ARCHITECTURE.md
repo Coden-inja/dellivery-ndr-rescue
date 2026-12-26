@@ -6,32 +6,7 @@ The AI proposes, the code approves.
 
 Customers write "actually no make it 28" and "bade masjid ke samne wali gali me". Rules can't keep up with that, and an AI can. But an AI can also say "cancelled" when nothing was. So the AI understands and writes, and plain code decides everything that ends up in the TMS.
 
-```mermaid
-flowchart LR
-  TMS[(Dellivery TMS)]
-  Customer([Customer]) <--> Web
-  Desk([NDR desk]) <--> Web
-
-  Web["Web pages<br/>React, Vercel"] <--> API
-
-  subgraph API["My server, Node on Render"]
-    Sync["Sync<br/>every 5 min"] --> Agent
-    Agent["Agent<br/>one turn at a time per chat"]
-    Hide["Hide names, phones,<br/>addresses"]
-    Rules["plan.ts<br/>approves or refuses"]
-    Check["check.ts<br/>reads every reply"]
-    Client["TMS client<br/>limits, retries, keys"]
-    Agent --> Hide
-    Agent --> Rules --> Client
-    Agent --> Check
-  end
-
-  TMS --> Sync
-  Client <--> TMS
-  Hide --> LLM["Gemini<br/>Groq as backup"]
-  LLM --> Agent
-  Agent <--> DB[(Postgres<br/>Supabase)]
-```
+![System design: the pages, my server with the six steps of the agent, the database, Gemini and the TMS](docs/system-design.png)
 
 ## One message, step by step
 

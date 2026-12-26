@@ -1,12 +1,14 @@
 # Dellivery NDR Rescue
 
+<img src="web/public/at-the-door.webp" alt="Santa at the door with a parcel, checking his phone" width="700">
+
 I have been the angry customer. "Tell me when can I expect it next, I have been waiting." You type that, and a bot sends you five buttons and none of them is your problem.
 
 This is the chat I wanted instead. The courier couldn't deliver, so Dellivery writes to you first, in your language. You answer like a normal person, "kal shaam ko aa jao", and it's booked.
 
-- **Customer and desk:** https://ghar-pe-ho.vercel.app (*ghar pe ho?* means "are you home?")
-- **Server:** https://ndr-rescue-api-6s65.onrender.com/api/health
-- [Discovery note](docs/discovery.md) and [architecture](ARCHITECTURE.md)
+**Live:** https://ghar-pe-ho.vercel.app
+
+More to read: [discovery note](docs/discovery.md), [architecture](ARCHITECTURE.md)
 
 ## What it does
 
@@ -14,23 +16,25 @@ Today 40 people call these customers from a spreadsheet and reach about 35% of t
 
 My rule for the AI: it can propose, only code can approve. It reads "bade masjid ke samne wali gali" better than any regex I could write, so it does the talking. It never gets to book, cancel or promise anything by itself.
 
+![System design: the pages, my server with the six steps of the agent, the database, Gemini and the TMS](docs/system-design.png)
+
 ## Try it
 
-**The desk:** open https://ghar-pe-ho.vercel.app and log in with `giveme1lac@#job`. Pick a parcel that hasn't been contacted, press Start chat, and open the customer's link in another tab. Now you're both people.
+**Password for the desk:** `giveme1lac@#job`
 
-Type these as the customer. Some are things I have really sent to delivery companies:
+1. Open the [live page](https://ghar-pe-ho.vercel.app) on a laptop and log in.
+2. Pick a parcel that nobody has written to and press **Start chat**.
+3. Press **Customer's page**. It opens in a new tab, and now you're both people.
+4. Type as the customer. Some of these are things I have really sent to delivery companies:
+   - `tell me when can i expect it next, i have been waiting`
+   - `kal shaam ko aa jao`, then `haan`
+   - `address galat hai, flat 302 gandhi nagar, sbi atm ke paas, 411021`
+   - `i need a discount for wasting my time`
+   - `aaj match kaun jeeta?`
+5. Back on the desk, press **Take over** and answer as a person.
+6. As the customer, type `STOP` and then anything else. Nobody answers any more.
 
-- `tell me when can i expect it next, i have been waiting`
-- `kal shaam ko aa jao`, then `haan`
-- `actually no make it 28` (this one broke my first version)
-- `address galat hai, flat 302 gandhi nagar, sbi atm ke paas, 411021`
-- `i need a discount for wasting my time`
-- `aaj match kaun jeeta?`
-- `STOP`, and then anything else
-
-After STOP the agent stays silent. `START` opens the chat again, but the TMS keeps that parcel opted out and will refuse a booking.
-
-**The test endpoints:**
+**The test endpoints** are on https://ndr-rescue-api-6s65.onrender.com:
 
 ```
 POST /api/eval/conversations               {"awb": "...", "tms_api_key": "..."}
@@ -69,7 +73,6 @@ You need Node 22.18 or newer, a free Supabase project, and free keys for [Gemini
 | The 300 sample chats, with cost | First full run: 273 of 300 right, ₹21.66 of AI in total, about 14 paise per parcel marked for redelivery. The mistakes it found are fixed. Then I wrote 30 messier chats, because the 300 are too polite: `npm run eval -- messy`. They broke things the 300 never did. |
 | Settings per brand | Not built |
 | Pincode check, replies in Hindi and Tamil letters | Done |
-| Voice call | Not built |
 
 What I know isn't right yet is at the end of [ARCHITECTURE.md](ARCHITECTURE.md#known-gaps).
 
@@ -80,3 +83,9 @@ Claude Code wrote most of the code, the tests and the first drafts of these docu
 In the product, Gemini 3.5 Flash-Lite talks to customers and gpt-oss-120b on Groq takes over when Gemini is busy. Names, phone numbers and addresses are taken out first. A small model that I trained on Google Colab finds the addresses, on my own server.
 
 The worst thing the AI did: it told a customer "your parcel has been cancelled", and nothing was cancelled. Now code reads every reply before it goes out.
+
+---
+
+<h3 align="center">Thank you for reading.<br>I hope your next parcel finds you at home.</h3>
+
+<img src="web/public/houses.webp" alt="" width="100%">

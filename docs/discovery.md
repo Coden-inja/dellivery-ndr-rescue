@@ -39,13 +39,13 @@ The TMS doesn't know the language of 613 customers (31%), so the agent starts in
 
 ## How I know it works
 
-| Number | Today | After 4 weeks |
-|---|---|---|
-| RTO rate on pilot brands | 31% | under 24% |
-| Re-attempts that end in a delivery | not known yet | over 70% |
-| Median time to a fix | not known yet | under 2 hours |
-| Customers contacted within 30 minutes | not known yet | nearly all |
-| Cost per saved parcel | not known yet | under ₹10 |
+| Number | Goal after 4 weeks |
+|---|---|
+| RTO rate on pilot brands | from 31% to under 24% |
+| Re-attempts that end in a delivery | over 70% |
+| Median time to a fix | under 2 hours |
+| Customers contacted within 30 minutes | every one the agent may write to |
+| Cost per saved parcel | under ₹10. In my test chats the AI part was about 14 paise. |
 
 One thing to be careful with. The TMS shows that a new visit is booked. It doesn't show if the parcel was handed over. So the console says "marked for redelivery" and not "rescued".
 
@@ -65,7 +65,6 @@ A chat in English, Hindi, Hinglish and Tamil that ends in a new day, a new addre
 | Left out | Why |
 |---|---|
 | Real WhatsApp messages | Needs a business account and approved templates. The web chat has the same conversation behind it. |
-| Voice calls | First I want to know how many people never read the chat |
 | Settings per brand | All brands share the same rules for now: polite, no promises |
 
 The old backlog gets no automatic messages either. 2,000 at once is a bad first day. The desk picks whom to start with.
