@@ -6,16 +6,23 @@ export type MarkedPart = { part: keyof AddressParts; start: number; end: number 
 // The word lists below are exact when an address is written out in full. People rarely do that,
 // and for everything else we use what the model marked.
 export function readMessage(message: string, marked: MarkedPart[]): AddressParts {
-  const listed = readAddress(message)
-  if (listed.line1 && listed.landmark && marked.length > 0) return listed
-  if (marked.length === 0) return { pincode: listed.pincode }
+  const range = findPrivateRange(marked)
+  // "Otp 482913" and "cancel order 560038" have six digits too, and the model knows they are no address.
+  if (!range) return {}
+  const { pincode } = readAddress(message)
+  // "Not 560038, it's 560001". Asking again is better than guessing, or a street called "not, its".
+  const hasTwoPincodes = !pincode && marked.filter(({ part }) => part === 'pincode').length > 1
+  if (hasTwoPincodes) return {}
+  // Only the marked piece, or "come on 30 december" ends up in the street.
+  const listed = readAddress(message.slice(range.start, range.end))
+  if (listed.line1 && listed.landmark) return { ...listed, pincode }
 
   const places = marked.filter(({ part }) => part !== 'pincode')
   const house = joinParts(message, places.filter(({ part }) => part === 'line1'))
   // A street without a house number doesn't bring us to a door, but it helps to find the landmark.
-  if (!house || !looksLikeHouse(house)) return { landmark: joinParts(message, places), pincode: listed.pincode }
+  if (!house || !looksLikeHouse(house)) return { landmark: joinParts(message, places), pincode }
   const landmark = joinParts(message, places.filter(({ part }) => part === 'landmark'))
-  return { line1: house, landmark, pincode: listed.pincode }
+  return { line1: house, landmark, pincode }
 }
 
 // Neighbours stay together, "ramdhanpur pipal mandir". Parts from different places get a comma.
@@ -31,9 +38,8 @@ function joinParts(message: string, parts: MarkedPart[]) {
 
 // The piece of the message that must not leave our server, if there is one.
 // From the first part to the last, so a word the model missed in between is hidden too.
-export function findPrivateRange(message: string, marked: MarkedPart[]) {
-  if (marked.length > 0) return { start: marked[0]!.start, end: marked.at(-1)!.end }
-  return readAddress(message).pincode ? { start: 0, end: message.length } : undefined
+export function findPrivateRange(marked: MarkedPart[]) {
+  return marked.length > 0 ? { start: marked[0]!.start, end: marked.at(-1)!.end } : undefined
 }
 
 // \b only understands English letters, so Hindi and Tamil words are listed without it.

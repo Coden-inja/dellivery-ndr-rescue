@@ -12,7 +12,7 @@ const DATE_LOCALES = { en: 'en-IN', hinglish: 'en-IN', hi: 'hi-IN', ta: 'ta-IN' 
 type Facts = Record<string, string>
 
 export function writeOpening(ndr: Ndr, language: Language, now: number) {
-  const question = pickFirstQuestion(ndr.reason_code, now)
+  const question = pickFirstQuestion(ndr.reason_code, ndr.cod_amount, now)
   const names: SentenceName[] = ['hello', ...(ndr.reason_code === 'ADDRESS_ISSUE' ? (['addressNotFound'] as const) : []), ...pickQuestion(question)]
   const facts = collectFacts(question, language)
   const firstName = ndr.customer.name.split(' ')[0]!
@@ -50,7 +50,7 @@ const DONE: Record<Write['action'], SentenceName> = {
   'opt-out': 'stopped',
 }
 
-export function pickFirstQuestion(reasonCode: string, now: number): OpenQuestion {
+export function pickFirstQuestion(reasonCode: string, codAmount: number, now: number): OpenQuestion {
   switch (reasonCode) {
     case 'ADDRESS_ISSUE':
       return { goal: 'ask address', missing: ['line1', 'landmark', 'pincode'] }
@@ -58,7 +58,7 @@ export function pickFirstQuestion(reasonCode: string, now: number): OpenQuestion
     case 'FUTURE_DELIVERY_REQUESTED':
       return { goal: 'ask day', days: findOpenDays(now) }
     default:
-      return { goal: 'ask what to do' }
+      return { goal: 'ask what to do', canPayOnline: codAmount > 0 }
   }
 }
 
@@ -74,7 +74,7 @@ function pickQuestion(question: OpenQuestion): SentenceName[] {
     case 'ask yes':
       return [CONFIRM[question.draft.fix]]
     case 'ask what to do':
-      return ['askWhatToDo']
+      return [question.canPayOnline ? 'askWhatToDo' : 'askWhatToDoPaid']
     case 'all done':
       return ['allDone']
   }

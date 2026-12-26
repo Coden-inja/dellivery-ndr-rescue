@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
 import { loadAddressModel } from '../src/address-model.ts'
 import { createAgent } from '../src/agent/agent.ts'
+import { findChoices } from '../src/agent/choices.ts'
 import { readLanguage, isPlainYes } from '../src/agent/language.ts'
+import { pickFirstQuestion, writeQuestion } from '../src/agent/reply.ts'
 import { SENTENCES } from '../src/agent/sentences.ts'
 import type { ToolCall } from '../src/agent/plan.ts'
 import { createTmsClient } from '../src/tms/client.ts'
@@ -28,6 +30,11 @@ const toolsFor: Record<string, ToolCall[]> = {
   'yes please, tomorrow morning': [...visit({ date: '2026-12-29', slot: 'morning' }), { name: 'confirm', args: {} }],
   'book it now!': [{ name: 'confirm', args: {} }],
   'can i gpay instead': [{ name: 'propose_online_payment', args: {} }],
+  'cancel it, i moved out of [NUMBER]': [{ name: 'propose_cancel', args: { message: "You don't want this parcel any more. Shall we cancel it?" } }],
+  '[ADDRESS with house and street, landmark, pincode, written in English], come on 30 december evening': [
+    { name: 'propose_address', args: {} },
+    ...visit({ date: '2026-12-30', slot: 'evening' }),
+  ],
   'Cancel it': [{ name: 'propose_cancel', args: {} }],
   'my address is wrong': [{ name: 'propose_address', args: {} }],
   '[ADDRESS with landmark, written in English]': [{ name: 'propose_address', args: {} }],
@@ -166,7 +173,60 @@ test('says no to every pincode we do not serve, not only the first', async () =>
   // The old street must not move to the new pincode.
   assert.match((await chat.say('600020'))!, /ghar ka number aur gali, paas ka landmark/)
   assert.match((await chat.say('Flat 12 lake view, near SBI ATM, 600020'))!, /Flat 12 lake view\nLandmark: SBI ATM\nPincode: 600020/)
-  assert.equal(gemini.questions.length, 0)
+})
+
+test('a number in the address chat does not hide what else they want', async () => {
+  const chat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  assert.match((await chat.say('cancel it, i moved out of 560038'))!, /don't want this parcel/)
+  await chat.say('No')
+
+  const otpChat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  replies.push('We never ask for an OTP here, so please do not share it.')
+  assert.equal(await otpChat.say('the courier asked me for otp 482913, is it a fraud?'), 'We never ask for an OTP here, so please do not share it.')
+  assert.doesNotMatch(JSON.stringify(gemini.questions), /482913/)
+})
+
+test('an address with a day in the same message keeps both apart', async () => {
+  const chat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  assert.match((await chat.say('34 Bijli Gali, near Ram Mandir, 560038, come on 30 december evening'))!, /House: 34 Bijli Gali\nLandmark: Ram Mandir/)
+  assert.equal(await chat.say('Yes'), 'Your new address is saved. Shall we come on Wednesday, 30 December, evening?')
+  assert.equal(tms.getParcel(chat.awb).address.line1, '34 Bijli Gali')
+})
+
+test('takes nothing from a message with two pincodes', async () => {
+  const chat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  replies.push('Which pincode is right?')
+  await chat.say('34 Bijli Gali, near Ram Mandir, not 560038, its 560001')
+  assert.equal((await db.getChat(chat.id))!.draft, null)
+})
+
+test('tells the AI when we do not deliver to a pincode they ask about', async () => {
+  const chat = await openChat()
+  replies.push('Sorry, we do not deliver there. Which day should we come?')
+  await chat.say('do you deliver to 999999?')
+  assert.match(JSON.stringify(gemini.questions.at(-1)!.contents.at(-1)), /where we do not deliver/)
+})
+
+test('a booked visit stays when the address or the payment changes', async () => {
+  const chat = await openChat()
+  for (const text of ['Tuesday, 29 December', 'morning', 'Yes', 'my address is wrong', '34 Bijli Gali, near Ram Mandir, 560038']) await chat.say(text)
+  assert.equal(await chat.say('Yes'), SENTENCES.addressSaved.en)
+  await chat.say('can i gpay instead')
+  assert.match((await chat.say('Yes'))!, /^You can pay online here: \S+$/)
+  assert.deepEqual(tms.getParcel(chat.awb).next_attempt, { date: '2026-12-29', slot: 'morning' })
+})
+
+test('a customer with a booked visit gets day buttons too', async () => {
+  const chat = await openChat()
+  for (const text of ['Tuesday, 29 December', 'morning', 'Yes']) await chat.say(text)
+  replies.push('Sure. We can also come on Wednesday, 30 December or Thursday, 31 December. Which day?')
+  await chat.say('can i change the date')
+  assert.equal(await chat.say('Wednesday, 30 December'), 'Shall we come on Wednesday, 30 December, morning?')
+})
+
+test('does not offer online payment for a parcel that is already paid', () => {
+  const question = pickFirstQuestion('CUSTOMER_REFUSED', 0, clock.now())
+  assert.equal(writeQuestion(question, 'en'), SENTENCES.askWhatToDoPaid.en)
 })
 
 test('keeps a good answer in the wrong language when the second try is wrong too', async () => {
@@ -258,6 +318,40 @@ test('a yes still counts when Gemini proposes the same plan again', async () => 
   await chat.say('kal subah aa jao')
   await chat.say('yes please, tomorrow morning')
   assert.equal(tms.countBookings(chat.awb), 1)
+})
+
+test('the buttons offer days again when Gemini does', async () => {
+  const chat = await openChat()
+  const listButtons = async () => findChoices((await db.getChat(chat.id))!, clock.now()).map(choice => choice.text)
+  const days = ['Monday, 28 December', 'Tuesday, 29 December', 'Wednesday, 30 December', 'Thursday, 31 December']
+  await chat.say('Wednesday, 30 December')
+  assert.deepEqual(await listButtons(), ['morning', 'afternoon', 'evening'])
+
+  replies.push('Sure. We can come on Tuesday, 29 December or Thursday, 31 December. Which day and time?')
+  await chat.say('can i change date')
+  assert.deepEqual(await listButtons(), days)
+
+  await chat.say('Thursday, 31 December')
+  await chat.say('morning')
+  assert.deepEqual(await listButtons(), ['Yes', 'No'])
+  replies.push('We can also come on Monday, 28 December and Tuesday, 29 December. Which one?')
+  await chat.say('hmm what else is there')
+  assert.deepEqual(await listButtons(), days)
+  assert.equal(await chat.say('Monday, 28 December'), SENTENCES.askSlot.en.replace('[DAY]', 'Monday, 28 December').replace('[SLOTS]', 'afternoon / evening'))
+})
+
+test('a saved address stays when they start to change it and then only want a new day', async () => {
+  const chat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  await chat.say('34 Bijli Gali, near Ram Mandir, 560038')
+  await chat.say('Yes')
+  const saved = structuredClone(tms.getParcel(chat.awb).address)
+  await chat.say('Tuesday, 29 December')
+  await chat.say('morning')
+  await chat.say('No')
+  await chat.say('Change address')
+  assert.equal(await chat.say('actually no make it 30'), 'What time suits you on Wednesday, 30 December: morning / afternoon / evening?')
+  assert.equal(saved.pincode, '560038')
+  assert.deepEqual(tms.getParcel(chat.awb).address, saved)
 })
 
 test('a refused day goes back to Gemini with the reason', async () => {

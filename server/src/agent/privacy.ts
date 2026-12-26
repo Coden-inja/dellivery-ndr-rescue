@@ -6,6 +6,7 @@ import { LANGUAGE_NAMES, type Language } from './language.ts'
 
 const PHONE = /\+?\d(?:[ -]?\d){9,12}/g
 const EMAIL_OR_UPI = /\S+@\S+/g
+const SIX_DIGITS = /(?<!\d)\d{3} ?\d{3}(?!\d)/g // a pincode the model missed, or an OTP
 
 // How we show an address in our own messages, see showAddress.
 const SHOWN_ADDRESS = /House: .*\nLandmark: .*\nPincode: .*/
@@ -18,18 +19,19 @@ export function hidePrivate(message: string, customerName: string) {
 
 // The rest of the message stays, so "come tomorrow, house 12 ..." keeps its tomorrow.
 export function hideAddress(message: string, marked: MarkedPart[], label: string, customerName: string) {
-  const range = findPrivateRange(message, marked)
-  if (!range) return hidePrivate(message, customerName)
+  const range = findPrivateRange(marked)
+  if (!range) return hidePrivate(message, customerName).replace(SIX_DIGITS, '[NUMBER]')
   const [before, after] = [message.slice(0, range.start), message.slice(range.end)]
   return `${hidePrivate(before, customerName)}${label}${hidePrivate(after, customerName)}`
 }
 
 // Tells the AI which parts we could read, not what they are.
 // It can't see the words, so it also has to hear in which language to answer.
-export function describeAddress({ line1, landmark, pincode }: AddressParts, language: Language) {
+export function describeAddress({ line1, landmark, pincode }: AddressParts, isPincodeServed: boolean, language: Language) {
   const parts = [line1 && 'house and street', landmark && 'landmark', pincode && 'pincode'].filter(Boolean)
   const found = parts.length > 0 ? `with ${parts.join(', ')}` : 'but we could not read it'
-  return `[ADDRESS ${found}, written in ${LANGUAGE_NAMES[language]}]`
+  const notServed = isPincodeServed ? '' : ', where we do not deliver'
+  return `[ADDRESS ${found}${notServed}, written in ${LANGUAGE_NAMES[language]}]`
 }
 
 // The chat as Gemini wants it: who said what, in turns.

@@ -80,11 +80,11 @@ test('does not try other models when Google cannot be reached', async () => {
 })
 
 test('STOP needs clear words', () => {
-  const clear = ['STOP', 'stop.', 'band karo', 'stop bhejna band karo', "don't message me", 'stop sending me messages', 'message mat karo', 'मैसेज मत भेजो', 'நிறுத்துங்கள்']
+  const clear = ['STOP', 'stop.', 'band karo', 'stop bhejna band karo', "don't message me", 'stop sending me messages', 'message mat karo', 'मैसेज मत भेजो', 'நிறுத்துங்கள்', 'stop pls', 'Stop 🙏', 'stop kar do', 'STOP!!']
   for (const message of clear) assert.equal(isStop(message), true, message)
 })
 
 test('an angry or ordinary message is not a STOP', () => {
-  const others = ['Pagal ho kya, baar baar message kyun', 'You people are useless idiots, stop wasting my time', 'तुम लोग बेकार हो, परेशान मत करो।', 'Sorry phone band tha. kal dopahar ko bhej do', 'order band karo', 'meet me at the bus stop']
+  const others = ['Pagal ho kya, baar baar message kyun', 'You people are useless idiots, stop wasting my time', 'तुम लोग बेकार हो, परेशान मत करो।', 'Sorry phone band tha. kal dopahar ko bhej do', 'order band karo', 'meet me at the bus stop', 'dont text me before 5']
   for (const message of others) assert.equal(isStop(message), false, message)
 })

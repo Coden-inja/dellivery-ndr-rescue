@@ -27,7 +27,8 @@ export type OpenQuestion =
   | { goal: 'ask slot'; date: string; slots: Slot[] }
   | { goal: 'ask address'; missing: (keyof AddressParts)[] }
   | { goal: 'ask yes'; draft: Draft }
-  | { goal: 'ask what to do' | 'all done' }
+  | { goal: 'ask what to do'; canPayOnline: boolean }
+  | { goal: 'all done' }
 
 export type ToolCall = { name: string; args: Record<string, unknown> }
 
@@ -115,9 +116,14 @@ function confirm({ chat, city, now, quietMs }: Situation): ToolResult {
   // A yes only counts for the plan they were looking at, and a yes a day later may be about something else.
   if (!draft.isShown || quietMs > MAX_QUIET_MS) return refuse('They have not seen this exact plan yet. Show it and ask.')
 
-  const needsVisit = draft.fix === 'address' || draft.fix === 'prepaid'
+  const isAlreadyBooked = !draft.date && hasVisitAhead(chat, now)
+  const needsVisit = (draft.fix === 'address' || draft.fix === 'prepaid') && !isAlreadyBooked
   const next: Draft | null = needsVisit ? { ...keepVisit(draft), fix: 'visit' } : null
   return { kind: 'approved', write: toWrite(draft, city), draft: next }
+}
+
+function hasVisitAhead({ visit }: Chat, now: number) {
+  return visit !== null && findQuestion({ fix: 'visit', ...visit }, now).goal === 'ask yes'
 }
 
 export function findQuestion(draft: Draft, now: number): OpenQuestion {

@@ -1,7 +1,7 @@
 import type { AddressParts } from '../address.ts'
 import type { StoredChat } from '../db.ts'
 import type { Write } from '../tms/types.ts'
-import { findProblem, findWrongLanguage, MONEY_PROBLEM, showsPlan } from './check.ts'
+import { findProblem, findWrongLanguage, MONEY_PROBLEM, offersDays, showsPlan } from './check.ts'
 import { findOpenQuestion } from './choices.ts'
 import type { AskLlm, Content, Part } from './gemini.ts'
 import { buildInstructions, describePlan } from './instructions.ts'
@@ -48,16 +48,14 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: turn.message }] }]
 
   // The AI once accepted a pincode we don't serve and never said so. The booking then failed at the last yes.
-  if (turn.isAskingForAddress && turn.address.pincode) {
-    steps.push('pincode')
-    await runAndDescribe({ name: 'propose_address', args: {} })
-    if (!turn.isPincodeServed) return finishWithOurWords(SENTENCES.pincodeNotServed[chat.language])
-    return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
-  }
+  // With other words around it, like "cancel it" or "come on the 30th", the AI has to read those first.
+  const isOnlyAddress = !/\p{L}/u.test(turn.message.replace(/\[ADDRESS[^\]]*\]/, ''))
+  const hasSentPincode = turn.isAskingForAddress && turn.address.pincode !== undefined
+  if (hasSentPincode && isOnlyAddress) return answerAddress()
 
   for (let call = 1; call <= MAX_CALLS; call++) {
     const answer = await ask({ instructions: buildInstructions(chat, now), contents, tools: TOOLS })
-    if (answer.kind === 'no answer') return { kind: 'no answer', steps }
+    if (answer.kind === 'no answer') return hasSentPincode && steps.length === 0 ? answerAddress() : { kind: 'no answer', steps }
     contents.push(answer.content)
 
     const toolCalls = answer.content.parts.flatMap(part => part.functionCall ?? [])
@@ -68,6 +66,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
         steps.push(name)
         const result = await runAndDescribe({ name, args })
         if (result === 'refused' || result === 'unknown') return { kind: result, steps }
+        if (name === 'propose_address' && !turn.isPincodeServed) return finishWithOurWords(SENTENCES.pincodeNotServed[chat.language])
         if (name === 'confirm' || !result.ok || result.problem) isApproved = false
         responses.push({ functionResponse: { id, name, response: result } })
       }
@@ -79,7 +78,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     }
 
     const reply = answer.content.parts.map(part => part.text ?? '').join('').trim()
-    const worthOneMoreTry = wasCorrected ? undefined : (findWrongLanguage(reply, said) ?? findMissedYes())
+    const worthOneMoreTry = wasCorrected ? undefined : (findWrongLanguage(reply, said) ?? findMissedYes() ?? findMissedAddress())
     const problem = findReplyProblem(reply) ?? worthOneMoreTry
     if (!problem) return finish(reply)
 
@@ -90,6 +89,13 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     contents.push({ role: 'user', parts: [{ text: `(Our system did not send this. ${problem} Write the message again.)` }] })
   }
   return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
+
+  async function answerAddress(): Promise<Talk> {
+    steps.push('pincode')
+    await runAndDescribe({ name: 'propose_address', args: {} })
+    if (!turn.isPincodeServed) return finishWithOurWords(SENTENCES.pincodeNotServed[chat.language])
+    return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
+  }
 
   // The AI can't see the address. And after "can I pay online?" it asks for the day,
   // so their yes would not be about the payment.
@@ -111,6 +117,11 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   function findMissedYes() {
     const mayBeYes = chat.draft?.isShown && startsWithYes(turn.message)
     return mayBeYes ? 'Nothing is done yet. If they said yes to the plan, call confirm now. If not, answer them.' : undefined
+  }
+
+  function findMissedAddress() {
+    const isMissed = hasSentPincode && steps.length === 0
+    return isMissed ? 'They sent a pincode. If it is for the new address, call propose_address now. If not, answer them.' : undefined
   }
 
   async function runAndDescribe(call: ToolCall): Promise<ToolAnswer | 'refused' | 'unknown'> {
@@ -141,6 +152,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   }
 
   function finish(reply: string): Talk {
+    if (reopensDay(reply)) chat = { ...chat, draft: { ...(chat.draft ?? chat.visit), fix: 'visit', date: undefined } }
     const { address } = chat.draft ?? {}
     const facts: Record<string, string> = {
       NAME: chat.customerName.split(' ')[0]!,
@@ -149,6 +161,15 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     }
     const draft = chat.draft && { ...chat.draft, isShown: showsPlan(reply, chat) }
     return { kind: 'reply', text: fillIn(reply, facts).trim(), draft, needsDesk, steps }
+  }
+
+  // "Can I change the date?", and the AI offers the days again without a tool. The old day has to
+  // leave the plan then, or the buttons still ask for a time on that day.
+  function reopensDay(reply: string) {
+    const hasPickedDayNow = chat.draft?.date !== undefined && chat.draft.date !== turn.chat.draft?.date
+    if (hasPickedDayNow || showsPlan(reply, chat) || !offersDays(reply, now)) return false
+    const isMovingVisit = !chat.draft && chat.outcome === 'booked'
+    return isMovingVisit || chat.draft?.fix === 'visit' || findOpenQuestion(chat, now).goal === 'ask what to do'
   }
 
   // Our own question always shows the plan when there is one.

@@ -97,6 +97,12 @@ export const SENTENCES = {
     hinglish: 'Please inme se ek chuniye: parcel kisi aur din mangwana, address badalna, online pay karna, ya cancel karna.',
     ta: 'இவற்றில் ஒன்றைத் தேர்வு செய்யுங்கள்: வேறு நாளில் பார்சல் பெறுவது, முகவரியை மாற்றுவது, ஆன்லைனில் செலுத்துவது, அல்லது ரத்து செய்வது.',
   },
+  askWhatToDoPaid: {
+    en: 'Please choose one: get the parcel on a new day, change the address, or cancel it.',
+    hi: 'कृपया इनमें से एक चुनिए: पार्सल किसी और दिन मँगाना, पता बदलना, या कैंसल करना।',
+    hinglish: 'Please inme se ek chuniye: parcel kisi aur din mangwana, address badalna, ya cancel karna.',
+    ta: 'இவற்றில் ஒன்றைத் தேர்வு செய்யுங்கள்: வேறு நாளில் பார்சல் பெறுவது, முகவரியை மாற்றுவது, அல்லது ரத்து செய்வது.',
+  },
   booked: {
     en: 'Done, your parcel is booked for [DAY], [SLOT].',
     hi: 'हो गया, आपका पार्सल [DAY], [SLOT] के लिए बुक है।',

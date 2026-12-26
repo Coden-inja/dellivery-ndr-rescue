@@ -118,6 +118,12 @@ function findLanguageProblem(reply: string, wanted: Language | undefined) {
   return wanted && used && used !== wanted ? `Answer in ${LANGUAGE_NAMES[wanted]}.` : undefined
 }
 
+export function offersDays(reply: string, now: number) {
+  const numbers: string[] = reply.match(/\d+/g) ?? []
+  const offered = findOpenDays(now).filter(day => numbers.includes(String(Number(day.slice(-2)))))
+  return offered.length > 1
+}
+
 // A yes only counts after a message that really showed the plan.
 export function showsPlan(reply: string, { draft }: StoredChat) {
   if (!draft || !/[?？]/.test(reply)) return false

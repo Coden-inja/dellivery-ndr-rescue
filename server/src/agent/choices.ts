@@ -31,14 +31,14 @@ export function findChoices(chat: StoredChat, now: number): Choice[] {
         { text: CHOICE_NAMES.no[language], call: { name: 'drop_plan', args: {} } },
       ]
     case 'ask what to do':
-      return WISHES.map(({ name, tool }) => ({ text: CHOICE_NAMES[name][language], call: { name: tool, args: {} } }))
+      return WISHES.filter(({ name }) => name !== 'pay online' || question.canPayOnline).map(({ name, tool }) => ({ text: CHOICE_NAMES[name][language], call: { name: tool, args: {} } }))
     default:
       return []
   }
 }
 
-export function findOpenQuestion({ draft, outcome, hasCustomerWritten, reasonCode }: StoredChat, now: number): OpenQuestion {
+export function findOpenQuestion({ draft, outcome, hasCustomerWritten, reasonCode, codAmount }: StoredChat, now: number): OpenQuestion {
   if (draft) return findQuestion(draft, now)
   if (outcome) return { goal: 'all done' }
-  return pickFirstQuestion(hasCustomerWritten ? 'ANYTHING' : reasonCode, now)
+  return pickFirstQuestion(hasCustomerWritten ? 'ANYTHING' : reasonCode, codAmount, now)
 }

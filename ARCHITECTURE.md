@@ -14,7 +14,7 @@ Customers write "actually no make it 28" and "bade masjid ke samne wali gali me"
 2. STOP is checked first, by code. It works when every AI is down.
 3. The message is saved, so the desk sees it even if the rest fails.
 4. A tapped button or a plain "yes" under a plan skips the AI. The button came from my code, so its meaning is known.
-5. My small model marks the address. Code cuts it out, with names and phone numbers. If a pincode comes in while an address is being fixed, code answers that itself. The AI once accepted one Dellivery doesn't serve, and I only found out at the last yes.
+5. My small model marks the address. Code cuts it out, with names and phone numbers. If the message is only an address with a pincode, code answers it. If there is more in it, like "cancel it" or "come on the 30th", the AI reads the rest. Code still checks the pincode, because the AI once accepted one Dellivery doesn't serve, and I only found out at the last yes.
 6. Gemini gets the rules, the parcel, the open days and the chat so far. It answers with text or calls a tool, like `propose_visit`.
 7. `plan.ts` approves or refuses the call. A refusal goes back with the reason, so Gemini can offer something else.
 8. `check.ts` reads the reply before it goes out. Wrong date, wrong price, a promise about money, "booked" when nothing is, or a finished plan that isn't shown: Gemini gets one more try, and after that a fixed sentence goes out. The wrong language gets one more try too, but then the answer goes out anyway. A good answer in the wrong language still beats no answer.
@@ -83,7 +83,11 @@ The timeline in the console is the TMS's own timeline, plus the chat and the cha
 
 - An address without a number or a word like "nagar" or "ke paas", written when nobody asked for one, can reach the AI. My model used to hide "tmrw mrng" as a place, so outside address questions it now needs that second sign.
 - "kya hua?" can still get an English answer. The code only checks the letters, the AI picks the language.
-- If a customer wants another day while the agent asks for the time, the text asks for the day but the buttons still show times.
+- If the AI asks "which day?" again without naming the days, the buttons can still show times.
+- If a customer sends half of a new address and then says "same address, only another day", the agent can keep asking for the other half.
+- A house without a number, like "Krishna Bhawan, MG Road", is not accepted. An address without a landmark can be read wrong.
+- My model can take a day word right after the address, like "411021, parso subah", for a part of the house line. The customer sees it before saying yes.
+- "No" to a plan drops all of it, so the customer starts from the menu again.
 - If the new pincode is in another city, the TMS still gets the old city name.
 - TMS keys sent to the test endpoints are stored in the database as they are. In a real system they'd be encrypted.
 - Nothing deletes old chats yet. Legal has to say when.
