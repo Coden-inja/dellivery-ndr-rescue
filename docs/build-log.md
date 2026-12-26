@@ -157,3 +157,17 @@ Two things we only found by playing real chats. When the customer said "ok do it
 A tap on a button skips the AI. We made the button, so we know what it means, and the answer is instant.
 
 The same evening showed that the TMS had two parcels marked as opted out, and we would still have written to them. We only checked our own STOP list. Now we ask the TMS too before the first message.
+
+## 12. The model that learned our word list by heart
+
+Status: second training is next
+
+We hide addresses before anything goes to Gemini, so our own server has to spot them. Our word lists miss a lot of them. So we took a small ready model (17M, Apache licence) and trained it to mark house, landmark and pincode. Claude wrote the training messages. Two test files stay out of training: 851 messages filled in by a script, and 66 typed one by one.
+
+After four rounds the training looked perfect, with an error of almost zero. The test did not. It noticed all 35 typed addresses (the word lists find 27), but it also saw an address in 12 of 31 messages that had none. The word lists do that twice. "I am at the hospital, come tomorrow" became a landmark.
+
+The reason was our cases, not the number of rounds. Each language had about 12 streets and 12 landmarks, repeated thousands of times. The model memorized them and fell over the first "neela gate" it met. Now names are put together from parts, one in three is pure nonsense, and there are many more messages where someone is only at a hospital or a temple.
+
+Reading the mistakes one by one also showed a bug of ours. In "ghar no 12" the model sees a lone space before the 12, and we had marked that space as "not an address". So it learned to cut house numbers in two.
+
+The word lists stay in the app until the model beats them on both tests.

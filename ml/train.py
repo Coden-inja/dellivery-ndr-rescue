@@ -23,6 +23,7 @@ from pii import PIIExtractor  # noqa: E402  the ready model brings its own loade
 TAGS = ["O", "B-H", "I-H", "B-L", "I-L", "B-P", "I-P"]
 TESTS = ["new_sentences.jsonl", "by_hand.jsonl"]
 ROUNDS, BATCH = int(sys.argv[3]), 16
+SKIP = -100  # pieces with this tag do not count in training
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(7)
 random.seed(7)
@@ -32,23 +33,35 @@ def read_cases(name):
     return [json.loads(line) for line in (HERE / name).read_text(encoding="utf8").splitlines()]
 
 
+def cut_text(tokenizer, text):
+    """Piece numbers and where each piece is in the text. A lone space gets an empty place (0, 0)."""
+    encoded = tokenizer(text, return_offsets_mapping=True)
+    ids = encoded["input_ids"]
+    pieces = tokenizer.convert_ids_to_tokens(ids)
+    places = [(0, 0) if piece == "▁" else place for piece, place in zip(pieces, encoded["offset_mapping"])]
+    return ids, places
+
+
 def to_tags(tokenizer, case):
     """The model reads pieces of words, so every piece gets the tag of the part it lies in."""
-    encoded = tokenizer(case["text"], return_offsets_mapping=True)
+    ids, places = cut_text(tokenizer, case["text"])
     tags = []
-    for start, end in encoded["offset_mapping"]:
+    for start, end in places:
+        if start == end:
+            tags.append(SKIP)  # "ghar no 12" has a lone space before 12. Tagging it cut the house in two.
+            continue
         while start < end and case["text"][start].isspace():
             start += 1
-        span = next((s for s in case["spans"] if start < end and s["start"] <= start < s["end"]), None)
+        span = next((s for s in case["spans"] if s["start"] <= start < s["end"]), None)
         is_first = span and start == span["start"]
         tags.append(TAGS.index(("B-" if is_first else "I-") + span["label"]) if span else 0)
-    return encoded["input_ids"], tags
+    return ids, tags
 
 
 def make_batch(rows, pad_id):
     longest = max(len(ids) for ids, _ in rows)
     ids = torch.tensor([row + [pad_id] * (longest - len(row)) for row, _ in rows])
-    tags = torch.tensor([row + [-100] * (longest - len(row)) for _, row in rows])  # -100 is skipped by the loss
+    tags = torch.tensor([row + [SKIP] * (longest - len(row)) for _, row in rows])
     return ids.to(DEVICE), tags.to(DEVICE)
 
 
@@ -70,7 +83,7 @@ def train(model, tokenizer, rows, first_round):
         total = 0.0
         for start in range(0, len(rows), BATCH):
             ids, tags = make_batch(rows[start:start + BATCH], pad_id)
-            loss = torch.nn.functional.cross_entropy(run(model, ids, pad_id).flatten(0, 1), tags.flatten(), ignore_index=-100)
+            loss = torch.nn.functional.cross_entropy(run(model, ids, pad_id).flatten(0, 1), tags.flatten(), ignore_index=SKIP)
             optimizer.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -81,11 +94,11 @@ def train(model, tokenizer, rows, first_round):
         torch.save({"round": round_number, "weights": model.state_dict()}, SAVED)
 
 
-def read_parts(case, tags, offsets):
+def read_parts(case, tags, places):
     """The text the model marked, per label. Pieces that touch are one part."""
     parts = {"H": [], "L": [], "P": []}
     previous = 0
-    for tag, (start, end) in zip(tags, offsets):
+    for tag, (start, end) in zip(tags, places):
         if tag and start < end:
             label = TAGS[tag][-1]
             is_new = TAGS[tag][0] == "B" or not previous or TAGS[previous][-1] != label
@@ -123,9 +136,9 @@ def score(guess_parts, cases, stage, name):
 
 def score_new_model(model, tokenizer, stage):
     def guess_parts(case):
-        encoded = tokenizer(case["text"], return_offsets_mapping=True)
-        hidden = model.backbone(input_ids=torch.tensor([encoded["input_ids"]], device=DEVICE)).last_hidden_state
-        return read_parts(case, model.head(hidden)[0].argmax(-1).tolist(), encoded["offset_mapping"])
+        ids, places = cut_text(tokenizer, case["text"])
+        hidden = model.backbone(input_ids=torch.tensor([ids], device=DEVICE)).last_hidden_state
+        return read_parts(case, model.head(hidden)[0].argmax(-1).tolist(), places)
 
     model.eval()
     for name in TESTS:
@@ -153,7 +166,7 @@ def export(model, tokenizer):
     model.to("cpu").eval()
     example = torch.tensor([tokenizer("ghar no 12, pipal mandir ke paas")["input_ids"]])
     length = torch.export.Dim("length", min=2, max=512)
-    torch.onnx.export(ForExport(model), (example,), str(OUT / "address.onnx"), dynamo=True, external_data=False,
+    torch.onnx.export(ForExport(model).eval(), (example,), str(OUT / "address.onnx"), dynamo=True, external_data=False,
                       input_names=["input_ids"], output_names=["scores"], dynamic_shapes={"input_ids": {1: length}})
 
 
