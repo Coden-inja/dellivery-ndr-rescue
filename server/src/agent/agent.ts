@@ -1,21 +1,22 @@
-import { looksLikeAddress, readAddress, type AddressParts } from '../address.ts'
+import { looksLikeAddress, readAddress } from '../address.ts'
 import type { Clock } from '../clock.ts'
-import type { Db, StoredChat } from '../db.ts'
+import type { Db, Message, StoredChat } from '../db.ts'
 import type { TmsClient } from '../tms/client.ts'
 import { TmsRejected, TmsUnavailable } from '../tms/http.ts'
+import type { Ndr, Write } from '../tms/types.ts'
 import { prepareWrite, sendSavedWrite, type SavedWrite } from '../tms/writes.ts'
-import { findChoices } from './choices.ts'
-import { decide } from './decide.ts'
+import { findChoices, findOpenQuestion } from './choices.ts'
 import type { AskLlm } from './gemini.ts'
-import { hidePrivate } from './privacy.ts'
-import { guessLanguage, readYesOrNo } from './quick.ts'
-import { writeOpening, writeReply } from './reply.ts'
+import { guessLanguage, isPlainYes, type Language } from './language.ts'
+import { findQuestion, runTool, type Draft, type ToolCall } from './plan.ts'
+import { describeHiddenAddress, hidePrivate, toContents } from './privacy.ts'
+import { writeDone, writeOpening, writeQuestion } from './reply.ts'
 import { SENTENCES } from './sentences.ts'
 import { isStop } from './stop.ts'
-import { understand, type Language, type Understanding } from './understand.ts'
+import { talk } from './talk.ts'
 
 type AgentParts = {
-  db: Pick<Db, 'openChat' | 'getChat' | 'addMessage' | 'saveTurn' | 'stopChat' | 'allowChat' | 'isStopped' | 'setWriteState' | 'markForDesk'>
+  db: Pick<Db, 'openChat' | 'getChat' | 'getRecentMessages' | 'addMessage' | 'saveTurn' | 'stopChat' | 'allowChat' | 'isStopped' | 'setWriteState' | 'markForDesk'>
   ask: AskLlm
   getTms: (tmsKey: string | null) => TmsClient
   clock: Clock
@@ -27,7 +28,7 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
   async function startChat(awb: string, tmsKey: string | null) {
     const ndr = await getTms(tmsKey).getNdr(awb)
     if (!ndr) return undefined
-    if (tmsKey === null && (await db.isStopped(ndr.customer.phone))) return undefined
+    if (tmsKey === null && (await hasOptedOut(ndr))) return undefined
 
     const language = readTmsLanguage(ndr.customer.preferred_language)
     const { id, isNew } = await db.openChat(ndr, tmsKey, language)
@@ -35,6 +36,13 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     const opening = writeOpening(ndr, language, clock.now())
     await db.addMessage(id, 'agent', opening)
     return { id, messages: [opening] }
+  }
+
+  // The TMS also knows about people who said no somewhere else, on a call for example.
+  async function hasOptedOut({ awb, customer }: Ndr) {
+    if (await db.isStopped(customer.phone)) return true
+    const { opted_out } = await getTms(null).getShipment(awb)
+    return opted_out
   }
 
   const handleMessage = (chatId: string, text: string) => waitForTurn(chatId, () => takeTurn(chatId, text))
@@ -104,43 +112,75 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
   }
 
   async function answer(chat: StoredChat, text: string) {
-    const masked = hidePrivate(text, chat.customerName)
-    const said = await readMessage(chat, text, masked)
-    if (!said) {
-      const { draft, failedTries, language } = chat
-      await db.saveTurn(chat.id, text, { draft, failedTries, language, needsDesk: true })
-      return SENTENCES.handToDesk[language]
-    }
+    const startedAt = clock.now()
+    const history = await db.getRecentMessages(chat.id)
+    // Saved before anything else, so the desk sees it even when the rest fails.
+    await db.addMessage(chat.id, 'customer', text)
 
-    const address: AddressParts = said.intent === 'address' ? readAddress(text) : {}
-    const decision = decide(chat, {
-      said,
-      address,
-      isPincodeServed: await isServed(chat, address.pincode),
-      city: chat.address.city,
-      now: clock.now(),
-      quietMs: chat.lastMessageAt ? clock.now() - chat.lastMessageAt.getTime() : 0,
-    })
-    const { draft, failedTries, write, say } = decision
-    const saved = write && prepareWrite(chat.awb, write)
-    const needsDesk = say.goal === 'hand to desk'
-    await db.saveTurn(chat.id, text, { draft, failedTries, language: said.language, needsDesk }, saved)
-
-    const sent = saved ? await sendFix(chat, saved) : undefined
-    if (sent?.kind === 'refused') return SENTENCES.handToDesk[said.language]
-    if (sent?.kind === 'unknown') return SENTENCES.noted[said.language]
-    return writeReply(ask, decision, said.language, masked, sent?.paymentLink)
+    const tapped = findTappedCall(chat, text, startedAt)
+    const { reply, steps } = tapped ? await answerTap(chat, tapped) : await answerWithAi(chat, text, history)
+    logTurn({ chat: chat.id, steps, ms: clock.now() - startedAt })
+    return reply
   }
 
-  async function readMessage(chat: StoredChat, text: string, masked: string): Promise<Understanding | undefined> {
-    const tapped = findChoices(chat, clock.now()).find(choice => choice.text === text.trim())
-    if (tapped) return { ...tapped.means, language: chat.language }
+  function findTappedCall(chat: StoredChat, text: string, now: number) {
+    const choices = findChoices(chat, now)
+    const tapped = choices.find(choice => choice.text === text.trim())
+    if (tapped) return tapped.call
+    const yes = choices.find(choice => choice.call.name === 'confirm')
+    return isPlainYes(text) ? yes?.call : undefined
+  }
 
-    const language = guessLanguage(text, chat.language)
-    const yesOrNo = readYesOrNo(text)
-    if (yesOrNo) return { intent: yesOrNo, day: 'none', slot: 'none', language }
-    if (looksLikeAddress(text)) return { intent: 'address', day: 'none', slot: 'none', language }
-    return understand(ask, masked)
+  async function answerTap(chat: StoredChat, call: ToolCall) {
+    const steps = ['tap', call.name]
+    const now = clock.now()
+    const result = runTool(call, {
+      chat, now, quietMs: getQuietMs(chat, now), address: {}, isPincodeServed: true, city: chat.address.city, codAmount: chat.codAmount,
+    })
+    if (result.kind === 'approved') {
+      const sent = await carryOut(chat, result.write, result.draft)
+      if (sent.kind !== 'done') return { reply: writeTrouble(sent.kind, chat.language), steps }
+      if (result.draft) await saveDraft(chat, { ...result.draft, isShown: true })
+      return { reply: writeDone(result.write, result, chat.language, now, sent.paymentLink), steps }
+    }
+    const draft = result.kind === 'planned' ? result.draft : chat.draft
+    await saveDraft(chat, draft && { ...draft, isShown: true })
+    const question = draft ? findQuestion(draft, now) : findOpenQuestion({ ...chat, draft, hasCustomerWritten: true }, now)
+    return { reply: writeQuestion(question, chat.language), steps }
+  }
+
+  async function answerWithAi(chat: StoredChat, text: string, history: Message[]) {
+    const now = clock.now()
+    const isAddress = looksLikeAddress(text) || isMissingLandmark(chat, text)
+    const address = isAddress ? readAddress(text) : {}
+    const result = await talk(ask, {
+      chat, now, address,
+      history: toContents(history, chat.customerName),
+      message: isAddress ? describeHiddenAddress(address) : hidePrivate(text, chat.customerName),
+      isPincodeServed: await isServed(chat, address.pincode),
+      quietMs: getQuietMs(chat, now),
+      carryOut: (write, next) => carryOut(chat, write, next),
+    })
+    const { steps } = result
+    if (result.kind === 'no answer') {
+      await db.markForDesk(chat.id)
+      return { reply: SENTENCES.handToDesk[chat.language], steps: [...steps, result.kind] }
+    }
+    if (result.kind !== 'reply') return { reply: writeTrouble(result.kind, chat.language), steps: [...steps, result.kind] }
+
+    const language = guessLanguage(result.text, chat.language)
+    await db.saveTurn(chat.id, { draft: result.draft, language, needsDesk: result.needsDesk })
+    return { reply: result.text, steps }
+  }
+
+  const saveDraft = (chat: StoredChat, draft: Draft | null, saved?: SavedWrite) =>
+    db.saveTurn(chat.id, { draft, language: chat.language, needsDesk: false }, saved)
+
+  // The plan and its write are saved together before the TMS hears of it, so a crash loses neither.
+  async function carryOut(chat: StoredChat, write: Write, next: Draft | null) {
+    const saved = prepareWrite(chat.awb, write)
+    await saveDraft(chat, next, saved)
+    return sendFix(chat, saved)
   }
 
   async function isServed(chat: StoredChat, pincode?: string) {
@@ -167,6 +207,23 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
   }
 
   return { startChat, handleMessage, sendFromDesk }
+}
+
+// "Pipal mandir" alone could be small talk, but not when we just asked for a landmark.
+function isMissingLandmark(chat: StoredChat, text: string) {
+  const isAskedNow = chat.draft?.fix === 'address' && !chat.draft.address?.landmark
+  return isAskedNow && Boolean(readAddress(text).landmark)
+}
+
+const getQuietMs = (chat: StoredChat, now: number) => (chat.lastMessageAt ? now - chat.lastMessageAt.getTime() : 0)
+
+function writeTrouble(kind: 'refused' | 'unknown', language: Language) {
+  return SENTENCES[kind === 'refused' ? 'handToDesk' : 'noted'][language]
+}
+
+// One line per message in the server log. Never what the customer wrote.
+function logTurn(turn: { chat: string; steps: string[]; ms: number }) {
+  console.log(`turn ${JSON.stringify(turn)}`)
 }
 
 function readTmsLanguage(language: string | null): Language {

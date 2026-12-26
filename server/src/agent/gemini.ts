@@ -3,11 +3,19 @@ const TIMEOUT_MS = 8_000
 const FIRST_MODEL = 'gemini-3.5-flash-lite'
 const OTHERS_TO_TRY = 2
 
-export type Question = { instructions: string; message: string; schema: object }
+// Google's own format. A part can also carry a "thoughtSignature" that has to go back untouched.
+export type Part = {
+  text?: string
+  functionCall?: { id?: string; name: string; args?: Record<string, unknown> }
+  functionResponse?: { id?: string; name: string; response: object }
+}
+export type Content = { role: 'user' | 'model'; parts: Part[] }
+
+export type Question = { instructions: string; contents: Content[]; tools: object[] }
 
 export type SaveModel = (model: string) => Promise<void>
 
-export type AskLlm = (question: Question) => Promise<{ kind: 'ok'; text: string } | { kind: 'no answer' }>
+export type AskLlm = (question: Question) => Promise<{ kind: 'ok'; content: Content } | { kind: 'no answer' }>
 
 // Google retires models every few months. We stay on one that works, and only
 // ask what else exists when it is refused. saveModel makes the switch survive a restart.
@@ -55,7 +63,7 @@ async function listModels(apiKey: string): Promise<string[]> {
   }
 }
 
-type ModelAnswer = { kind: 'ok'; text: string } | { kind: 'retired' | 'busy' | 'unreachable' }
+type ModelAnswer = { kind: 'ok'; content: Content } | { kind: 'retired' | 'busy' | 'unreachable' }
 
 async function askModel(apiKey: string, model: string, question: Question): Promise<ModelAnswer> {
   try {
@@ -64,8 +72,8 @@ async function askModel(apiKey: string, model: string, question: Question): Prom
       headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: question.instructions }] },
-        contents: [{ role: 'user', parts: [{ text: question.message }] }],
-        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: question.schema },
+        contents: question.contents,
+        tools: [{ functionDeclarations: question.tools }],
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     })
@@ -74,7 +82,8 @@ async function askModel(apiKey: string, model: string, question: Question): Prom
       return { kind: response.status === 404 ? 'retired' : 'busy' }
     }
     const data = await response.json()
-    return { kind: 'ok', text: data.candidates[0].content.parts[0].text }
+    const content = data.candidates[0].content
+    return content.parts?.length > 0 ? { kind: 'ok', content } : { kind: 'busy' }
   } catch (error) {
     console.warn(`Gemini ${model} did not answer: ${error}`)
     return { kind: 'unreachable' }

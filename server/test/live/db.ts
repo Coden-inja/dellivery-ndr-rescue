@@ -18,7 +18,7 @@ const ndr: Ndr = {
   customer: { name: 'Test Person', phone: '9000000000', preferred_language: null },
   address: { line1: 'Flat 1', city: 'Mumbai', pincode: '400021' }, items: [],
 }
-const booked: TurnResult = { draft: null, failedTries: 0, language: 'hinglish', needsDesk: false }
+const booked: TurnResult = { draft: null, language: 'hinglish', needsDesk: false }
 const visit = { action: 'reattempt', body: { date: '2026-12-28', slot: 'morning' } } as const
 
 const makeOlder = (key: string) =>
@@ -38,7 +38,10 @@ after(async () => {
 test('saves a turn, finds the unsent booking, and marks the chat booked', async () => {
   const { id } = await db.openChat(ndr, 'grader key', 'en')
   const saved = prepareWrite('A1', visit)
-  await db.saveTurn(id, 'haan', booked, saved)
+  await db.addMessage(id, 'agent', 'Shall we come?')
+  await db.addMessage(id, 'customer', 'haan')
+  assert.deepEqual((await db.getRecentMessages(id)).map(message => message.text), ['Shall we come?', 'haan'])
+  await db.saveTurn(id, booked, saved)
   assert.deepEqual(await db.getPendingWrites(), []) // it may still be on its way
   await makeOlder(saved.key)
   assert.deepEqual(await db.getPendingWrites(), [{ saved, chatId: id, tmsKey: 'grader key' }])
@@ -53,9 +56,9 @@ test('saves a turn, finds the unsent booking, and marks the chat booked', async 
 test('keeps nothing when one part of the turn fails', async () => {
   const { id } = await db.openChat(ndr, null, 'en')
   const saved = prepareWrite('A1', visit)
-  await db.saveTurn(id, 'haan', booked, saved)
+  await db.saveTurn(id, booked, saved)
   const draft = { fix: 'visit' } as const
-  await assert.rejects(db.saveTurn(id, 'again', { ...booked, draft }, saved)) // the key is already used
+  await assert.rejects(db.saveTurn(id, { ...booked, draft }, saved)) // the key is already used
   assert.equal((await db.getChat(id))?.draft, null)
 })
 
@@ -63,10 +66,10 @@ test('forgets an unsent morning once the customer moved to evening', async () =>
   const { id } = await db.openChat({ ...ndr, ndr_id: 'N4' }, null, 'en')
   const morning = prepareWrite('A1', visit)
   const evening = prepareWrite('A1', { action: 'reattempt', body: { date: '2026-12-28', slot: 'evening' } })
-  await db.saveTurn(id, 'haan', booked, morning)
+  await db.saveTurn(id, booked, morning)
   await makeOlder(morning.key)
   assert.ok((await db.getPendingWrites()).some(row => row.saved.key === morning.key))
-  await db.saveTurn(id, 'haan', booked, evening)
+  await db.saveTurn(id, booked, evening)
   assert.ok(!(await db.getPendingWrites()).some(row => row.saved.key === morning.key))
 })
 
@@ -115,14 +118,14 @@ test('the desk list, the filters and the numbers', async () => {
 
   const before = await deskDb.getNumbers()
   const saved = prepareWrite('A5', visit)
-  await db.saveTurn(id, 'haan', booked, saved)
+  await db.saveTurn(id, booked, saved)
   await db.setWriteState(saved, 'done')
   const after = await deskDb.getNumbers()
   assert.equal(after.booked, before.booked + 1)
   assert.equal(typeof after.medianMinutes, 'number')
   assert.equal((await deskDb.listParcels({ status: 'booked', search: 'A5', page: 1 })).parcels.length, 1)
   assert.equal((await deskDb.getWrites(id))[0].state, 'done')
-  assert.equal((await deskDb.getMessages(id)).length, 2)
+  assert.equal((await deskDb.getMessages(id)).length, 1)
 
   const [theirs] = (await deskDb.listParcels({ status: null, search: '', page: 1 })).parcels.filter(parcel => parcel.tmsKey)
   assert.equal(theirs, undefined)

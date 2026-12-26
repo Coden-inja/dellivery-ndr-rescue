@@ -1,7 +1,5 @@
-import type { Language } from './understand.ts'
+import type { Language } from './language.ts'
 
-// What we say when the LLM is down or writes something we can't send.
-// The English column is also what we ask the LLM to say in its own words.
 export const SENTENCES = {
   hello: {
     en: 'Hello [NAME], this is Dellivery. We could not deliver your [BRAND] parcel.',
@@ -14,12 +12,6 @@ export const SENTENCES = {
     hi: 'कूरियर को पता नहीं मिला।',
     hinglish: 'Courier ko address nahi mila.',
     ta: 'கூரியரால் முகவரியைக் கண்டுபிடிக்க முடியவில்லை.',
-  },
-  offTopic: {
-    en: 'We can only help with this parcel.',
-    hi: 'हम सिर्फ़ इस पार्सल में मदद कर सकते हैं।',
-    hinglish: 'Hum sirf is parcel mein madad kar sakte hain.',
-    ta: 'இந்த பார்சல் பற்றி மட்டுமே எங்களால் உதவ முடியும்.',
   },
   noMoneyOff: {
     en: "Sorry, we can't offer a refund, a discount or free delivery.",
@@ -62,12 +54,6 @@ export const SENTENCES = {
     hi: '[DAY] को कौन सा समय ठीक रहेगा: [SLOTS]?',
     hinglish: '[DAY] ko kaunsa time theek rahega: [SLOTS]?',
     ta: '[DAY] அன்று எந்த நேரம் வசதி: [SLOTS]?',
-  },
-  pincodeNotServed: {
-    en: "We don't deliver to that pincode.",
-    hi: 'उस पिनकोड पर हमारी डिलीवरी नहीं है।',
-    hinglish: 'Us pincode par hamari delivery nahi hai.',
-    ta: 'அந்த பின்கோடுக்கு டெலிவரி இல்லை.',
   },
   askAddress: {
     en: 'Please send us: [MISSING].',
@@ -122,12 +108,6 @@ export const SENTENCES = {
     hi: 'धन्यवाद, अब आपको कुछ नहीं करना है।',
     hinglish: 'Thank you, ab aapko kuch nahi karna hai.',
     ta: 'நன்றி, நீங்கள் வேறு எதுவும் செய்ய வேண்டியதில்லை.',
-  },
-  closePolitely: {
-    en: "Sorry for the trouble. Write STOP if you don't want more messages.",
-    hi: 'परेशानी के लिए माफ़ी। और मैसेज नहीं चाहिए तो STOP लिखिए।',
-    hinglish: 'Pareshani ke liye sorry. Aur message nahi chahiye to STOP likhiye.',
-    ta: 'சிரமத்திற்கு மன்னிக்கவும். மேலும் செய்திகள் வேண்டாம் என்றால் STOP என்று அனுப்புங்கள்.',
   },
   noted: {
     en: 'We have noted this. Our team will confirm it here soon.',

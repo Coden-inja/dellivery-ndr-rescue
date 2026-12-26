@@ -141,3 +141,19 @@ Sometimes the TMS stays down through all six tries. The customer has said yes, a
 That looked finished until we played it through with a customer who changes their mind. Monday morning is pending. They move to Monday evening, and that one goes through. A minute later the job finds the old morning booking and sends it. If the TMS never got it the first time, the parcel is back on the morning, and nobody asked for that.
 
 The key can't help here, because these really are two different bookings. So the job only sends the newest plan of a chat. It also checks the clock first, for the same reason as in number 8: a booking for this morning is useless in the evening, and the TMS would accept it.
+
+## 11. "Actually no make it 28" became a house
+
+Status: built
+
+The first real chat on the live site went wrong in four messages. The customer picked Tuesday, then wrote "actually no make it 28". We answered by asking for a landmark and a pincode. They asked "is date confirmed? you never asked time" and got the landmark question again.
+
+The first fix was a list of small rules: how to read a date number, what a house looks like, that "mandir" is a landmark. It fixed that chat and would have broken on the next one. The real problem was the design. We gave the AI one lonely message without the conversation, let it pick a label, and then let it reword a sentence we had already chosen. It could understand a question like "how much do I pay?" and still had no way to answer it.
+
+So we looked at how others build this (OpenAI's airline demo, the agent in Sierra's tau2-bench) and turned it around. Gemini now gets the whole chat as real turns, the rules, the open days and the parcel. It writes its own replies and calls tools like `propose_visit`. Our code approves each call: is the day open, is the plan complete, did our last message really show it. Only a yes to a plan the customer has seen reaches the TMS. Before a reply goes out, code checks it for wrong dates, wrong prices, promises about money, and "booked" when nothing is. If something is wrong, Gemini hears why and gets one more try.
+
+Two things we only found by playing real chats. When the customer said "ok do it", Gemini sometimes proposed the same plan again. We counted that as a new plan that nobody had seen, and booked nothing. And it liked to promise that the courier will call first, which nobody knows.
+
+A tap on a button skips the AI. We made the button, so we know what it means, and the answer is instant.
+
+The same evening showed that the TMS had two parcels marked as opted out, and we would still have written to them. We only checked our own STOP list. Now we ask the TMS too before the first message.

@@ -19,7 +19,6 @@ create table chats (
   id uuid primary key default gen_random_uuid(), -- it is in the customer's link, so it can't be guessable
   ndr_id bigint not null references ndrs (id),
   draft jsonb, -- the fix the customer hasn't said yes to yet
-  failed_tries integer not null default 0,
   handled_by text not null default 'agent' check (handled_by in ('agent', 'desk')),
   needs_desk boolean not null default false, -- the desk should look, but the agent keeps answering until they take over
   language text not null, -- the one we are talking in now

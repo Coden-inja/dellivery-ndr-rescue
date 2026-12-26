@@ -1,3 +1,5 @@
+import type { AskLlm, Question } from '../src/agent/gemini.ts'
+import type { ToolCall } from '../src/agent/plan.ts'
 import type { TmsClient } from '../src/tms/client.ts'
 import type { Write } from '../src/tms/types.ts'
 import { prepareWrite, sendSavedWrite, type SavedWrite, type SetWriteState } from '../src/tms/writes.ts'
@@ -32,4 +34,20 @@ export function createMemoryStore() {
     getPending: () => rows.filter(row => row.state === 'pending').map(row => row.saved),
     getStates: () => rows.map(row => row.state),
   }
+}
+
+// Calls the tools we listed for a message. Its replies never pass our check, so the tests see
+// our own sentences, unless a reply is given.
+export function createFakeGemini(toolsFor: Record<string, ToolCall[]>, replies: string[] = []) {
+  const questions: Question[] = []
+  const ask: AskLlm = async question => {
+    questions.push(structuredClone(question))
+    const newest = question.contents.at(-1)!.parts[0]!
+    const calls = newest.text === undefined ? undefined : toolsFor[newest.text]
+    if (calls) return { kind: 'ok', content: { role: 'model', parts: calls.map(functionCall => ({ functionCall })) } }
+    const isKnown = newest.functionResponse || newest.text?.startsWith('(Our system')
+    const text = replies.shift() ?? (isKnown ? 'See you on the 99th' : undefined)
+    return text ? { kind: 'ok', content: { role: 'model', parts: [{ text }] } } : { kind: 'no answer' }
+  }
+  return { ask, questions }
 }

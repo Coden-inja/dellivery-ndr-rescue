@@ -1,4 +1,4 @@
-import { writeLateNews } from './agent/reply.ts'
+import { writeDone } from './agent/reply.ts'
 import type { Clock } from './clock.ts'
 import { checkDay, findOpenSlots } from './dates.ts'
 import type { Db } from './db.ts'
@@ -33,7 +33,7 @@ export async function finishWrites({ db, getTms, clock }: Parts) {
     const chat = (await db.getChat(chatId))!
     const isSilenced = chat.outcome === 'stopped' || (chat.tmsKey === null && (await db.isStopped(chat.phone)))
     if (isSilenced) return
-    await db.addMessage(chatId, 'agent', writeLateNews(write, chat, clock.now(), paymentLink))
+    await db.addMessage(chatId, 'agent', writeDone(write, chat, chat.language, clock.now(), paymentLink))
   }
 }
 

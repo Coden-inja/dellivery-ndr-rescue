@@ -7,17 +7,16 @@ import type { DeskDb } from '../src/desk-db.ts'
 import { createLogin } from '../src/login.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
-import { createTestClock } from './helpers.ts'
+import { createFakeGemini, createTestClock } from './helpers.ts'
 import { createMemoryDb } from './memory-db.ts'
 
 const clock = createTestClock()
 const tms = await startFakeTms({ now: clock.now })
 const db = createMemoryDb(clock.now)
 const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
-const meaning = { intent: 'reattempt', day: 'tomorrow', slot: 'morning', language: 'en' }
 const agent = createAgent({
   db, clock, getTms: () => client,
-  ask: async ({ message }) => (message === 'tomorrow morning' ? { kind: 'ok', text: JSON.stringify(meaning) } : { kind: 'no answer' }),
+  ask: createFakeGemini({ 'tomorrow morning': [{ name: 'propose_visit', args: { date: '2026-12-29', slot: 'morning' } }] }).ask,
 })
 // The real queries are checked on Postgres in live/db.ts.
 const deskDb = {

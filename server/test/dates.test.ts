@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { checkDay, findOpenDays, findOpenSlots, toDate } from '../src/dates.ts'
+import { checkDay, findOpenDays, findOpenSlots, listNextWeek, toDate } from '../src/dates.ts'
 
 const inIndia = (dateAndTime: string) => Date.parse(`${dateAndTime}:00+05:30`)
 
@@ -49,4 +49,10 @@ test('today is gone 2 hours before the evening ends', () => {
 test('offers every open day and skips Sunday', () => {
   assert.deepEqual(findOpenDays(friday), ['2027-01-01', '2027-01-02', '2027-01-04'])
   assert.deepEqual(findOpenDays(inIndia('2026-12-28T22:00')), ['2026-12-29', '2026-12-30', '2026-12-31'])
+})
+
+test('lists each weekday once, so a date number has one meaning', () => {
+  const days = listNextWeek(monday)
+  assert.equal(days[0], 'monday 2026-12-28')
+  assert.equal(days.at(-1), 'sunday 2027-01-03')
 })

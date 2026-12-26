@@ -1,49 +1,44 @@
-import type { DayWord } from '../dates.ts'
 import type { StoredChat } from '../db.ts'
-import { findQuestion } from './decide.ts'
+import { findQuestion, type OpenQuestion, type ToolCall } from './plan.ts'
 import { nameDay, pickFirstQuestion } from './reply.ts'
 import { CHOICE_NAMES, SLOT_NAMES } from './sentences.ts'
-import type { Understanding } from './understand.ts'
 
-type Choice = { text: string; means: Pick<Understanding, 'intent' | 'day' | 'slot'> }
+type Choice = { text: string; call: ToolCall }
+
+const WISHES = [
+  { name: 'reattempt', tool: 'propose_visit' },
+  { name: 'address', tool: 'propose_address' },
+  { name: 'pay online', tool: 'propose_online_payment' },
+  { name: 'return', tool: 'propose_cancel' },
+] as const
 
 // The buttons under our last question. A tap sends its text like any other message,
-// and because we made the text ourselves, we know what it means without the LLM.
+// and because we made the text ourselves, we know which tool it means without the AI.
 export function findChoices(chat: StoredChat, now: number): Choice[] {
-  const { language, draft } = chat
-  if (chat.handledBy === 'desk' || chat.outcome) return []
+  const { language, handledBy, outcome, draft } = chat
+  if (handledBy === 'desk' || (outcome && !draft)) return []
 
-  const say = draft
-    ? findQuestion(draft, now)
-    : pickFirstQuestion(chat.hasCustomerWritten ? 'ANYTHING' : chat.reasonCode, now)
-
-  switch (say.goal) {
+  const question = findOpenQuestion(chat, now)
+  switch (question.goal) {
     case 'ask day':
-      return say.days.map(date => ({
-        text: nameDay(date, language),
-        means: { intent: 'reattempt', day: weekdayOf(date), slot: 'none' },
-      }))
+      return question.days.map(date => ({ text: nameDay(date, language), call: { name: 'propose_visit', args: { date } } }))
     case 'ask slot':
-      return say.slots.map(slot => ({
-        text: SLOT_NAMES[slot][language],
-        means: { intent: 'reattempt', day: 'none', slot },
-      }))
+      return question.slots.map(slot => ({ text: SLOT_NAMES[slot][language], call: { name: 'propose_visit', args: { slot } } }))
     case 'ask yes':
-      return (['yes', 'no'] as const).map(intent => ({
-        text: CHOICE_NAMES[intent][language],
-        means: { intent, day: 'none', slot: 'none' },
-      }))
+      if (!draft?.isShown) return []
+      return [
+        { text: CHOICE_NAMES.yes[language], call: { name: 'confirm', args: {} } },
+        { text: CHOICE_NAMES.no[language], call: { name: 'drop_plan', args: {} } },
+      ]
     case 'ask what to do':
-      return (['reattempt', 'address', 'pay online', 'return'] as const).map(intent => ({
-        text: CHOICE_NAMES[intent][language],
-        means: { intent, day: 'none', slot: 'none' },
-      }))
+      return WISHES.map(({ name, tool }) => ({ text: CHOICE_NAMES[name][language], call: { name: tool, args: {} } }))
     default:
       return []
   }
 }
 
-function weekdayOf(date: string) {
-  const name = new Intl.DateTimeFormat('en', { weekday: 'long', timeZone: 'UTC' }).format(new Date(date))
-  return name.toLowerCase() as DayWord
+export function findOpenQuestion({ draft, outcome, hasCustomerWritten, reasonCode }: StoredChat, now: number): OpenQuestion {
+  if (draft) return findQuestion(draft, now)
+  if (outcome) return { goal: 'all done' }
+  return pickFirstQuestion(hasCustomerWritten ? 'ANYTHING' : reasonCode, now)
 }

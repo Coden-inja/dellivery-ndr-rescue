@@ -2,9 +2,8 @@ import assert from 'node:assert/strict'
 import { afterEach, mock, test } from 'node:test'
 import { createGemini, rankModels } from '../src/agent/gemini.ts'
 import { isStop } from '../src/agent/stop.ts'
-import { readUnderstanding } from '../src/agent/understand.ts'
 
-const question = { instructions: 'sort it', message: 'kal subah', schema: {} }
+const question = { instructions: 'help them', contents: [], tools: [] }
 
 afterEach(() => mock.restoreAll())
 
@@ -78,13 +77,6 @@ test('does not try other models when Google cannot be reached', async () => {
   })
   assert.equal((await createTestGemini().ask(question)).kind, 'no answer')
   assert.equal(request.mock.callCount(), 1)
-})
-
-test('refuses an answer with a word we did not offer', () => {
-  const good = { intent: 'reattempt', day: 'tomorrow', slot: 'morning', language: 'hinglish' }
-  assert.deepEqual(readUnderstanding(JSON.stringify(good)), good)
-  assert.equal(readUnderstanding(JSON.stringify({ ...good, slot: 'night' })), undefined)
-  assert.equal(readUnderstanding('Sure! Here is'), undefined)
 })
 
 test('STOP needs clear words', () => {

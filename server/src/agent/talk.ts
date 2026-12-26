@@ -1,0 +1,113 @@
+import type { AddressParts } from '../address.ts'
+import type { StoredChat } from '../db.ts'
+import type { Write } from '../tms/types.ts'
+import { findProblem, MONEY_PROBLEM, showsPlan } from './check.ts'
+import { findOpenQuestion } from './choices.ts'
+import type { AskLlm, Content, Part } from './gemini.ts'
+import { buildInstructions, describePlan } from './instructions.ts'
+import { isSamePlan, runTool, type Draft, type ToolCall } from './plan.ts'
+import { fillIn, showAddress, writeNoMoneyOff, writeQuestion } from './reply.ts'
+import { TOOLS } from './tools.ts'
+
+const MAX_CALLS = 5
+
+export type WriteAnswer = { kind: 'done'; paymentLink: string | null } | { kind: 'refused' | 'unknown' }
+
+export type Turn = {
+  chat: StoredChat
+  history: Content[]
+  message: string // private details already hidden
+  address: AddressParts
+  isPincodeServed: boolean
+  now: number
+  quietMs: number
+  carryOut: (write: Write, next: Draft | null) => Promise<WriteAnswer>
+}
+
+export type Talk =
+  | { kind: 'reply'; text: string; draft: Draft | null; needsDesk: boolean; steps: string[] }
+  | { kind: 'no answer' | 'refused' | 'unknown'; steps: string[] }
+
+// One turn of the conversation. Gemini either calls tools, and gets their answers back, or writes the reply.
+export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
+  const { now, message } = turn
+  let { chat } = turn
+  let needsDesk = false
+  let paymentLink: string | null = null
+  let hasDoneSomething = false
+  let wasCorrected = false
+  const steps: string[] = [] // for the log
+  const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: message }] }]
+
+  for (let call = 1; call <= MAX_CALLS; call++) {
+    const answer = await ask({ instructions: buildInstructions(chat, now), contents, tools: TOOLS })
+    if (answer.kind === 'no answer') return { kind: 'no answer', steps }
+    contents.push(answer.content)
+
+    const toolCalls = answer.content.parts.flatMap(part => part.functionCall ?? [])
+    if (toolCalls.length > 0) {
+      const responses: Part[] = []
+      for (const { id, name, args = {} } of toolCalls) {
+        steps.push(name)
+        const result = await runAndDescribe({ name, args })
+        if (result === 'refused' || result === 'unknown') return { kind: result, steps }
+        responses.push({ functionResponse: { id, name, response: result } })
+      }
+      contents.push({ role: 'user', parts: responses })
+      continue
+    }
+
+    const reply = answer.content.parts.map(part => part.text ?? '').join('').trim()
+    const problem = findProblem(reply, { chat, customerText: message, now, hasDoneSomething, mustShowLink: paymentLink !== null })
+    if (!problem) return finish(reply)
+
+    steps.push(`problem: ${problem}`)
+    if (problem === MONEY_PROBLEM) return finishWithOurWords(writeNoMoneyOff(findOpenQuestion(chat, now), chat.language))
+    if (wasCorrected) break
+    wasCorrected = true
+    contents.push({ role: 'user', parts: [{ text: `(Our system did not send this. ${problem} Write the message again.)` }] })
+  }
+  return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
+
+  async function runAndDescribe(call: ToolCall): Promise<object | 'refused' | 'unknown'> {
+    if (call.name === 'call_desk') {
+      needsDesk = true
+      return { ok: true, note: 'A colleague will read the chat and reply here.' }
+    }
+    const { address, isPincodeServed, quietMs } = turn
+    const result = runTool(call, { chat, address, isPincodeServed, quietMs, now, city: chat.address.city, codAmount: chat.codAmount })
+    if (result.kind === 'refused') return { ok: false, problem: result.problem, plan: describePlan(chat.draft, now) }
+    if (result.kind === 'planned') {
+      // A changed plan has to be shown again before a yes counts.
+      const isShown = isSamePlan(chat.draft, result.draft) && chat.draft?.isShown
+      chat = { ...chat, draft: result.draft && { ...result.draft, isShown } }
+      return { ok: true, problem: result.problem, plan: describePlan(chat.draft, now) }
+    }
+
+    const sent = await turn.carryOut(result.write, result.draft)
+    if (sent.kind !== 'done') return sent.kind
+    hasDoneSomething = true
+    paymentLink = sent.paymentLink
+    const visit = result.write.action === 'reattempt' ? result.write.body : chat.visit
+    chat = { ...chat, draft: result.draft, visit }
+    return { ok: true, done: result.write.action, link: paymentLink ? 'write [LINK] in your message' : undefined, plan: describePlan(chat.draft, now) }
+  }
+
+  function finish(reply: string): Talk {
+    const { address } = chat.draft ?? {}
+    const facts: Record<string, string> = {
+      NAME: chat.customerName.split(' ')[0]!,
+      ADDRESS: address ? `${showAddress(address)}\n` : '',
+      LINK: paymentLink ?? '',
+    }
+    const draft = chat.draft && { ...chat.draft, isShown: showsPlan(reply, chat) }
+    return { kind: 'reply', text: fillIn(reply, facts).trim(), draft, needsDesk, steps }
+  }
+
+  // Our own question always shows the plan when there is one.
+  function finishWithOurWords(text: string): Talk {
+    const isDone = hasDoneSomething && !chat.draft
+    steps.push('our words')
+    return { kind: 'reply', text: isDone ? writeQuestion({ goal: 'all done' }, chat.language) : text, draft: chat.draft && { ...chat.draft, isShown: true }, needsDesk, steps }
+  }
+}

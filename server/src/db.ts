@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import pg from 'pg'
-import type { Chat, Draft } from './agent/decide.ts'
-import type { Language } from './agent/understand.ts'
+import type { Language } from './agent/language.ts'
+import type { Chat, Draft } from './agent/plan.ts'
 import type { Address, Ndr } from './tms/types.ts'
 import type { SavedWrite } from './tms/writes.ts'
 
 type Sender = 'customer' | 'agent' | 'desk'
+export type Message = { sender: Sender; text: string }
 
 export type StoredChat = Chat & {
   id: string
@@ -23,7 +24,7 @@ export type StoredChat = Chat & {
   codAmount: number
 }
 
-export type TurnResult = { draft: Draft | null; failedTries: number; language: Language; needsDesk: boolean }
+export type TurnResult = { draft: Draft | null; language: Language; needsDesk: boolean }
 
 export function connect(url: string) {
   // Supabase signs its own certificate, so we have to say which one to trust.
@@ -75,9 +76,11 @@ export function createDb(pool: pg.Pool) {
 
   async function getChat(id: string): Promise<StoredChat | undefined> {
     const { rows } = await pool.query(
-      `select chats.id, chats.language, draft, failed_tries as "failedTries", outcome, handled_by as "handledBy",
+      `select chats.id, chats.language, draft, outcome, handled_by as "handledBy",
          (select max(sent_at) from messages where chat_id = chats.id) as "lastMessageAt",
          exists (select 1 from messages where chat_id = chats.id and sender = 'customer') as "hasCustomerWritten",
+         (select body from writes where chat_id = chats.id and action = 'reattempt' and state = 'done'
+          order by created_at desc limit 1) as visit,
          awb, tms_key as "tmsKey", brand, reason_code as "reasonCode", customer_name as "customerName",
          phone, address, cod_amount as "codAmount"
        from chats join ndrs on ndrs.id = chats.ndr_id
@@ -87,18 +90,25 @@ export function createDb(pool: pg.Pool) {
     return rows[0]
   }
 
+  async function getRecentMessages(chatId: string): Promise<Message[]> {
+    const { rows } = await pool.query(
+      'select sender, text from messages where chat_id = $1 order by sent_at desc, id desc limit 20',
+      [chatId],
+    )
+    return rows.reverse()
+  }
+
   async function addMessage(chatId: string, sender: Sender, text: string) {
     await pool.query('insert into messages (chat_id, sender, text) values ($1, $2, $3)', [chatId, sender, text])
   }
 
-  // All or nothing. A yes without its booking would leave the customer waiting for a courier.
-  async function saveTurn(chatId: string, text: string, result: TurnResult, saved?: SavedWrite) {
+  // All or nothing. A plan that is gone without its booking would leave the customer waiting for a courier.
+  async function saveTurn(chatId: string, result: TurnResult, saved?: SavedWrite) {
     await inTransaction(async client => {
-      await client.query("insert into messages (chat_id, sender, text) values ($1, 'customer', $2)", [chatId, text])
       // Once the desk is needed it stays that way until someone there has looked.
       await client.query(
-        'update chats set draft = $2, failed_tries = $3, language = $4, needs_desk = needs_desk or $5 where id = $1',
-        [chatId, result.draft, result.failedTries, result.language, result.needsDesk],
+        'update chats set draft = $2, language = $3, needs_desk = needs_desk or $4 where id = $1',
+        [chatId, result.draft, result.language, result.needsDesk],
       )
       if (saved) await addWrite(client, chatId, saved)
     })
@@ -206,7 +216,7 @@ export function createDb(pool: pg.Pool) {
   }
 
   return {
-    openChat, getChat, addMessage, saveTurn, setWriteState, getPendingWrites, markForDesk,
+    openChat, getChat, getRecentMessages, addMessage, saveTurn, setWriteState, getPendingWrites, markForDesk,
     isStopped, stopChat, allowChat, getModel, saveModel, saveNewNdrs, isBacklogLoaded, markBacklogLoaded,
   }
 }

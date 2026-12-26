@@ -47,3 +47,14 @@ test('leaves out what it is not sure about', () => {
   assert.equal(readAddress('raj colony, 411021').line1, undefined)
   assert.equal(readAddress('not 560038, it is 560001').pincode, undefined)
 })
+
+test('a sentence with a number in it is not a house', () => {
+  assert.equal(readAddress('actually no make it 28').line1, undefined)
+  assert.equal(readAddress('302, Lake View').line1, '302, Lake View')
+})
+
+test('a temple counts as a landmark without the word "near"', () => {
+  const { line1, landmark, pincode } = readAddress('334342 , ramdhanpur pipal mandir')
+  assert.deepEqual({ line1, landmark, pincode }, { line1: undefined, landmark: 'ramdhanpur pipal mandir', pincode: '334342' })
+  assert.equal(readAddress('12 Temple Road').line1, '12 Temple Road')
+})

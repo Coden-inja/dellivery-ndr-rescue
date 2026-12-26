@@ -30,6 +30,14 @@ export function toDate(now: number, word: DayWord) {
   return dateAfter(now, daysUntil)
 }
 
+// "28 tarikh" is easy to match against a list, and hard to work out without one.
+export function listNextWeek(now: number) {
+  return [0, 1, 2, 3, 4, 5, 6].map(days => {
+    const date = dateAfter(now, days)
+    return `${WEEKDAYS[weekdayOf(date)]} ${date}`
+  })
+}
+
 export function checkDay(now: number, date: string): DayCheck {
   if (date < dateAfter(now, 0)) return 'past'
   if (weekdayOf(date) === 0) return 'sunday'

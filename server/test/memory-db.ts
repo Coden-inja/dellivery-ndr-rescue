@@ -1,18 +1,18 @@
 import { randomUUID } from 'node:crypto'
-import type { StoredChat } from '../src/db.ts'
+import type { Message, StoredChat } from '../src/db.ts'
 import type { Ndr } from '../src/tms/types.ts'
 import type { SavedWrite } from '../src/tms/writes.ts'
 
 // The same functions as db.ts for the agent, kept in memory.
 export function createMemoryDb(now: () => number) {
   const chats = new Map<string, StoredChat & { needsDesk: boolean }>()
-  const messages: { chatId: string; sender: string; text: string }[] = []
+  const messages: { chatId: string; sender: Message['sender']; text: string }[] = []
   const writes: { saved: SavedWrite; chatId: string; state: string }[] = []
   const stoppedPhones = new Set<string>()
   const knownNdrs = new Set<string>()
   let backlogLoaded = false
 
-  async function addMessage(chatId: string, sender: string, text: string) {
+  async function addMessage(chatId: string, sender: Message['sender'], text: string) {
     messages.push({ chatId, sender, text })
     const chat = chats.get(chatId)!
     chat.lastMessageAt = new Date(now())
@@ -29,7 +29,7 @@ export function createMemoryDb(now: () => number) {
       if (existing) return { id: existing.id, isNew: false }
       const id = randomUUID()
       chats.set(id, {
-        id, tmsKey, language, draft: null, failedTries: 0, outcome: null, handledBy: 'agent', needsDesk: false,
+        id, tmsKey, language, draft: null, outcome: null, visit: null, handledBy: 'agent', needsDesk: false,
         lastMessageAt: null, hasCustomerWritten: false, awb: ndr.awb, brand: ndr.brand, reasonCode: ndr.reason_code,
         customerName: ndr.customer.name, phone: ndr.customer.phone, address: ndr.address, codAmount: ndr.cod_amount,
       })
@@ -44,17 +44,16 @@ export function createMemoryDb(now: () => number) {
     markBacklogLoaded: async () => {
       backlogLoaded = true
     },
+    getRecentMessages: async (id: string) => messages.filter(message => message.chatId === id).slice(-10),
     getChat: async (id: string) => structuredClone(chats.get(id)),
     saveTurn: async (
       chatId: string,
-      text: string,
-      result: Pick<StoredChat, 'draft' | 'failedTries' | 'language'> & { needsDesk: boolean },
+      result: Pick<StoredChat, 'draft' | 'language'> & { needsDesk: boolean },
       saved?: SavedWrite,
     ) => {
       const chat = chats.get(chatId)!
       Object.assign(chat, result, { needsDesk: chat.needsDesk || result.needsDesk })
       if (saved) writes.push({ saved, chatId, state: 'pending' })
-      await addMessage(chatId, 'customer', text)
     },
     stopChat: async (chat: StoredChat, text: string, saved: SavedWrite) => {
       Object.assign(chats.get(chat.id)!, { outcome: 'stopped', draft: null })
@@ -80,6 +79,7 @@ export function createMemoryDb(now: () => number) {
       row.state = state
       const outcomes = { reattempt: 'booked', rto: 'returned' } as const
       const { action } = saved.write
+      if (state === 'done' && saved.write.action === 'reattempt') chats.get(row.chatId)!.visit = saved.write.body
       if (state === 'done' && (action === 'reattempt' || action === 'rto')) chats.get(row.chatId)!.outcome = outcomes[action]
     },
   }
