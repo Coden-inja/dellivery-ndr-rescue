@@ -10,7 +10,7 @@ const draft: Draft = { fix: 'visit', date: '2026-12-28', slot: 'evening' }
 const chat = { draft, visit: null, outcome: null, codAmount: 1399, customerName: 'Kavya Sharma' } as StoredChat
 
 const check = (reply: string, more: object = {}) =>
-  findProblem(reply, { chat, customerText: 'ok', now, hasDoneSomething: false, mustShowLink: false, ...more })
+  findProblem(reply, { chat, customerText: 'ok', customerLanguage: undefined, now, hasDoneSomething: false, mustShowLink: false, mustShowPlan: false, ...more })
 
 test('lets natural replies through', () => {
   const good = [
@@ -32,12 +32,27 @@ test('stops false facts and promises', () => {
     'Is [ADDRESS] right?', 'Hello [CUSTOMER]', '',
   ]
   for (const reply of bad) assert.ok(check(reply), reply)
-  assert.ok(check('Sure, which day?', { customerText: 'நாளை வாங்க' }))
+  assert.ok(check('Sure, which day do you want? We can come.', { customerLanguage: 'ta' }))
+  assert.ok(check('Kya hum ise cancel kar dein? Aap batao.', { customerLanguage: 'en' }))
+  assert.equal(check('Kaun sa din theek hai?', { customerLanguage: 'hinglish' }), undefined)
   assert.ok(check('Pay online please.', { mustShowLink: true }))
 })
 
 test('may say booked once it is', () => {
   assert.equal(check('Your parcel is booked for Monday, 28 December.', { hasDoneSomething: true }), undefined)
+})
+
+test('never says cancelled before it is', () => {
+  for (const reply of ['Your parcel has been cancelled.', 'Parcel cancel kar diya hai.', 'आपका पार्सल रद्द कर दिया गया है।']) {
+    assert.ok(check(reply), reply)
+    assert.equal(check(reply, { hasDoneSomething: true }), undefined, reply)
+  }
+  assert.equal(check('Shall we cancel your parcel and send it back?'), undefined)
+})
+
+test('a complete plan has to be in the message', () => {
+  assert.ok(check('Which day would you like?', { mustShowPlan: true }))
+  assert.equal(check('Shall we come on Monday, 28 December, evening?', { mustShowPlan: true }), undefined)
 })
 
 test('knows when a message really showed the plan', () => {

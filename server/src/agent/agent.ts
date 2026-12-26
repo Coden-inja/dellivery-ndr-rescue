@@ -7,7 +7,7 @@ import type { Ndr, Write } from '../tms/types.ts'
 import { prepareWrite, sendSavedWrite, type SavedWrite } from '../tms/writes.ts'
 import { findChoices, findOpenQuestion } from './choices.ts'
 import type { AskLlm } from './gemini.ts'
-import { guessLanguage, isPlainYes, type Language } from './language.ts'
+import { isPlainYes, readLanguage, type Language } from './language.ts'
 import { findQuestion, runTool, type Draft, type ToolCall } from './plan.ts'
 import { describeHiddenAddress, hidePrivate, toContents } from './privacy.ts'
 import { writeDone, writeOpening, writeQuestion } from './reply.ts'
@@ -108,7 +108,7 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     const saved = prepareWrite(chat.awb, { action: 'opt-out', body: {} })
     await db.stopChat(chat, text, saved)
     await sendFix(chat, saved)
-    return SENTENCES.stopped[chat.language]
+    return SENTENCES.stopped[readLanguage(text) ?? chat.language]
   }
 
   async function answer(chat: StoredChat, text: string) {
@@ -149,14 +149,16 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     return { reply: writeQuestion(question, chat.language), steps }
   }
 
-  async function answerWithAi(chat: StoredChat, text: string, history: Message[]) {
+  async function answerWithAi(before: StoredChat, text: string, history: Message[]) {
+    const customerLanguage = readLanguage(text)
+    const chat = { ...before, language: customerLanguage ?? before.language }
     const now = clock.now()
     const isAddress = looksLikeAddress(text) || isMissingLandmark(chat, text)
     const address = isAddress ? readAddress(text) : {}
     const result = await talk(ask, {
-      chat, now, address,
+      chat, now, address, customerLanguage,
       history: toContents(history, chat.customerName),
-      message: isAddress ? describeHiddenAddress(address) : hidePrivate(text, chat.customerName),
+      message: isAddress ? describeHiddenAddress(address, chat.language) : hidePrivate(text, chat.customerName),
       isPincodeServed: await isServed(chat, address.pincode),
       quietMs: getQuietMs(chat, now),
       carryOut: (write, next) => carryOut(chat, write, next),
@@ -168,7 +170,7 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     }
     if (result.kind !== 'reply') return { reply: writeTrouble(result.kind, chat.language), steps: [...steps, result.kind] }
 
-    const language = guessLanguage(result.text, chat.language)
+    const language = readLanguage(result.text) ?? chat.language
     await db.saveTurn(chat.id, { draft: result.draft, language, needsDesk: result.needsDesk })
     return { reply: result.text, steps }
   }

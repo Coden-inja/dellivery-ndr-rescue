@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
 import { createAgent } from '../src/agent/agent.ts'
-import { guessLanguage, isPlainYes } from '../src/agent/language.ts'
+import { readLanguage, isPlainYes } from '../src/agent/language.ts'
+import { SENTENCES } from '../src/agent/sentences.ts'
 import type { ToolCall } from '../src/agent/plan.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
@@ -26,9 +27,9 @@ const toolsFor: Record<string, ToolCall[]> = {
   'book it now!': [{ name: 'confirm', args: {} }],
   'Cancel it': [{ name: 'propose_cancel', args: {} }],
   'my address is wrong': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with landmark]': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with house and street, landmark]': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with pincode]': [{ name: 'propose_address', args: {} }],
+  '[ADDRESS with landmark] (written in English)': [{ name: 'propose_address', args: {} }],
+  '[ADDRESS with house and street, landmark] (written in Tamil, in Tamil letters)': [{ name: 'propose_address', args: {} }],
+  '[ADDRESS with pincode] (written in Tamil, in Tamil letters)': [{ name: 'propose_address', args: {} }],
   'let me talk to a person': [{ name: 'call_desk', args: {} }],
 }
 
@@ -182,14 +183,15 @@ test('an approved plan with a good message needs one Gemini call', async () => {
   assert.equal(gemini.questions.length, 1)
 })
 
-test('a yes to a plan they have not seen books nothing', async () => {
+test('a new plan is always shown before a yes can count', async () => {
   const chat = await openChat()
   await chat.say('book it now!')
-  await chat.say('kal subah aa jao')
-  replies.push('Okay, noted.') // does not show the plan
-  await chat.say('actually no make it 30')
-  await chat.say('yes')
   assert.equal(tms.countBookings(chat.awb), 0)
+  await chat.say('kal subah aa jao')
+  replies.push('Okay, noted.') // hides the plan, so it must not go out
+  assert.match((await chat.say('actually no make it 30'))!, /Wednesday, 30 December, morning\?/)
+  await chat.say('yes')
+  assert.deepEqual(tms.getParcel(chat.awb).next_attempt, { date: '2026-12-30', slot: 'morning' })
 })
 
 test('a yes still counts when Gemini proposes the same plan again', async () => {
@@ -228,6 +230,11 @@ test('STOP is silent even when the TMS is down', async () => {
   assert.equal(await chat.say('kal subah aa jao'), undefined)
 })
 
+test('says goodbye in the language of the STOP', async () => {
+  const chat = await openChat()
+  assert.equal(await chat.say('Band karo ye messages'), SENTENCES.stopped.hinglish)
+})
+
 test('START brings them back', async () => {
   const chat = await openChat()
   await chat.say('STOP')
@@ -247,6 +254,7 @@ test('a plain yes needs no AI', () => {
 })
 
 test('keeps the language of the chat when a message gives no clue', () => {
-  assert.equal(guessLanguage('411021', 'ta'), 'ta')
-  assert.equal(guessLanguage('Sorry, 411021 hai', 'en'), 'hinglish')
+  assert.equal(readLanguage('411021'), undefined)
+  assert.equal(readLanguage('Sorry, 411021 hai'), 'hinglish')
+  assert.equal(readLanguage('I never ordered this. Cancel it.'), 'en')
 })

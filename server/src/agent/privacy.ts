@@ -1,6 +1,7 @@
 import { looksLikeAddress, readAddress, type AddressParts } from '../address.ts'
 import type { Message } from '../db.ts'
 import type { Content } from './gemini.ts'
+import { LANGUAGE_NAMES, type Language } from './language.ts'
 
 const PHONE = /\+?\d(?:[ -]?\d){9,12}/g
 const EMAIL_OR_UPI = /\S+@\S+/g
@@ -14,9 +15,11 @@ export function hidePrivate(message: string, customerName: string) {
 }
 
 // Tells the AI which parts we could read, not what they are.
-export function describeHiddenAddress({ line1, landmark, pincode }: AddressParts) {
+// The AI can't see the message, so it has to hear in which language to answer.
+export function describeHiddenAddress({ line1, landmark, pincode }: AddressParts, language: Language) {
   const parts = [line1 && 'house and street', landmark && 'landmark', pincode && 'pincode'].filter(Boolean)
-  return parts.length > 0 ? `[ADDRESS with ${parts.join(', ')}]` : '[ADDRESS, but we could not read it]'
+  const found = parts.length > 0 ? `with ${parts.join(', ')}` : 'but we could not read it'
+  return `[ADDRESS ${found}] (written in ${LANGUAGE_NAMES[language]})`
 }
 
 // The chat as Gemini wants it: who said what, in turns.

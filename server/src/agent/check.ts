@@ -1,5 +1,6 @@
 import { findOpenDays, listNextWeek } from '../dates.ts'
 import type { StoredChat } from '../db.ts'
+import { LANGUAGE_NAMES, readLanguage, type Language } from './language.ts'
 import { SLOT_NAMES } from './sentences.ts'
 
 const MAX_LENGTH = 500
@@ -9,6 +10,7 @@ const HARMLESS_FREE = /feel free|(are you|you are|you're|if you're) free/gi
 const MONEY = /refund|discount|cashback|\bfree\b|\d ?%|muft|chhoot|रिफंड|छूट|मुफ़?्त|தள்ளுபடி|இலவச|பணத்தைத் திரும்ப/i
 const EXACT_HOUR = /\d ?(am|pm|a\.m|p\.m|o'?clock|baje|bje|बजे|மணி)/i
 const CLAIMS_DONE = /\b(booked|confirmed|scheduled|arranged|book ho|ho gay[ai])\b|हो गय[ाी]|बुक है|பதிவு செய்யப்பட்ட|உறுதி செய்யப்பட்ட/i
+const CLAIMS_CANCELLED = /\bcancelled\b|\bcanceled\b|cancel (ho gay|kar di)|रद्द (हो गय|कर दि)|कैंसल (हो गय|कर दि)|ரத்து செய்யப்பட்ட|ரத்து செய்துவிட்ட/i
 const NOT_DONE = /\b(not|nothing|once|until|before|if|when|to get|nahi|nahin|abhi tak)\b|n't|नहीं|இல்லை|வில்லை|\?/i
 const SAYS_CANCEL = /cancel|return|wapas|vapas|कैंसल|रद्द|वापस|ரத்து|திரும்ப/i
 const SAYS_ONLINE = /online|ऑनलाइन|ஆன்லைன/i
@@ -16,9 +18,11 @@ const SAYS_ONLINE = /online|ऑनलाइन|ஆன்லைன/i
 type Facts = {
   chat: StoredChat
   customerText: string // hidden details already taken out
+  customerLanguage: Language | undefined // of the newest message, when it is clear
   now: number
   hasDoneSomething: boolean // a write went through in this turn
   mustShowLink: boolean
+  mustShowPlan: boolean // the plan is new and complete
 }
 
 // Returns what is wrong in words the AI can act on, or nothing.
@@ -34,8 +38,11 @@ export function findProblem(reply: string, facts: Facts): string | undefined {
   if (wrongDay) return `${wrongDay} is not a real date. Check the list of days.`
 
   const isDone = facts.hasDoneSomething || chat.outcome === 'booked'
-  if (!isDone && claimsDone(reply)) return 'Nothing is booked or done yet. Do not say that it is.'
-  return findPlaceholderProblem(reply, facts) ?? findLetterProblem(reply, customerText)
+  if (!isDone && claims(CLAIMS_DONE, reply)) return 'Nothing is booked or done yet. Do not say that it is.'
+  const isCancelled = facts.hasDoneSomething || chat.outcome === 'returned'
+  if (!isCancelled && claims(CLAIMS_CANCELLED, reply)) return 'Nothing is cancelled yet. Do not say that it is.'
+  if (facts.mustShowPlan && !showsPlan(reply, chat)) return 'The plan is complete. Show all of it and ask for a yes, as a question.'
+  return findPlaceholderProblem(reply, facts) ?? findLanguageProblem(reply, facts.customerLanguage)
 }
 
 export const MONEY_PROBLEM = 'money'
@@ -44,9 +51,9 @@ function promisesMoney(reply: string) {
   return MONEY.test(reply.replace(HARMLESS_FREE, ''))
 }
 
-function claimsDone(reply: string) {
+function claims(pattern: RegExp, reply: string) {
   const sentences = reply.split(/(?<=[.!?।])\s+/)
-  return sentences.some(sentence => CLAIMS_DONE.test(sentence) && !NOT_DONE.test(sentence))
+  return sentences.some(sentence => pattern.test(sentence) && !NOT_DONE.test(sentence))
 }
 
 function findStrangeNumber(reply: string, { codAmount, draft, visit }: StoredChat, customerText: string, now: number) {
@@ -81,10 +88,9 @@ function findPlaceholderProblem(reply: string, { chat, mustShowLink }: Facts) {
   return undefined
 }
 
-function findLetterProblem(reply: string, customerText: string) {
-  if (/\p{Script=Devanagari}/u.test(customerText) && !/\p{Script=Devanagari}/u.test(reply)) return 'Answer in Hindi letters.'
-  if (/\p{Script=Tamil}/u.test(customerText) && !/\p{Script=Tamil}/u.test(reply)) return 'Answer in Tamil letters.'
-  return undefined
+function findLanguageProblem(reply: string, wanted: Language | undefined) {
+  const used = readLanguage(reply)
+  return wanted && used && used !== wanted ? `Answer in ${LANGUAGE_NAMES[wanted]}.` : undefined
 }
 
 // A yes only counts after a message that really showed the plan.

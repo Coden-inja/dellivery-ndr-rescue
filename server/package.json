@@ -6,6 +6,7 @@
     "start": "node src/main.ts",
     "dev": "node --env-file=../.env --watch src/main.ts",
     "chat": "node --env-file=../.env dev/chat.ts",
+    "eval": "node --env-file=../.env dev/eval.ts",
     "test": "node --test \"test/*.test.ts\"",
     "test:live": "node --env-file=../.env --test test/live/sandbox.ts",
     "test:db": "node --env-file=../.env --test test/live/db.ts",

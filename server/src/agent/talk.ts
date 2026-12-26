@@ -5,7 +5,8 @@ import { findProblem, MONEY_PROBLEM, showsPlan } from './check.ts'
 import { findOpenQuestion } from './choices.ts'
 import type { AskLlm, Content, Part } from './gemini.ts'
 import { buildInstructions, describePlan } from './instructions.ts'
-import { isSamePlan, runTool, type Draft, type ToolCall } from './plan.ts'
+import type { Language } from './language.ts'
+import { findQuestion, isSamePlan, runTool, type Draft, type ToolCall } from './plan.ts'
 import { fillIn, showAddress, writeNoMoneyOff, writeQuestion } from './reply.ts'
 import { TOOLS } from './tools.ts'
 
@@ -19,6 +20,7 @@ export type Turn = {
   chat: StoredChat
   history: Content[]
   message: string // private details already hidden
+  customerLanguage: Language | undefined
   address: AddressParts
   isPincodeServed: boolean
   now: number
@@ -37,6 +39,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   let needsDesk = false
   let paymentLink: string | null = null
   let hasDoneSomething = false
+  let hasNewPlan = false
   let wasCorrected = false
   const steps: string[] = [] // for the log
   const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: turn.message }] }]
@@ -57,6 +60,8 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
         if (name === 'confirm' || !result.ok || result.problem) isApproved = false
         responses.push({ functionResponse: { id, name, response: result } })
       }
+      // The AI can't see the address, so we show it ourselves.
+      if (isApproved && hasNewPlan && chat.draft?.fix === 'address' && isPlanComplete()) return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
       const message = String(toolCalls.at(-1)!.args?.message ?? '').trim()
       if (isApproved && !findReplyProblem(message)) return finish(message)
       contents.push({ role: 'user', parts: responses })
@@ -75,8 +80,14 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   }
   return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
 
+  function isPlanComplete() {
+    return chat.draft !== null && findQuestion(chat.draft, now).goal === 'ask yes'
+  }
+
   function findReplyProblem(reply: string) {
-    return findProblem(reply, { chat, customerText: turn.message, now, hasDoneSomething, mustShowLink: paymentLink !== null })
+    // Without this, a customer says yes to something they never saw, and nothing happens.
+    const mustShowPlan = hasNewPlan && isPlanComplete()
+    return findProblem(reply, { chat, customerText: turn.message, customerLanguage: turn.customerLanguage, now, hasDoneSomething, mustShowLink: paymentLink !== null, mustShowPlan })
   }
 
   async function runAndDescribe(call: ToolCall): Promise<ToolAnswer | 'refused' | 'unknown'> {
@@ -91,12 +102,14 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
       // A changed plan has to be shown again before a yes counts.
       const isShown = isSamePlan(chat.draft, result.draft) && chat.draft?.isShown
       chat = { ...chat, draft: result.draft && { ...result.draft, isShown } }
+      hasNewPlan = !isShown
       return { ok: true, problem: result.problem, plan: describePlan(chat.draft, now) }
     }
 
     const sent = await turn.carryOut(result.write, result.draft)
     if (sent.kind !== 'done') return sent.kind
     hasDoneSomething = true
+    hasNewPlan = false
     paymentLink = sent.paymentLink
     const visit = result.write.action === 'reattempt' ? result.write.body : chat.visit
     chat = { ...chat, draft: result.draft, visit }

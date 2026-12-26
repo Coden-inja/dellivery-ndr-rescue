@@ -4,3 +4,5 @@ dist/
 # contest material, not ours to republish
 pilot-pack/
 PROJECT_BRIEF.md
+# replies to the contest chats, see above
+server/dev/eval-results.jsonl

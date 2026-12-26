@@ -13,6 +13,7 @@
     "start": "npm start -w server",
     "dev": "npm run dev -w server",
     "chat": "npm run chat -w server --",
+    "eval": "npm run eval -w server --",
     "test": "npm test -w server",
     "test:live": "npm run test:live -w server",
     "test:db": "npm run test:db -w server",

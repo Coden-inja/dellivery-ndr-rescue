@@ -160,7 +160,7 @@ The same evening showed that the TMS had two parcels marked as opted out, and we
 
 ## 12. The model that learned our word list by heart
 
-Status: second training is next
+Status: trained, going into the server next
 
 We hide addresses before anything goes to Gemini, so our own server has to spot them. Our word lists miss a lot of them. So we took a small ready model (17M, Apache licence) and trained it to mark house, landmark and pincode. Claude wrote the training messages. Two test files stay out of training: 851 messages filled in by a script, and 66 typed one by one.
 
@@ -170,4 +170,22 @@ The reason was our cases, not the number of rounds. Each language had about 12 s
 
 Reading the mistakes one by one also showed a bug of ours. In "ghar no 12" the model sees a lone space before the 12, and we had marked that space as "not an address". So it learned to cut house numbers in two.
 
-The word lists stay in the app until the model beats them on both tests.
+That helped a lot: false alarms went from 12 to 5 of 31. Then we tried it on the customer messages of the pilot pack and it called "tomorrow evening" in Tamil a house. Hiding that would hide the day from Gemini. We had hardly any messages with a day, none that were angry, and none that said two things at once. After a third training with those, it finds 34 of 35 typed addresses (the word lists 27) with 0 false alarms (the word lists 2). On the pilot pack it still marks one harmless word in 2 of 83 messages.
+
+We thought about one model per language and kept one for all four. People mix languages in a single message, and four models don't fit in 512 MB.
+
+Every training is scored on the same two files, and all scores are in `ml/results.jsonl`. To be honest about them: we read the mistakes before writing new cases, so real life will be a bit worse than the test.
+
+## 13. "Your parcel has been cancelled." It wasn't.
+
+Status: built
+
+We wrote a script that plays the 300 sample chats against the real agent with a fake TMS, and compares what the TMS got with what it should have got. The first five chats already found two bugs that 96 tests had missed.
+
+A customer said they never ordered the parcel. Our agent answered "please reply with yes to confirm", they said yes, and we said "Your parcel has been cancelled." The TMS never heard about it. Our code only counts a yes when the last message really showed the plan as a question, and that one had no question. So it refused the yes, which is right, and then let Gemini claim the opposite. We checked for a false "booked", but nobody had thought of a false "cancelled".
+
+The other one was quieter. A customer sent a full new address, and we asked for a day without showing the address back. Their "yes, correct" was then a yes to nothing.
+
+Now a new, complete plan always has to be in the message, or the message doesn't go out. And because Gemini can't see addresses, our code shows the address itself.
+
+The replies also showed an English customer getting an answer in Hinglish. We hide the whole address message, so Gemini had to guess the language. Now we tell it, and the check before sending compares the two languages.
