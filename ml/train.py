@@ -3,7 +3,9 @@
 We start from CobuildX-AI/cbx-indic-pii-extractor-17M (Apache-2.0). It already reads Hindi, Tamil and
 Hinglish, but it learned from full addresses and misses chat lines like "pipal mandir ke paas".
 
-python ml/train.py <folder of the ready model> <folder for the new one>
+python ml/train.py <folder of the ready model> <folder for the new one> <rounds>
+
+Zero rounds only writes the model file again.
 """
 import json
 import random
@@ -20,7 +22,7 @@ from pii import PIIExtractor  # noqa: E402  the ready model brings its own loade
 
 TAGS = ["O", "B-H", "I-H", "B-L", "I-L", "B-P", "I-P"]
 TESTS = ["new_sentences.jsonl", "by_hand.jsonl"]
-ROUNDS, BATCH = 4, 16
+ROUNDS, BATCH = int(sys.argv[3]), 16
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(7)
 random.seed(7)
@@ -153,13 +155,13 @@ def export(model, tokenizer):
     length = torch.export.Dim("length", min=2, max=512)
     torch.onnx.export(ForExport(model), (example,), str(OUT / "address.onnx"), dynamo=True, external_data=False,
                       input_names=["input_ids"], output_names=["scores"], dynamic_shapes={"input_ids": {1: length}})
-    tokenizer.save_pretrained(OUT)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     ready = PIIExtractor(str(BASE), device=DEVICE)
     model, tokenizer = ready.model, ready.tok
+    tokenizer.save_pretrained(OUT)
     first_round = 1
     if not SAVED.exists():
         score_ready_model(ready)
