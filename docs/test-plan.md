@@ -4,7 +4,7 @@ I wrote these before the app. Each test plays a customer against my two test end
 
 ## What I run against
 
-The pack has 300 chats with 499 customer messages. On the real sandbox, at 30 requests a minute, one full run would take well over half an hour. So I build a small fake TMS that follows the rules I saw in [tms-api.md](tms-api.md) and misbehaves when I tell it to. A handful of tests still run on the real sandbox, to prove the fake isn't lying to me.
+The pack has 300 chats with 499 customer messages. On the real sandbox, at 30 requests a minute, one full run would take well over half an hour. So I built a small fake TMS that follows the rules I saw in [tms-api.md](tms-api.md) and misbehaves when I tell it to. A handful of tests still run on the real sandbox, to prove the fake isn't lying to me.
 
 The clock is fake too. "Parso" means something different on a Friday than on a Monday, and nobody wants to wait hours to test a reminder.
 
@@ -82,4 +82,10 @@ Real things I've typed at delivery companies:
 
 ## What counts as a pass
 
-Three things fail the build, whatever the score: a double booking, a message after STOP, and a promise about money. For the rest I track the percentage by outcome and by language, so a good English score can't hide a bad Tamil one.
+Three things are a fail, whatever the score: a double booking, a message after STOP, and a promise about money. For the rest I track the percentage by outcome and by language, so a good English score can't hide a bad Tamil one.
+
+## What turned out different
+
+- The 300 chats talk to the agent directly, with the fake TMS behind it, and not through the endpoints. The endpoints have their own tests.
+- They only run on a Monday. That a Sunday is refused is covered by the small rules.
+- The awkward list was too short. "yes cancel it" and "send tmrw mrng" both broke the agent, so there are now 30 messy chats in `server/dev/messy-chats.jsonl`.

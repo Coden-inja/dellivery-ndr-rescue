@@ -10,7 +10,7 @@ This is the chat I wanted instead. The courier couldn't deliver, so Dellivery wr
 
 ## What it does
 
-It reads failed deliveries from Dellivery's transport system (TMS) and starts a chat for each new one. The customer can pick a new day, fix the address, pay online or cancel. When they say yes, the TMS gets the change, exactly once. The desk sees every chat and can take over.
+Today 40 people call these customers from a spreadsheet and reach about 35% of them. Here, every new failed delivery gets a chat within about five minutes. The customer picks another day, fixes the address, pays online or cancels. After their yes, it goes into Dellivery's transport system (TMS), and a retry never books it twice. If someone gets stuck, or angry, the desk can step into the same chat.
 
 My rule for the AI: it can propose, only code can approve. It reads "bade masjid ke samne wali gali" better than any regex I could write, so it does the talking. It never gets to book, cancel or promise anything by itself.
 
@@ -61,13 +61,12 @@ You need Node 22.18 or newer, a free Supabase project, and free keys for [Gemini
 
 | | Status |
 |---|---|
-| Discovery note | Done |
 | TMS client: retries, 30 calls a minute, pages, no double bookings | Done |
 | Chat in English, Hindi, Hinglish and Tamil: day, address, online payment, cancel, one reminder | Done |
 | Write-back and a timeline per parcel | Done |
 | Desk console: live list, filters, takeover, numbers | Done, made for a laptop screen |
 | Private details hidden, no promises about money, STOP | Done |
-| The 300 sample chats, with cost | First full run: 273 of 300 right, ₹21.66 of AI in total, about 14 paise per parcel marked for redelivery. Every kind of mistake it found is fixed. `npm run eval -- messy` plays 30 ruder, messier chats. |
+| The 300 sample chats, with cost | First full run: 273 of 300 right, ₹21.66 of AI in total, about 14 paise per parcel marked for redelivery. The mistakes it found are fixed. Then I wrote 30 messier chats, because the 300 are too polite: `npm run eval -- messy`. They broke things the 300 never did. |
 | Settings per brand | Not built |
 | Pincode check, replies in Hindi and Tamil letters | Done |
 | Voice call | Not built |

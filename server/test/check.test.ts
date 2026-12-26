@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { loadAddressModel } from '../src/address-model.ts'
-import { findProblem, showsPlan } from '../src/agent/check.ts'
+import { findProblem, findWrongLanguage, showsPlan } from '../src/agent/check.ts'
 import type { Draft } from '../src/agent/plan.ts'
 import { hidePrivate, toContents } from '../src/agent/privacy.ts'
 import type { StoredChat } from '../src/db.ts'
@@ -10,8 +10,10 @@ const now = Date.parse('2026-12-26T10:00:00+05:30') // a Saturday
 const draft: Draft = { fix: 'visit', date: '2026-12-28', slot: 'evening' }
 const chat = { draft, visit: null, outcome: null, codAmount: 1399, customerName: 'Kavya Sharma' } as StoredChat
 
-const check = (reply: string, more: object = {}) =>
-  findProblem(reply, { chat, customerText: 'ok', customerLanguage: undefined, now, hasDoneSomething: false, mustShowLink: false, mustShowPlan: false, ...more })
+const check = (reply: string, more: object = {}) => {
+  const facts = { chat, customerText: 'ok', customerLanguage: undefined, now, hasDoneSomething: false, mustShowLink: false, mustShowPlan: false, ...more }
+  return findProblem(reply, facts) ?? findWrongLanguage(reply, facts)
+}
 
 test('lets natural replies through', () => {
   const good = [
@@ -51,6 +53,12 @@ test('cannot say yes to online payment without a plan for it', () => {
   assert.match(check(reply, { ...asked, chat: { ...chat, draft: null } })!, /propose_online_payment/)
   assert.equal(check(reply, { ...asked, chat: { ...chat, draft: { fix: 'prepaid' } } }), undefined)
   assert.equal(check(reply, { ...asked, chat: { ...chat, draft: null, outcome: 'booked' } }), undefined)
+})
+
+test('answers in the letters the customer typed in', () => {
+  const inHindi = 'आप किस दिन पार्सल लेना चाहेंगे?'
+  for (const customerText of ['kya hua?', 'mujhe batao', 'ohh sorry wednesday']) assert.match(check(inHindi, { customerText })!, /write Hinglish/)
+  for (const customerText of ['411021', 'क्या हुआ?', '[ADDRESS with landmark, written in Hindi]']) assert.equal(check(inHindi, { customerText }), undefined)
 })
 
 test('may say booked once it is', () => {

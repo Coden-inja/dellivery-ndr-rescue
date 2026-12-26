@@ -157,10 +157,11 @@ export function createAgent({ db, ask, findAddress, getTms, clock }: AgentParts)
     const customerLanguage = readLanguage(text)
     const chat = { ...before, language: customerLanguage ?? before.language }
     const now = clock.now()
-    const marked = isAskingForAddress(before) || hasAddressSign(text) ? await findAddress(text) : []
+    const isAsking = isAskingForAddress(before)
+    const marked = isAsking || hasAddressSign(text) ? await findAddress(text) : []
     const address = readMessage(text, marked)
     const result = await talk(ask, {
-      chat, now, address, customerLanguage,
+      chat, now, address, customerLanguage, isAskingForAddress: isAsking,
       history: await toContents(history, chat.customerName, findAddress),
       message: hideAddress(text, marked, describeAddress(address, chat.language), chat.customerName),
       isPincodeServed: await isServed(chat, address.pincode),

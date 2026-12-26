@@ -1,13 +1,14 @@
 import type { AddressParts } from '../address.ts'
 import type { StoredChat } from '../db.ts'
 import type { Write } from '../tms/types.ts'
-import { findProblem, MONEY_PROBLEM, showsPlan } from './check.ts'
+import { findProblem, findWrongLanguage, MONEY_PROBLEM, showsPlan } from './check.ts'
 import { findOpenQuestion } from './choices.ts'
 import type { AskLlm, Content, Part } from './gemini.ts'
 import { buildInstructions, describePlan } from './instructions.ts'
 import { startsWithYes, type Language } from './language.ts'
 import { findQuestion, isSamePlan, runTool, type Draft, type ToolCall } from './plan.ts'
 import { fillIn, showAddress, writeNoMoneyOff, writeQuestion } from './reply.ts'
+import { SENTENCES } from './sentences.ts'
 import { TOOLS } from './tools.ts'
 
 const MAX_CALLS = 5
@@ -23,6 +24,7 @@ export type Turn = {
   customerLanguage: Language | undefined
   address: AddressParts
   isPincodeServed: boolean
+  isAskingForAddress: boolean
   now: number
   quietMs: number
   carryOut: (write: Write, next: Draft | null) => Promise<WriteAnswer>
@@ -42,7 +44,16 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   let hasNewPlan = false
   let wasCorrected = false
   const steps: string[] = [] // for the log
+  const said = { customerText: turn.message, customerLanguage: turn.customerLanguage }
   const contents: Content[] = [...turn.history, { role: 'user', parts: [{ text: turn.message }] }]
+
+  // The AI once accepted a pincode we don't serve and never said so. The booking then failed at the last yes.
+  if (turn.isAskingForAddress && turn.address.pincode) {
+    steps.push('pincode')
+    await runAndDescribe({ name: 'propose_address', args: {} })
+    if (!turn.isPincodeServed) return finishWithOurWords(SENTENCES.pincodeNotServed[chat.language])
+    return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
+  }
 
   for (let call = 1; call <= MAX_CALLS; call++) {
     const answer = await ask({ instructions: buildInstructions(chat, now), contents, tools: TOOLS })
@@ -62,13 +73,14 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
       }
       if (isApproved && hasNewPlan && needsOurQuestion() && isPlanComplete()) return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
       const message = String(toolCalls.at(-1)!.args?.message ?? '').trim()
-      if (isApproved && !findReplyProblem(message)) return finish(message)
+      if (isApproved && !findReplyProblem(message) && !findWrongLanguage(message, said)) return finish(message)
       contents.push({ role: 'user', parts: responses })
       continue
     }
 
     const reply = answer.content.parts.map(part => part.text ?? '').join('').trim()
-    const problem = findReplyProblem(reply) ?? findMissedYes()
+    const worthOneMoreTry = wasCorrected ? undefined : (findWrongLanguage(reply, said) ?? findMissedYes())
+    const problem = findReplyProblem(reply) ?? worthOneMoreTry
     if (!problem) return finish(reply)
 
     steps.push(`problem: ${problem}`)
@@ -92,13 +104,13 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   function findReplyProblem(reply: string) {
     // Without this, a customer says yes to something they never saw, and nothing happens.
     const mustShowPlan = hasNewPlan && isPlanComplete()
-    return findProblem(reply, { chat, customerText: turn.message, customerLanguage: turn.customerLanguage, now, hasDoneSomething, mustShowLink: paymentLink !== null, mustShowPlan })
+    return findProblem(reply, { chat, ...said, now, hasDoneSomething, mustShowLink: paymentLink !== null, mustShowPlan })
   }
 
   // "Yes cancel it", and the AI writes "we will cancel it" without doing it. A "yes, but" passes the second time.
   function findMissedYes() {
     const mayBeYes = chat.draft?.isShown && startsWithYes(turn.message)
-    return mayBeYes && !wasCorrected ? 'Nothing is done yet. If they said yes to the plan, call confirm now. If not, answer them.' : undefined
+    return mayBeYes ? 'Nothing is done yet. If they said yes to the plan, call confirm now. If not, answer them.' : undefined
   }
 
   async function runAndDescribe(call: ToolCall): Promise<ToolAnswer | 'refused' | 'unknown'> {

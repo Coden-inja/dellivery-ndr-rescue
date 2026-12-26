@@ -158,6 +158,23 @@ test('fixes an address without showing it to the LLM', async () => {
   assert.doesNotMatch(JSON.stringify(gemini.questions), /Shivaji|SBI|60002/)
 })
 
+test('says no to every pincode we do not serve, not only the first', async () => {
+  const chat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  const { hinglish, en } = SENTENCES.pincodeNotServed
+  assert.equal(await chat.say('78 paint street near hanuman statue, 999999'), en)
+  assert.equal(await chat.say('999999 hai'), hinglish)
+  // The old street must not move to the new pincode.
+  assert.match((await chat.say('600020'))!, /ghar ka number aur gali, paas ka landmark/)
+  assert.match((await chat.say('Flat 12 lake view, near SBI ATM, 600020'))!, /Flat 12 lake view\nLandmark: SBI ATM\nPincode: 600020/)
+  assert.equal(gemini.questions.length, 0)
+})
+
+test('keeps a good answer in the wrong language when the second try is wrong too', async () => {
+  const chat = await openChat({ language: 'hi' })
+  replies.push('Sure, when can we come?', 'Of course, which day is better for you?')
+  assert.equal(await chat.say('nahi date badalna hai'), 'Of course, which day is better for you?')
+})
+
 test('a silent customer gets one reminder, then the desk takes it', async () => {
   const chat = await openChat()
   const remind = () => remindSilentCustomers({ db, clock })

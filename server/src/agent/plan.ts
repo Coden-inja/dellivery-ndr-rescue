@@ -92,15 +92,19 @@ function proposeVisit({ date, slot }: Record<string, unknown>, { chat, now }: Si
 }
 
 function proposeAddress({ chat, address, isPincodeServed }: Situation): ToolResult {
+  const visit = keepVisit(chat.draft)
+  // Another pincode is another place, so the old street and landmark must not end up there.
+  if (!isPincodeServed) {
+    return { kind: 'planned', draft: { ...visit, fix: 'address', address: {} }, problem: 'We do not deliver to that pincode. Ask for a whole new address.' }
+  }
+
   const known = chat.draft?.address ?? {}
-  const pincode = isPincodeServed ? address.pincode : undefined
   const updated: AddressParts = {
     line1: address.line1 ?? known.line1,
     landmark: address.landmark ?? known.landmark,
-    pincode: pincode ?? known.pincode,
+    pincode: address.pincode ?? known.pincode,
   }
-  const draft: Draft = { ...keepVisit(chat.draft), fix: 'address', address: updated }
-  return { kind: 'planned', draft, problem: isPincodeServed ? undefined : 'We do not deliver to that pincode.' }
+  return { kind: 'planned', draft: { ...visit, fix: 'address', address: updated } }
 }
 
 function confirm({ chat, city, now, quietMs }: Situation): ToolResult {

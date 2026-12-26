@@ -153,12 +153,10 @@ After a 422, the same key can be used again with a corrected body. The failed tr
 ## Still open
 
 - **I have never seen a "delivered" status**, and there may not be one. Every call here is about the stretch between a failed delivery and either a new attempt or a return.
-- **The lost response.** None of my writes failed, so I haven't seen one that saved but didn't answer. It can happen on any network, so I'll fake it in my own tests.
-- **Webhooks.** An empty POST returns `{}`. Seeing a real event needs a public URL, so this waits for the first deploy.
+- **The lost response.** None of my writes failed, so I haven't seen one that saved but didn't answer. It can happen on any network, so my fake TMS does it on purpose.
+- **Webhooks.** An empty POST returns `{}`. I never tried a real event. Karan says they get lost sometimes, so I poll.
 - **Landmark.** I don't know if an address is accepted without one.
 
-## What my testing changed
+## My test parcels
 
-I added 11 parcels to my own sandbox and closed 6 of them. All of their AWBs start with `DLVS`. The 2,000 original NDRs weren't touched, so the list now shows 2,005 open.
-
-Other keys don't notice, because each one has its own copy. On my side the extra parcels would sit in my console and skew the numbers a little. One has the reason code `BANANA`, which is handy: the app shouldn't fall over when it meets a reason it doesn't know. For the live demo I'll create a fresh key and start clean.
+Everything I created starts with `DLVS`. The 2,000 original NDRs came with the key. One of mine has the reason code `BANANA`, because the app shouldn't fall over when it meets a reason it doesn't know.

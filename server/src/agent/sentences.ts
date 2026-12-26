@@ -127,6 +127,12 @@ export const SENTENCES = {
     hinglish: 'Theek hai, ab hum aapko message nahi karenge. Mann badle to START likhiye.',
     ta: 'சரி, இனி உங்களுக்குச் செய்தி அனுப்ப மாட்டோம். மனம் மாறினால் START என்று அனுப்புங்கள்.',
   },
+  pincodeNotServed: {
+    en: "Sorry, we don't deliver to that pincode. Please send us a new address: house number and street, a landmark nearby, and the pincode.",
+    hi: 'माफ़ कीजिए, हम उस पिनकोड पर डिलीवरी नहीं करते। कृपया नया पता भेजिए: मकान नंबर और गली, पास का कोई लैंडमार्क, और पिनकोड।',
+    hinglish: 'Maaf kijiye, us pincode par hum delivery nahi karte. Please naya address bhejiye: ghar ka number aur gali, paas ka landmark, aur pincode.',
+    ta: 'மன்னிக்கவும், அந்த பின்கோடில் நாங்கள் டெலிவரி செய்வதில்லை. புதிய முகவரியை அனுப்புங்கள்: வீட்டு எண் மற்றும் தெரு, அருகிலுள்ள அடையாளம், பின்கோடு.',
+  },
   welcomeBack: {
     en: 'Welcome back. How can we help with your parcel?',
     hi: 'फिर से स्वागत है। पार्सल में हम आपकी क्या मदद करें?',

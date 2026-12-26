@@ -1,6 +1,6 @@
 import { findOpenDays, listNextWeek } from '../dates.ts'
 import type { StoredChat } from '../db.ts'
-import { LANGUAGE_NAMES, readLanguage, type Language } from './language.ts'
+import { isPlainYes, LANGUAGE_NAMES, readLanguage, type Language } from './language.ts'
 import { SLOT_NAMES } from './sentences.ts'
 
 const MAX_LENGTH = 500
@@ -13,6 +13,7 @@ const CLAIMS_DONE = /\b(booked|confirmed|scheduled|arranged|book ho|ho gay[ai])\
 const CLAIMS_CANCELLED = /\bcancelled\b|\bcanceled\b|cancel (ho gay|kar di)|रद्द (हो गय|कर दि)|कैंसल (हो गय|कर दि)|ரத்து செய்யப்பட்ட|ரத்து செய்துவிட்ட/i
 const NOT_DONE = /\b(not|nothing|once|until|before|if|when|to get|nahi|nahin|abhi tak)\b|n't|नहीं|இல்லை|வில்லை|\?/i
 const UNKNOWN_LETTERS = /[^\p{Script=Latin}\p{Script=Devanagari}\p{Script=Tamil}\p{Script=Common}\p{Script=Inherited}]/u
+const INDIAN_LETTERS = /[\p{Script=Devanagari}\p{Script=Tamil}]/u
 const SAYS_CANCEL = /cancel|return|wapas|vapas|कैंसल|रद्द|वापस|ரத்து|திரும்ப/i
 const SAYS_ONLINE = /online|ऑनलाइन|ஆன்லைன/i
 
@@ -44,7 +45,12 @@ export function findProblem(reply: string, facts: Facts): string | undefined {
   if (!isCancelled && claims(CLAIMS_CANCELLED, reply)) return 'Nothing is cancelled yet. Do not say that it is.'
   if (forgotOnlinePayment(reply, facts)) return 'There is no plan for online payment yet. If they want it, call propose_online_payment now. If not, leave it out.'
   if (facts.mustShowPlan && !showsPlan(reply, chat)) return 'The plan is complete. Show all of it and ask for a yes, as a question.'
-  return findPlaceholderProblem(reply, facts) ?? findLanguageProblem(reply, facts.customerLanguage)
+  return findPlaceholderProblem(reply, facts)
+}
+
+// Apart from the rest: worth a second try, but a good answer in the wrong language still beats no answer.
+export function findWrongLanguage(reply: string, { customerText, customerLanguage }: Pick<Facts, 'customerText' | 'customerLanguage'>) {
+  return findLanguageProblem(reply, customerLanguage) ?? findLettersProblem(reply, customerText)
 }
 
 export const MONEY_PROBLEM = 'money'
@@ -94,6 +100,15 @@ function findPlaceholderProblem(reply: string, { chat, mustShowLink }: Facts) {
   if (strange) return `Do not write ${strange}. The customer would see it like that.`
   if (mustShowLink && !reply.includes('[LINK]')) return 'Write [LINK] where the payment link belongs.'
   return undefined
+}
+
+// After a chat in Hindi, "kya hua?" got an answer in Hindi letters. The AI knows the language, we only compare the letters.
+function findLettersProblem(reply: string, customerText: string) {
+  const typed = customerText.replace(/\[[^\]]*\]/g, '') // our own [ADDRESS ...] is not their writing
+  const typedOnlyEnglishLetters = /[a-z]/i.test(typed) && !INDIAN_LETTERS.test(typed)
+  if (!typedOnlyEnglishLetters || !INDIAN_LETTERS.test(reply)) return undefined
+  if (isPlainYes(typed)) return undefined // everybody types "ok"
+  return 'Do not use Hindi or Tamil letters, because they did not. If their words are Hindi, write Hinglish. If their words are Tamil, write Tamil in English letters. If their words are English, write English.'
 }
 
 function findLanguageProblem(reply: string, wanted: Language | undefined) {
