@@ -1,4 +1,5 @@
 import { appendFileSync, existsSync, readFileSync } from 'node:fs'
+import { loadAddressModel } from '../src/address-model.ts'
 import { createAgent } from '../src/agent/agent.ts'
 import { createGemini } from '../src/agent/gemini.ts'
 import { createGroq } from '../src/agent/groq.ts'
@@ -17,22 +18,25 @@ import { writeReport } from './report.ts'
 //
 //   npm run eval -- 20    plays 20 chats that need the LLM, and all that don't
 //   npm run eval          plays everything that is left
+//   npm run eval -- messy plays the 20 chats in messy-chats.jsonl, three times each
 //
 // Finished chats are kept in eval-results.jsonl, so we can stop when the free quota is empty
 // and go on later. Delete the file to start over.
 
 type Sample = { conversation_id: string; reason_code: string; language: string; customer_turns: string[]; gold: Gold }
 
-const PACK = new URL('../../pilot-pack/pack/sample_conversations.jsonl', import.meta.url)
-const RESULTS = new URL('./eval-results.jsonl', import.meta.url)
+const isMessy = process.argv[2] === 'messy'
+const CHATS = new URL(isMessy ? './messy-chats.jsonl' : '../../pilot-pack/pack/sample_conversations.jsonl', import.meta.url)
+const RESULTS = new URL(isMessy ? './messy-results.jsonl' : './eval-results.jsonl', import.meta.url)
 const FOUR_HOURS_MS = 4 * 60 * 60 * 1000
 
 const readLines = (file: URL) => readFileSync(file, 'utf8').trim().split('\n').map(line => JSON.parse(line))
-const samples: Sample[] = readLines(PACK)
+const samples: Sample[] = readLines(CHATS)
 const finished = new Set(existsSync(RESULTS) ? readLines(RESULTS).flatMap(result => result.ids) : [])
-const limit = Number(process.argv[2] ?? Infinity)
+const limit = isMessy ? Infinity : Number(process.argv[2] ?? Infinity)
 
 const llmCalls = watchLlmCalls()
+const findAddress = await loadAddressModel()
 const noSave = async () => {}
 const askRealLlm = withBackup(
   createGemini(process.env.GEMINI_API_KEY!, undefined, noSave),
@@ -40,7 +44,7 @@ const askRealLlm = withBackup(
 )
 
 let played = 0
-for (const group of groupSameChats()) {
+for (const group of isMessy ? repeatEachChat() : groupSameChats()) {
   const sample = group[0]!
   if (finished.has(sample.conversation_id)) continue
   const needsLlm = sample.customer_turns.length > 0 && !isStop(sample.customer_turns[0]!)
@@ -64,6 +68,11 @@ function groupSameChats() {
   return [...groups.values()]
 }
 
+// The AI can get a chat right once and wrong the next time.
+function repeatEachChat() {
+  return [1, 2, 3].flatMap(round => samples.map(sample => [{ ...sample, conversation_id: `${sample.conversation_id}-${round}` }]))
+}
+
 async function play({ reason_code, language, customer_turns, gold }: Sample) {
   // A Monday, so none of the next three days is a Sunday.
   const clock = createTestClock()
@@ -73,7 +82,7 @@ async function play({ reason_code, language, customer_turns, gold }: Sample) {
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
   let isOutOfQuota = false
   const agent = createAgent({
-    db, clock,
+    db, clock, findAddress,
     getTms: () => client,
     ask: async question => {
       const answer = await askRealLlm(question)

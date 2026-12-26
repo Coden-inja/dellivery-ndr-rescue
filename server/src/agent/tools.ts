@@ -23,7 +23,7 @@ export const TOOLS = [
     description: 'Start changing the address, or add the address parts from the newest message. Call it whenever the newest message has [ADDRESS ...].',
     parameters: ONLY_MESSAGE,
   },
-  { name: 'propose_online_payment', description: 'The customer wants to pay online instead of cash.', parameters: ONLY_MESSAGE },
+  { name: 'propose_online_payment', description: 'The customer wants to pay online instead of cash, or asks if they can.', parameters: ONLY_MESSAGE },
   { name: 'propose_cancel', description: 'The customer does not want the parcel any more, or never ordered it. Your message must ask if we should really cancel it and send it back.', parameters: ONLY_MESSAGE },
   { name: 'drop_plan', description: 'The customer does not want the current plan and has no other one yet.', parameters: ONLY_MESSAGE },
   {

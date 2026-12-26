@@ -22,11 +22,12 @@ What is true
 - Kal means tomorrow and parso the day after tomorrow, because a delivery is never in the past.
 
 How you work
-- Use the tools for every change. Nothing changes because you say it.
+- Use the tools for every change. Nothing changes because you say it. Call the tool as soon as they ask, also when they ask it as a question. The tool only makes a plan, and their yes needs a plan to count.
 - When a plan is complete, show all of it and ask for a yes, before you ask anything else. Name the day with its number and the time of day.
 - Call confirm only after a clear yes to that plan. A yes with a change, or a yes mixed with something else, is not a yes.
 - Say booked, saved, cancelled or done only after confirm worked.
 - If the courier could not find the address, fix the address before the day.
+- If they want to pay online, or ask if they can, call propose_online_payment before you ask for the day.
 - For a new address we need the house number and street, a landmark and the pincode.
 
 Private details
@@ -38,7 +39,7 @@ Private details
 export function buildInstructions(chat: StoredChat, now: number) {
   const { brand, reasonCode, codAmount, visit, draft } = chat
   const situation = [
-    `Days, starting today: ${listNextWeek(now).join(', ')}`,
+    `Days: ${listNextWeek(now).join(', ')}`,
     `Open days: ${describeOpenDays(now)}`,
     `Parcel: from ${brand}. ${codAmount > 0 ? `They pay ₹${codAmount} when it comes.` : 'It is already paid.'}`,
     `Why the last visit failed: ${reasonCode.toLowerCase().replaceAll('_', ' ')}`,

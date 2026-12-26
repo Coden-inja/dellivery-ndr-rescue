@@ -1,4 +1,5 @@
-import { looksLikeAddress, readAddress, type AddressParts } from '../address.ts'
+import type { FindAddress } from '../address-model.ts'
+import { findPrivateRange, type AddressParts, type MarkedPart } from '../address.ts'
 import type { Message } from '../db.ts'
 import type { Content } from './gemini.ts'
 import { LANGUAGE_NAMES, type Language } from './language.ts'
@@ -6,36 +7,43 @@ import { LANGUAGE_NAMES, type Language } from './language.ts'
 const PHONE = /\+?\d(?:[ -]?\d){9,12}/g
 const EMAIL_OR_UPI = /\S+@\S+/g
 
-// The LLM only ever sees what this returns. An address is too messy to cut out
-// of a sentence safely, so a message with one is not sent at all.
+// How we show an address in our own messages, see showAddress.
+const SHOWN_ADDRESS = /House: .*\nLandmark: .*\nPincode: .*/
+
+// The LLM only ever sees what these functions return.
 export function hidePrivate(message: string, customerName: string) {
-  if (looksLikeAddress(message)) return '[ADDRESS]'
   const withoutContacts = message.replace(EMAIL_OR_UPI, '[EMAIL]').replace(PHONE, '[PHONE]')
   return hideName(withoutContacts, customerName)
 }
 
+// The rest of the message stays, so "come tomorrow, house 12 ..." keeps its tomorrow.
+export function hideAddress(message: string, marked: MarkedPart[], label: string, customerName: string) {
+  const range = findPrivateRange(message, marked)
+  if (!range) return hidePrivate(message, customerName)
+  const [before, after] = [message.slice(0, range.start), message.slice(range.end)]
+  return `${hidePrivate(before, customerName)}${label}${hidePrivate(after, customerName)}`
+}
+
 // Tells the AI which parts we could read, not what they are.
-// The AI can't see the message, so it has to hear in which language to answer.
-export function describeHiddenAddress({ line1, landmark, pincode }: AddressParts, language: Language) {
+// It can't see the words, so it also has to hear in which language to answer.
+export function describeAddress({ line1, landmark, pincode }: AddressParts, language: Language) {
   const parts = [line1 && 'house and street', landmark && 'landmark', pincode && 'pincode'].filter(Boolean)
   const found = parts.length > 0 ? `with ${parts.join(', ')}` : 'but we could not read it'
-  return `[ADDRESS ${found}] (written in ${LANGUAGE_NAMES[language]})`
+  return `[ADDRESS ${found}, written in ${LANGUAGE_NAMES[language]}]`
 }
 
 // The chat as Gemini wants it: who said what, in turns.
-export function toContents(messages: Message[], customerName: string): Content[] {
-  const turns = messages.map(({ sender, text }): Content => ({
-    role: sender === 'customer' ? 'user' : 'model',
-    parts: [{ text: hideOldMessage(text, customerName) }],
-  }))
+export async function toContents(messages: Message[], customerName: string, findAddress: FindAddress) {
   // We always write first, but Gemini expects the user to.
-  return [{ role: 'user', parts: [{ text: '(The chat starts. The courier was at the door and could not deliver.)' }] }, ...turns]
-}
-
-// We no longer know what an old message was answering, so anything that could be a place is hidden.
-function hideOldMessage(text: string, customerName: string) {
-  const isPlace = looksLikeAddress(text) || Boolean(readAddress(text).landmark)
-  return isPlace ? '[ADDRESS]' : hidePrivate(text, customerName)
+  const turns: Content[] = [{ role: 'user', parts: [{ text: '(The chat starts. The courier was at the door and could not deliver.)' }] }]
+  for (const { sender, text } of messages) {
+    const isOurs = sender === 'agent'
+    const hidden = isOurs
+      ? hidePrivate(text.replace(SHOWN_ADDRESS, '[ADDRESS]'), customerName)
+      : hideAddress(text, await findAddress(text), '[ADDRESS]', customerName)
+    turns.push({ role: sender === 'customer' ? 'user' : 'model', parts: [{ text: hidden }] })
+  }
+  return turns
 }
 
 function hideName(message: string, customerName: string) {

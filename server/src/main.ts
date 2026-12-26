@@ -1,3 +1,4 @@
+import { loadAddressModel } from './address-model.ts'
 import { createAgent } from './agent/agent.ts'
 import { createGemini } from './agent/gemini.ts'
 import { createGroq } from './agent/groq.ts'
@@ -21,7 +22,7 @@ const gemini = createGemini(readSetting('GEMINI_API_KEY'), geminiModel, model =>
 const groq = createGroq(readSetting('GROQ_API_KEY'), groqModel, model => db.saveModel('groq', model))
 const ask = withBackup(gemini, groq)
 const getTms = createTmsClients(readSetting('TMS_BASE_URL'), readSetting('TMS_API_KEY'))
-const agent = createAgent({ db, ask, getTms, clock: realClock })
+const agent = createAgent({ db, ask, findAddress: await loadAddressModel(), getTms, clock: realClock })
 
 const parts = {
   agent,

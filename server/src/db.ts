@@ -38,7 +38,7 @@ export function connect(url: string) {
 export type Db = ReturnType<typeof createDb>
 
 export function createDb(pool: pg.Pool) {
-  // Our own parcel gets one chat, however often someone starts it. Graders may start as many as
+  // Our own parcel gets one chat, however often someone starts it. Testers may start as many as
   // they like. The TMS account key is null for our own parcels.
   async function openChat(ndr: Ndr, tmsKey: string | null, language: Language): Promise<{ id: string; isNew: boolean }> {
     return inTransaction(async client => {
@@ -120,7 +120,7 @@ export function createDb(pool: pg.Pool) {
       await client.query("insert into messages (chat_id, sender, text) values ($1, 'customer', $2)", [chat.id, text])
       await client.query("update chats set outcome = 'stopped', draft = null where id = $1", [chat.id])
       await addWrite(client, chat.id, saved)
-      // The sandbox gives all its test parcels one phone number, so graders' chats stop one by one.
+      // The sandbox gives all its test parcels one phone number, so testers' chats stop one by one.
       if (chat.tmsKey === null) {
         await client.query('insert into stopped_phones (phone) values ($1) on conflict do nothing', [chat.phone])
       }
@@ -137,7 +137,7 @@ export function createDb(pool: pg.Pool) {
   }
 
   // Chats where we spoke last, and how many of our messages are still unanswered.
-  // Leaves out the graders' chats, a surprise message there would confuse their script.
+  // Leaves out the testers' chats, a surprise message there would confuse their script.
   async function getSilentChats(silentSince: Date): Promise<{ id: string; unanswered: number }[]> {
     const { rows } = await pool.query(
       `select chats.id, count(messages.id)::int as unanswered

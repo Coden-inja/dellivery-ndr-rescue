@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import type { AddressInfo } from 'node:net'
 import { after, before, test } from 'node:test'
+import { loadAddressModel } from '../src/address-model.ts'
 import { createAgent } from '../src/agent/agent.ts'
 import { createApp } from '../src/app.ts'
 import type { DeskDb } from '../src/desk-db.ts'
@@ -15,7 +16,7 @@ const tms = await startFakeTms({ now: clock.now })
 const db = createMemoryDb(clock.now)
 const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
 const agent = createAgent({
-  db, clock, getTms: () => client,
+  db, clock, findAddress: await loadAddressModel(), getTms: () => client,
   ask: createFakeGemini({ 'tomorrow morning': [{ name: 'propose_visit', args: { date: '2026-12-29', slot: 'morning' } }] }).ask,
 })
 // The real queries are checked on Postgres in live/db.ts.
@@ -51,7 +52,7 @@ before(() => {
   awb = tms.addNdr().awb
 })
 
-test('a grader can play a whole chat', async () => {
+test('a tester can play a whole chat', async () => {
   const start = await post('', { awb, tms_api_key: 'their key' })
   assert.deepEqual(Object.keys(start.body), ['conversation_id', 'messages'])
   assert.match(start.body.messages[0].text, /^Hello Kavya/)

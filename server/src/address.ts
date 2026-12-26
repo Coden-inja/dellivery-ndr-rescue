@@ -1,5 +1,41 @@
 export type AddressParts = { line1?: string; landmark?: string; pincode?: string }
 
+// Where our model saw a part of an address in the message.
+export type MarkedPart = { part: keyof AddressParts; start: number; end: number }
+
+// The word lists below are exact when an address is written out in full. People rarely do that,
+// and for everything else we use what the model marked.
+export function readMessage(message: string, marked: MarkedPart[]): AddressParts {
+  const listed = readAddress(message)
+  if (listed.line1 && listed.landmark && marked.length > 0) return listed
+  if (marked.length === 0) return { pincode: listed.pincode }
+
+  const places = marked.filter(({ part }) => part !== 'pincode')
+  const house = joinParts(message, places.filter(({ part }) => part === 'line1'))
+  // A street without a house number doesn't bring us to a door, but it helps to find the landmark.
+  if (!house || !looksLikeHouse(house)) return { landmark: joinParts(message, places), pincode: listed.pincode }
+  const landmark = joinParts(message, places.filter(({ part }) => part === 'landmark'))
+  return { line1: house, landmark, pincode: listed.pincode }
+}
+
+// Neighbours stay together, "ramdhanpur pipal mandir". Parts from different places get a comma.
+function joinParts(message: string, parts: MarkedPart[]) {
+  let text = ''
+  for (const [index, { start, end }] of parts.entries()) {
+    const isNeighbour = index > 0 && message.slice(parts[index - 1]!.end, start).trim() === ''
+    if (index > 0) text += isNeighbour ? ' ' : ', '
+    text += message.slice(start, end)
+  }
+  return tidy(text) || undefined
+}
+
+// The piece of the message that must not leave our server, if there is one.
+// From the first part to the last, so a word the model missed in between is hidden too.
+export function findPrivateRange(message: string, marked: MarkedPart[]) {
+  if (marked.length > 0) return { start: marked[0]!.start, end: marked.at(-1)!.end }
+  return readAddress(message).pincode ? { start: 0, end: message.length } : undefined
+}
+
 // \b only understands English letters, so Hindi and Tamil words are listed without it.
 const CHATTER =
   /\b(wrong|incorrect|missing|sorry|please|thanks|thank you|change|update|galat|badal|badlo|nahi|maaf)\b|गलत|बदल|माफ़|कृपया|தவறு|மன்னிக்கவும்|மாற்ற/i
@@ -17,7 +53,15 @@ const LANDMARK_AFTER = /\b(?:near|landmark)\b(?: is| hai)?\s*(.+)/i
 const LANDMARK_BEFORE = /(.+?)\s*(?:\bke paas\b|के पास|அருகில்)/i
 // "Behind the temple" and "near the temple" are different doors, so this word stays.
 const LANDMARK_WITH_SIDE = /\b(?:behind|opposite|opp|next to)\b.+|.+(?:\bke (?:peeche|saamne|samne)\b|के (?:पीछे|सामने)|பின்னால்|எதிரில்)/i
-const LANDMARK_SIGNS = [LANDMARK_WITH_SIDE, LANDMARK_AFTER, LANDMARK_BEFORE]
+
+const ADDRESS_WORD = /\b(address|pata)\b|पता|முகவரி/i
+const ADDRESS_SIGNS = [/\d/, ADDRESS_WORD, HOUSE_WORD, STREET_WORD, PLACE_WORD, LANDMARK_AFTER, LANDMARK_BEFORE, LANDMARK_WITH_SIDE]
+
+// The model takes "tmrw mrng" for a place. When we didn't ask for an address, it needs a second sign.
+export function hasAddressSign(message: string) {
+  const text = toEnglishDigits(message)
+  return ADDRESS_SIGNS.some(sign => sign.test(text))
+}
 
 // Whatever we are not sure about is left out, and the agent asks for it.
 export function readAddress(message: string): AddressParts {
@@ -37,14 +81,6 @@ export function readAddress(message: string): AddressParts {
 
   const line1 = streetParts.join(', ')
   return { line1: streetParts.some(looksLikeHouse) ? line1 : undefined, landmark, pincode: findPincode(text) }
-}
-
-// Used to keep addresses away from the LLM, so it would rather be wrong than miss one.
-export function looksLikeAddress(message: string) {
-  const text = toEnglishDigits(message).replace(PHONE, '')
-  const hasPincode = /\d{5,}|\d{3} \d{3}/.test(text)
-  const hasDoorNumber = /\b(flat|house|plot|makaan|makan|h\.? ?no)\b.*\d|\b[a-z]-?\d+\b/i.test(text)
-  return hasPincode || hasDoorNumber || STREET_WORD.test(text) || LANDMARK_SIGNS.some(sign => sign.test(text))
 }
 
 function cleanPart(part: string) {

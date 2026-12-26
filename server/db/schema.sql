@@ -2,7 +2,7 @@ create table ndrs (
   id bigint generated always as identity primary key,
   ndr_id text not null,
   awb text not null,
-  tms_key text, -- only for the graders' parcels, which live in their TMS account. Secret.
+  tms_key text, -- only for chats from the test endpoints, which bring their own TMS account. Secret.
   brand text not null,
   reason_code text not null,
   customer_name text not null,

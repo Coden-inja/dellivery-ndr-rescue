@@ -1,8 +1,9 @@
 .env
 node_modules/
 dist/
-# contest material, not ours to republish
+# client material, not ours to republish
 pilot-pack/
 PROJECT_BRIEF.md
-# replies to the contest chats, see above
+# replies to the sample chats, see above
 server/dev/eval-results.jsonl
+server/dev/messy-results.jsonl

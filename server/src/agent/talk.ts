@@ -5,7 +5,7 @@ import { findProblem, MONEY_PROBLEM, showsPlan } from './check.ts'
 import { findOpenQuestion } from './choices.ts'
 import type { AskLlm, Content, Part } from './gemini.ts'
 import { buildInstructions, describePlan } from './instructions.ts'
-import type { Language } from './language.ts'
+import { startsWithYes, type Language } from './language.ts'
 import { findQuestion, isSamePlan, runTool, type Draft, type ToolCall } from './plan.ts'
 import { fillIn, showAddress, writeNoMoneyOff, writeQuestion } from './reply.ts'
 import { TOOLS } from './tools.ts'
@@ -60,8 +60,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
         if (name === 'confirm' || !result.ok || result.problem) isApproved = false
         responses.push({ functionResponse: { id, name, response: result } })
       }
-      // The AI can't see the address, so we show it ourselves.
-      if (isApproved && hasNewPlan && chat.draft?.fix === 'address' && isPlanComplete()) return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
+      if (isApproved && hasNewPlan && needsOurQuestion() && isPlanComplete()) return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
       const message = String(toolCalls.at(-1)!.args?.message ?? '').trim()
       if (isApproved && !findReplyProblem(message)) return finish(message)
       contents.push({ role: 'user', parts: responses })
@@ -69,7 +68,7 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     }
 
     const reply = answer.content.parts.map(part => part.text ?? '').join('').trim()
-    const problem = findReplyProblem(reply)
+    const problem = findReplyProblem(reply) ?? findMissedYes()
     if (!problem) return finish(reply)
 
     steps.push(`problem: ${problem}`)
@@ -80,6 +79,12 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
   }
   return finishWithOurWords(writeQuestion(findOpenQuestion(chat, now), chat.language))
 
+  // The AI can't see the address. And after "can I pay online?" it asks for the day,
+  // so their yes would not be about the payment.
+  function needsOurQuestion() {
+    return chat.draft?.fix === 'address' || chat.draft?.fix === 'prepaid'
+  }
+
   function isPlanComplete() {
     return chat.draft !== null && findQuestion(chat.draft, now).goal === 'ask yes'
   }
@@ -88,6 +93,12 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
     // Without this, a customer says yes to something they never saw, and nothing happens.
     const mustShowPlan = hasNewPlan && isPlanComplete()
     return findProblem(reply, { chat, customerText: turn.message, customerLanguage: turn.customerLanguage, now, hasDoneSomething, mustShowLink: paymentLink !== null, mustShowPlan })
+  }
+
+  // "Yes cancel it", and the AI writes "we will cancel it" without doing it. A "yes, but" passes the second time.
+  function findMissedYes() {
+    const mayBeYes = chat.draft?.isShown && startsWithYes(turn.message)
+    return mayBeYes && !wasCorrected ? 'Nothing is done yet. If they said yes to the plan, call confirm now. If not, answer them.' : undefined
   }
 
   async function runAndDescribe(call: ToolCall): Promise<ToolAnswer | 'refused' | 'unknown'> {
@@ -103,7 +114,8 @@ export async function talk(ask: AskLlm, turn: Turn): Promise<Talk> {
       const isShown = isSamePlan(chat.draft, result.draft) && chat.draft?.isShown
       chat = { ...chat, draft: result.draft && { ...result.draft, isShown } }
       hasNewPlan = !isShown
-      return { ok: true, problem: result.problem, plan: describePlan(chat.draft, now) }
+      const problem = isShown ? 'They have already seen this plan.' : result.problem
+      return { ok: true, problem, plan: describePlan(chat.draft, now) }
     }
 
     const sent = await turn.carryOut(result.write, result.draft)

@@ -36,7 +36,7 @@ after(async () => {
 })
 
 test('saves a turn, finds the unsent booking, and marks the chat booked', async () => {
-  const { id } = await db.openChat(ndr, 'grader key', 'en')
+  const { id } = await db.openChat(ndr, 'tester key', 'en')
   const saved = prepareWrite('A1', visit)
   await db.addMessage(id, 'agent', 'Shall we come?')
   await db.addMessage(id, 'customer', 'haan')
@@ -44,7 +44,7 @@ test('saves a turn, finds the unsent booking, and marks the chat booked', async 
   await db.saveTurn(id, booked, saved)
   assert.deepEqual(await db.getPendingWrites(), []) // it may still be on its way
   await makeOlder(saved.key)
-  assert.deepEqual(await db.getPendingWrites(), [{ saved, chatId: id, tmsKey: 'grader key' }])
+  assert.deepEqual(await db.getPendingWrites(), [{ saved, chatId: id, tmsKey: 'tester key' }])
 
   await db.setWriteState(saved, 'done')
   const chat = await db.getChat(id)
@@ -73,9 +73,9 @@ test('forgets an unsent morning once the customer moved to evening', async () =>
   assert.ok(!(await db.getPendingWrites()).some(row => row.saved.key === morning.key))
 })
 
-test('STOP covers the phone for our own chats, but only one chat for a grader', async () => {
+test('STOP covers the phone for our own chats, but only one chat for a tester', async () => {
   const optOut = () => prepareWrite('A1', { action: 'opt-out', body: {} })
-  const theirs = (await db.getChat((await db.openChat(ndr, 'grader key', 'en')).id))!
+  const theirs = (await db.getChat((await db.openChat(ndr, 'tester key', 'en')).id))!
   await db.stopChat(theirs, 'STOP', optOut())
   assert.equal((await db.getChat(theirs.id))?.outcome, 'stopped')
   assert.equal(await db.isStopped(ndr.customer.phone), false)

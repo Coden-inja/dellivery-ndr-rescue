@@ -19,7 +19,7 @@ export type RouteParts = {
   clock: Clock
 }
 
-// The contest's graders use these two to play a customer, with their own TMS account.
+// Testers use these two to play a customer, with their own TMS account.
 export function createEvalRoutes({ agent, db }: RouteParts) {
   const routes = Router()
 
@@ -36,7 +36,7 @@ export function createEvalRoutes({ agent, db }: RouteParts) {
     const text = request.body?.text
     if (!isText(text)) return sendError(response, 400, `Send text, up to ${MAX_TEXT} characters`)
 
-    // Graders may only write in chats that were started with a TMS key.
+    // Testers may only write in chats that were started with a TMS key.
     const chat = await findChat(db, request.params.id)
     if (!chat?.tmsKey) return sendError(response, 404, 'No such conversation')
     const reply = await agent.handleMessage(chat.id, text)

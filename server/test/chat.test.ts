@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { afterEach, beforeEach, test } from 'node:test'
+import { loadAddressModel } from '../src/address-model.ts'
 import { createAgent } from '../src/agent/agent.ts'
 import { readLanguage, isPlainYes } from '../src/agent/language.ts'
 import { SENTENCES } from '../src/agent/sentences.ts'
@@ -18,6 +19,7 @@ let db: ReturnType<typeof createMemoryDb>
 let gemini: ReturnType<typeof createFakeGemini>
 let replies: string[] // what Gemini writes, when a test needs that
 
+const findAddress = await loadAddressModel()
 const visit = (args: object) => [{ name: 'propose_visit', args: { ...args } }]
 const toolsFor: Record<string, ToolCall[]> = {
   'kal subah aa jao': visit({ date: '2026-12-29', slot: 'morning' }),
@@ -25,11 +27,12 @@ const toolsFor: Record<string, ToolCall[]> = {
   'come on 27': visit({ date: '2026-12-27' }),
   'yes please, tomorrow morning': [...visit({ date: '2026-12-29', slot: 'morning' }), { name: 'confirm', args: {} }],
   'book it now!': [{ name: 'confirm', args: {} }],
+  'can i gpay instead': [{ name: 'propose_online_payment', args: {} }],
   'Cancel it': [{ name: 'propose_cancel', args: {} }],
   'my address is wrong': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with landmark] (written in English)': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with house and street, landmark] (written in Tamil, in Tamil letters)': [{ name: 'propose_address', args: {} }],
-  '[ADDRESS with pincode] (written in Tamil, in Tamil letters)': [{ name: 'propose_address', args: {} }],
+  '[ADDRESS with landmark, written in English]': [{ name: 'propose_address', args: {} }],
+  'முகவரி தவறு. [ADDRESS with house and street, landmark, written in Tamil, in Tamil letters]': [{ name: 'propose_address', args: {} }],
+  'மன்னிக்கவும், [ADDRESS with pincode, written in Tamil, in Tamil letters]': [{ name: 'propose_address', args: {} }],
   'let me talk to a person': [{ name: 'call_desk', args: {} }],
 }
 
@@ -45,7 +48,7 @@ afterEach(() => tms.stop())
 async function openChat({ reason = 'CUSTOMER_NOT_REACHABLE', language = null as string | null, tmsKey = null as string | null } = {}) {
   const { awb } = tms.addNdr({ reason_code: reason, language })
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
-  const agent = createAgent({ db, ask: gemini.ask, getTms: () => client, clock })
+  const agent = createAgent({ db, findAddress, ask: gemini.ask, getTms: () => client, clock })
   const chat = await agent.startChat(awb, tmsKey)
   const finish = () => finishWrites({ db, getTms: () => client, clock })
   return { awb, finish, id: chat!.id, opening: chat!.messages[0]!, say: (text: string) => agent.handleMessage(chat!.id, text) }
@@ -57,6 +60,45 @@ test('books a new day from start to end', async () => {
   assert.equal(tms.countBookings(chat.awb), 0)
   assert.equal(await chat.say('Haan sahi hai'), 'Done, your parcel is booked for Tuesday, 29 December, morning.')
   assert.deepEqual(tms.getParcel(chat.awb).next_attempt, { date: '2026-12-29', slot: 'morning' })
+})
+
+test('asks about the payment before the day, so a yes means the payment', async () => {
+  const chat = await openChat({ reason: 'COD_NOT_READY' })
+  replies.push('Yes, you can pay online. Which day should we come?')
+  assert.equal(await chat.say('can i gpay instead'), SENTENCES.confirmPrepaid.en)
+  assert.match((await chat.say('yes'))!, /https:/)
+})
+
+test('"tmrw mrng" is not a place, but a village name is when we ask for the address', async () => {
+  const visitChat = await openChat()
+  await visitChat.say('nobody came!! send tmrw mrng')
+  assert.match(JSON.stringify(gemini.questions.at(-1)!.contents.at(-1)), /tmrw mrng/)
+
+  const addressChat = await openChat({ reason: 'ADDRESS_ISSUE' })
+  await addressChat.say('Ramdhanpur village')
+  assert.doesNotMatch(JSON.stringify(gemini.questions.at(-1)!.contents.at(-1)), /Ramdhanpur/)
+})
+
+test('a yes in their own words cancels, also when Gemini only says that it will', async () => {
+  toolsFor['(Our system did not send this. Nothing is done yet. If they said yes to the plan, call confirm now. If not, answer them. Write the message again.)'] = [{ name: 'confirm', args: {} }]
+  const chat = await openChat({ reason: 'CUSTOMER_REFUSED' })
+  replies.push('Should we really cancel it?', 'Understood, shall we cancel it then?', 'We will not bring it again.')
+  await chat.say('Cancel it')
+  await chat.say('yes, send it back')
+  assert.equal(tms.getParcel(chat.awb).status, 'RTO_CONFIRMED')
+})
+
+test('"yes cancel it" cancels a cancel plan, and never books a visit', async () => {
+  const cancelChat = await openChat({ reason: 'CUSTOMER_REFUSED' })
+  replies.push('Should we really cancel it?')
+  await cancelChat.say('Cancel it')
+  await cancelChat.say('yes cancel it')
+  assert.equal(tms.getParcel(cancelChat.awb).status, 'RTO_CONFIRMED')
+
+  const visitChat = await openChat()
+  await visitChat.say('kal subah aa jao')
+  await visitChat.say('yes cancel it')
+  assert.equal(tms.countBookings(visitChat.awb), 0)
 })
 
 test('two quick yeses make one booking', async () => {
@@ -153,7 +195,7 @@ test('STOP: one goodbye, then silence, also for their next parcel', async () => 
 
   const { awb } = tms.addNdr()
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
-  const agent = createAgent({ db, ask: gemini.ask, getTms: () => client, clock })
+  const agent = createAgent({ db, findAddress, ask: gemini.ask, getTms: () => client, clock })
   assert.equal(await agent.startChat(awb, null), undefined)
 })
 
@@ -161,7 +203,7 @@ test('does not write to someone who opted out in the TMS', async () => {
   const { awb } = tms.addNdr()
   tms.getParcel(awb).opted_out = true
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
-  const agent = createAgent({ db, ask: gemini.ask, getTms: () => client, clock })
+  const agent = createAgent({ db, findAddress, ask: gemini.ask, getTms: () => client, clock })
   assert.equal(await agent.startChat(awb, null), undefined)
 })
 
@@ -249,8 +291,8 @@ test('goes to the desk when the LLM cannot be reached', async () => {
 })
 
 test('a plain yes needs no AI', () => {
-  for (const text of ['Yes, correct', 'Haan sahi hai', 'हाँ, सही है', 'ஆம், சரி', 'haan', 'ok']) assert.equal(isPlainYes(text), true, text)
-  for (const text of ['haan par shaam ko', 'haan, aaj match kaun jeeta?', 'yes no', 'no', '?']) assert.equal(isPlainYes(text), false, text)
+  for (const text of ['Yes, correct', 'Haan sahi hai', 'हाँ, सही है', 'ஆம், சரி', 'haan', 'ok', 'yes please', 'yes correct', 'haan kardo', 'ha bhai pakka', 'हाँ कर दो', 'aama sari']) assert.equal(isPlainYes(text), true, text)
+  for (const text of ['haan par shaam ko', 'haan, aaj match kaun jeeta?', 'yes no', 'no', '?', 'is it ok', 'ok?', 'yes cancel it', 'please', 'theek nahi hai']) assert.equal(isPlainYes(text), false, text)
 })
 
 test('keeps the language of the chat when a message gives no clue', () => {

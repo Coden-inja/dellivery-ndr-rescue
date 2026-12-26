@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { loadAddressModel } from '../src/address-model.ts'
 import { findProblem, showsPlan } from '../src/agent/check.ts'
 import type { Draft } from '../src/agent/plan.ts'
 import { hidePrivate, toContents } from '../src/agent/privacy.ts'
@@ -38,6 +39,20 @@ test('stops false facts and promises', () => {
   assert.ok(check('Pay online please.', { mustShowLink: true }))
 })
 
+test('a Tamil reply has no Malayalam letters in it', () => {
+  const mixed = 'തീർച്ചയായും, ஆன்லைனில் പണം അടയ്ക്കാം.'
+  assert.match(check(mixed, { customerLanguage: 'ta' })!, /Tamil/)
+  assert.equal(check('நிச்சயமாக. எந்த நாள் வசதி? 🙂', { customerLanguage: 'ta' }), undefined)
+})
+
+test('cannot say yes to online payment without a plan for it', () => {
+  const reply = 'हाँ, आप ऑनलाइन भुगतान कर सकते हैं। किस दिन आएँ?'
+  const asked = { customerText: 'क्या मैं ऑनलाइन भुगतान कर सकता हूँ?' }
+  assert.match(check(reply, { ...asked, chat: { ...chat, draft: null } })!, /propose_online_payment/)
+  assert.equal(check(reply, { ...asked, chat: { ...chat, draft: { fix: 'prepaid' } } }), undefined)
+  assert.equal(check(reply, { ...asked, chat: { ...chat, draft: null, outcome: 'booked' } }), undefined)
+})
+
 test('may say booked once it is', () => {
   assert.equal(check('Your parcel is booked for Monday, 28 December.', { hasDoneSomething: true }), undefined)
 })
@@ -62,9 +77,9 @@ test('knows when a message really showed the plan', () => {
   assert.equal(showsPlan('Anything else?', { ...chat, draft: { fix: 'return' } }), false)
 })
 
-test('Gemini never sees a name, a phone or an address, also not in old messages', () => {
+test('Gemini never sees a name, a phone or an address, also not in old messages', async () => {
   assert.equal(hidePrivate('I am Kavya, call +91 98765 43210 or a@b.in', 'Kavya Sharma'), 'I am [NAME], call [PHONE] or [EMAIL]')
   const old = [{ sender: 'agent', text: 'Hello Kavya' }, { sender: 'customer', text: 'ramdhanpur pipal mandir' }, { sender: 'desk', text: 'House: 12 Lake Road' }] as const
-  const sent = JSON.stringify(toContents([...old], 'Kavya Sharma'))
+  const sent = JSON.stringify(await toContents([...old], 'Kavya Sharma', await loadAddressModel()))
   assert.doesNotMatch(sent, /Kavya|pipal|Lake/)
 })

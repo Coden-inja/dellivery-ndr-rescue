@@ -5,7 +5,7 @@ export type ParcelStatus = (typeof PARCEL_STATUSES)[number]
 
 const PER_PAGE = 50
 
-// The graders' test parcels are left out of everything the desk sees.
+// Parcels from the test endpoints are left out of everything the desk sees.
 const PARCELS = `
   select ndrs.id, awb, brand, reason_code as "reasonCode", customer_name as "customerName", phone,
     ndrs.language as "tmsLanguage", address, cod_amount as "codAmount", failed_at as "failedAt",

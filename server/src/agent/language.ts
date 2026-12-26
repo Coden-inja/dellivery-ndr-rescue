@@ -17,11 +17,18 @@ export function readLanguage(text: string): Language | undefined {
   return undefined
 }
 
-const YES = /^(yes|yeah|yep|ok|okay|correct|right|haan?|ha|ji|sahi hai|theek hai|हाँ|हां|जी|सही है|ठीक है|ஆம்|ஆமாம்|சரி)$/i
+const YES = /^(yes|yeah|yep|yup|ok|okay|sure|correct|right|haan?|haa?|ji|sahi|theek|thik|aamaa?m?|sari|हाँ|हां|जी|सही|ठीक|ஆம்|ஆமாம்|ஆமா|சரி)$/i
+// Words that change nothing about a yes. "Cancel" is not here: "yes cancel it" is only a yes to a cancel plan.
+const WITH_YES = /^(please|pls|plz|hai|h|it|pakka|kar|kardo|do|karo|pannunga|bhai|bro|है|पक्का|कर|दो|करो)$/i
+
+const splitWords = (message: string) => message.split(/[\s,.!।]+/).filter(Boolean)
 
 // "Haan" under a plan we just showed is the same as a tap on Yes. It also works when Gemini is down.
 export function isPlainYes(message: string) {
-  const parts = message.split(/\s*[,.!।]+\s*/).filter(Boolean)
-  const words = parts.flatMap(part => (YES.test(part) ? [part] : part.split(/ (?=sahi hai|theek hai|ji$)/i)))
-  return words.length > 0 && words.every(word => YES.test(word))
+  const words = splitWords(message)
+  return words.some(word => YES.test(word)) && words.every(word => YES.test(word) || WITH_YES.test(word))
+}
+
+export function startsWithYes(message: string) {
+  return YES.test(splitWords(message)[0] ?? '')
 }

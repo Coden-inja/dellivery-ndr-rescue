@@ -12,7 +12,7 @@ test('copies the old ones quietly, then starts a chat for each new one', async (
   const tms = await startFakeTms({ now: clock.now })
   const db = createMemoryDb(clock.now)
   const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock })
-  const agent = createAgent({ db, clock, getTms: () => client, ask: async () => ({ kind: 'no answer' }) })
+  const agent = createAgent({ db, clock, findAddress: async () => [], getTms: () => client, ask: async () => ({ kind: 'no answer' }) })
   const sync = () => syncNdrs({ db, tms: client, startChat: agent.startChat })
 
   for (let i = 0; i < 220; i++) tms.addNdr()

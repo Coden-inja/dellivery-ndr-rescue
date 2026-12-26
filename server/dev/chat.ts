@@ -1,4 +1,5 @@
 import { createInterface } from 'node:readline/promises'
+import { loadAddressModel } from '../src/address-model.ts'
 import { createAgent } from '../src/agent/agent.ts'
 import { createGemini } from '../src/agent/gemini.ts'
 import { createGroq } from '../src/agent/groq.ts'
@@ -17,7 +18,7 @@ const { awb } = tms.addNdr({ reason_code: reason, language })
 const client = createTmsClient({ baseUrl: tms.url, apiKey: 'test', clock: realClock })
 const gemini = createGemini(process.env.GEMINI_API_KEY!, undefined, async () => {})
 const ask = withBackup(gemini, createGroq(process.env.GROQ_API_KEY!, undefined, async () => {}))
-const agent = createAgent({ db: createMemoryDb(Date.now), ask, getTms: () => client, clock: realClock })
+const agent = createAgent({ db: createMemoryDb(Date.now), ask, findAddress: await loadAddressModel(), getTms: () => client, clock: realClock })
 
 const chat = await agent.startChat(awb, null)
 console.log(`\nAgent: ${chat!.messages[0]}`)

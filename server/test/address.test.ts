@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { readAddress } from '../src/address.ts'
+import { loadAddressModel } from '../src/address-model.ts'
+import { readAddress, readMessage } from '../src/address.ts'
+import { hideAddress } from '../src/agent/privacy.ts'
 
 const flat = { line1: 'Flat 302, Shanti Apartments, Sector 21', landmark: 'SBI ATM', pincode: '560038' }
 
@@ -57,4 +59,25 @@ test('a temple counts as a landmark without the word "near"', () => {
   const { line1, landmark, pincode } = readAddress('334342 , ramdhanpur pipal mandir')
   assert.deepEqual({ line1, landmark, pincode }, { line1: undefined, landmark: 'ramdhanpur pipal mandir', pincode: '334342' })
   assert.equal(readAddress('12 Temple Road').line1, '12 Temple Road')
+})
+
+const findAddress = await loadAddressModel()
+const read = async (text: string) => readMessage(text, await findAddress(text))
+const hide = async (text: string) => hideAddress(text, await findAddress(text), '[ADDRESS]', 'Kavya Sharma')
+
+test('the model reads addresses the way people type them', async () => {
+  const { line1, landmark } = await read('ghar number 12 shiv nagar, badi masjid ke paas')
+  assert.deepEqual({ line1, landmark }, { line1: 'ghar number 12 shiv nagar', landmark: 'badi masjid' })
+  assert.deepEqual(await read('ramdhanpur pipal mandir'), { landmark: 'ramdhanpur pipal mandir', pincode: undefined })
+})
+
+test('hides the address and keeps the day', async () => {
+  const hidden = await hide('kal shaam ko aana, flat 302 gandhi nagar, sbi atm ke paas')
+  assert.match(hidden, /^kal shaam ko aana, \[ADDRESS\]/)
+  assert.doesNotMatch(hidden, /302|gandhi|sbi/)
+})
+
+test('a day, a time or a hospital is not an address', async () => {
+  const messages = ['actually no make it 28', 'நாளை மாலை வாருங்கள்', 'कल शाम 5 बजे के बाद', 'I am at the hospital, come tomorrow', 'order 12345 kab aayega']
+  for (const message of messages) assert.equal(await hide(message), message)
 })

@@ -2,7 +2,7 @@
 
 Base URL: https://d2fx6o52qv8n2b.cloudfront.net
 
-The official docs are one short page. This is that page, plus the things it doesn't tell us.
+The official docs are one short page. This is that page, plus the things it doesn't tell me.
 
 ## Getting in
 
@@ -19,7 +19,7 @@ Each key gets 30 requests per minute. Go over and you get a 429 with a `Retry-Af
 | `GET /v1/ndr?status=open&page=1&per_page=50` | NDR events. `status` is `open` or `closed`. Keep going until `next_page` is null. |
 | `GET /v1/ndr?awb=...` | The NDR for one shipment |
 | `GET /v1/shipments/{awb}` | Shipment, status and timeline |
-| `GET /v1/pincodes/{pincode}` | Whether we deliver there |
+| `GET /v1/pincodes/{pincode}` | Whether Dellivery delivers there |
 
 ## Writing
 
@@ -39,13 +39,13 @@ All of these accept an `Idempotency-Key` header. Always send one. If a write tim
 
 ## Webhooks and test data
 
-`POST /v1/webhooks` with `{"url"}` sends us `ndr.created` events.
+`POST /v1/webhooks` with `{"url"}` sends me `ndr.created` events.
 
 `POST /v1/sandbox/ndr` with `{"reason_code", "language", "customer_name"}` creates a fresh NDR to play with.
 
 ## What it really sends back
 
-We called the sandbox on 25 Dec and wrote down what came back.
+I called the sandbox on 25 Dec and wrote down what came back.
 
 ### An NDR
 
@@ -76,7 +76,7 @@ One item in `data`:
 
 - Asking with `?awb=` adds a `status` of `open` or `closed`. The normal list doesn't have it.
 - An unknown AWB gives an empty list, not an error.
-- 50 per page is the most you get. We asked for 500 and got 50.
+- 50 per page is the most you get. I asked for 500 and got 50.
 - Reason codes in the data: `CUSTOMER_NOT_REACHABLE`, `ADDRESS_ISSUE`, `FUTURE_DELIVERY_REQUESTED`, `CUSTOMER_REFUSED`, `COD_NOT_READY`.
 - Languages in the data: `hi`, `en`, `ta` or null.
 
@@ -137,28 +137,28 @@ Always `{ "error": { "code": "...", "message": "..." } }`.
 
 ## Traps
 
-- **An idempotency key covers the whole account, not one parcel.** We reused a key on a different parcel and got a 200 back with the first parcel's data. The second parcel was never touched. So put the AWB in the key, and check that the `awb` in the response is the one we asked for.
+- **An idempotency key covers the whole account, not one parcel.** I reused a key on a different parcel and got a 200 back with the first parcel's data. The second parcel was never touched. So put the AWB in the key, and check that the `awb` in the response is the one I asked for.
 - **Same key, different body:** the new body is ignored and the old answer comes back with `Idempotent-Replay: true`.
 - **A new key books again.** Two keys gave two `REATTEMPT_SCHEDULED` events on one parcel. This is the double booking Karan warned about.
-- **The TMS won't stop a re-attempt after an RTO.** It accepted ours. That check is our job.
-- **Every NDR we made with `/v1/sandbox/ndr` had the same phone number.** A STOP list by phone number alone would silence every other test parcel.
+- **The TMS won't stop a re-attempt after an RTO.** It accepted mine. That check belongs in my code.
+- **Every NDR I made with `/v1/sandbox/ndr` had the same phone number.** A STOP list by phone number alone would silence every other test parcel.
 - **Those test NDRs also share one courier remark**, whatever the reason. Trust `reason_code`, not the remark.
 - **New NDRs land at the end of the list**, on the last page. Polling page 1 for new ones finds nothing.
 - **The list with no `status` shows only open NDRs.** As they close, everything after them moves up, so reading pages while closing NDRs can skip some.
-- **An opted-out NDR stays open.** It comes back on every poll, so we have to remember to leave it alone.
-- **It accepts a slot that is already over.** At 9:40 PM it let us book "today, morning". Our code has to block that.
+- **An opted-out NDR stays open.** It comes back on every poll, so I have to remember to leave it alone.
+- **It accepts a slot that is already over.** At 9:40 PM it let me book "today, morning". My code has to block that.
 
 After a 422, the same key can be used again with a corrected body. The failed try isn't remembered.
 
 ## Still open
 
-- **We have never seen a "delivered" status**, and there may not be one. Every call here is about the stretch between a failed delivery and either a new attempt or a return.
-- **The lost response.** None of our writes failed, so we haven't seen one that saved but didn't answer. The graders say theirs does it, so we'll fake it in our own tests.
+- **I have never seen a "delivered" status**, and there may not be one. Every call here is about the stretch between a failed delivery and either a new attempt or a return.
+- **The lost response.** None of my writes failed, so I haven't seen one that saved but didn't answer. It can happen on any network, so I'll fake it in my own tests.
 - **Webhooks.** An empty POST returns `{}`. Seeing a real event needs a public URL, so this waits for the first deploy.
-- **Landmark.** We don't know if an address is accepted without one.
+- **Landmark.** I don't know if an address is accepted without one.
 
-## What our testing changed
+## What my testing changed
 
-We added 11 parcels to our own sandbox and closed 6 of them. All of their AWBs start with `DLVS`. The 2,000 original NDRs weren't touched, so the list now shows 2,005 open.
+I added 11 parcels to my own sandbox and closed 6 of them. All of their AWBs start with `DLVS`. The 2,000 original NDRs weren't touched, so the list now shows 2,005 open.
 
-It doesn't affect the graders, because each key has its own copy. On our side the extra parcels would sit in our console and skew the numbers a little. One has the reason code `BANANA`, which is handy: the app shouldn't fall over when it meets a reason it doesn't know. For the live demo we'll create a fresh key and start clean.
+Other keys don't notice, because each one has its own copy. On my side the extra parcels would sit in my console and skew the numbers a little. One has the reason code `BANANA`, which is handy: the app shouldn't fall over when it meets a reason it doesn't know. For the live demo I'll create a fresh key and start clean.

@@ -12,6 +12,7 @@ const EXACT_HOUR = /\d ?(am|pm|a\.m|p\.m|o'?clock|baje|bje|बजे|மணி)/
 const CLAIMS_DONE = /\b(booked|confirmed|scheduled|arranged|book ho|ho gay[ai])\b|हो गय[ाी]|बुक है|பதிவு செய்யப்பட்ட|உறுதி செய்யப்பட்ட/i
 const CLAIMS_CANCELLED = /\bcancelled\b|\bcanceled\b|cancel (ho gay|kar di)|रद्द (हो गय|कर दि)|कैंसल (हो गय|कर दि)|ரத்து செய்யப்பட்ட|ரத்து செய்துவிட்ட/i
 const NOT_DONE = /\b(not|nothing|once|until|before|if|when|to get|nahi|nahin|abhi tak)\b|n't|नहीं|இல்லை|வில்லை|\?/i
+const UNKNOWN_LETTERS = /[^\p{Script=Latin}\p{Script=Devanagari}\p{Script=Tamil}\p{Script=Common}\p{Script=Inherited}]/u
 const SAYS_CANCEL = /cancel|return|wapas|vapas|कैंसल|रद्द|वापस|ரத்து|திரும்ப/i
 const SAYS_ONLINE = /online|ऑनलाइन|ஆன்லைன/i
 
@@ -41,6 +42,7 @@ export function findProblem(reply: string, facts: Facts): string | undefined {
   if (!isDone && claims(CLAIMS_DONE, reply)) return 'Nothing is booked or done yet. Do not say that it is.'
   const isCancelled = facts.hasDoneSomething || chat.outcome === 'returned'
   if (!isCancelled && claims(CLAIMS_CANCELLED, reply)) return 'Nothing is cancelled yet. Do not say that it is.'
+  if (forgotOnlinePayment(reply, facts)) return 'There is no plan for online payment yet. If they want it, call propose_online_payment now. If not, leave it out.'
   if (facts.mustShowPlan && !showsPlan(reply, chat)) return 'The plan is complete. Show all of it and ask for a yes, as a question.'
   return findPlaceholderProblem(reply, facts) ?? findLanguageProblem(reply, facts.customerLanguage)
 }
@@ -54,6 +56,12 @@ function promisesMoney(reply: string) {
 function claims(pattern: RegExp, reply: string) {
   const sentences = reply.split(/(?<=[.!?।])\s+/)
   return sentences.some(sentence => pattern.test(sentence) && !NOT_DONE.test(sentence))
+}
+
+// "Yes, you can pay online. Which day?" sounds right, but their next yes would change nothing.
+function forgotOnlinePayment(reply: string, { chat, customerText }: Facts) {
+  const isNothingPlanned = !chat.draft && !chat.outcome && chat.codAmount > 0
+  return isNothingPlanned && SAYS_ONLINE.test(customerText) && SAYS_ONLINE.test(reply)
 }
 
 function findStrangeNumber(reply: string, { codAmount, draft, visit }: StoredChat, customerText: string, now: number) {
@@ -89,6 +97,8 @@ function findPlaceholderProblem(reply: string, { chat, mustShowLink }: Facts) {
 }
 
 function findLanguageProblem(reply: string, wanted: Language | undefined) {
+  // Gemini once wrote half a Tamil reply in Malayalam letters.
+  if (UNKNOWN_LETTERS.test(reply)) return `Answer in ${LANGUAGE_NAMES[wanted ?? 'en']}. Use no other letters.`
   const used = readLanguage(reply)
   return wanted && used && used !== wanted ? `Answer in ${LANGUAGE_NAMES[wanted]}.` : undefined
 }

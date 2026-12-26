@@ -1,4 +1,5 @@
-import { looksLikeAddress, readAddress } from '../address.ts'
+import type { FindAddress } from '../address-model.ts'
+import { hasAddressSign, readMessage } from '../address.ts'
 import type { Clock } from '../clock.ts'
 import type { Db, Message, StoredChat } from '../db.ts'
 import type { TmsClient } from '../tms/client.ts'
@@ -9,7 +10,7 @@ import { findChoices, findOpenQuestion } from './choices.ts'
 import type { AskLlm } from './gemini.ts'
 import { isPlainYes, readLanguage, type Language } from './language.ts'
 import { findQuestion, runTool, type Draft, type ToolCall } from './plan.ts'
-import { describeHiddenAddress, hidePrivate, toContents } from './privacy.ts'
+import { describeAddress, hideAddress, toContents } from './privacy.ts'
 import { writeDone, writeOpening, writeQuestion } from './reply.ts'
 import { SENTENCES } from './sentences.ts'
 import { isStop } from './stop.ts'
@@ -18,11 +19,12 @@ import { talk } from './talk.ts'
 type AgentParts = {
   db: Pick<Db, 'openChat' | 'getChat' | 'getRecentMessages' | 'addMessage' | 'saveTurn' | 'stopChat' | 'allowChat' | 'isStopped' | 'setWriteState' | 'markForDesk'>
   ask: AskLlm
+  findAddress: FindAddress
   getTms: (tmsKey: string | null) => TmsClient
   clock: Clock
 }
 
-export function createAgent({ db, ask, getTms, clock }: AgentParts) {
+export function createAgent({ db, ask, findAddress, getTms, clock }: AgentParts) {
   const lastTurns = new Map<string, Promise<unknown>>()
 
   async function startChat(awb: string, tmsKey: string | null) {
@@ -128,7 +130,9 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     const tapped = choices.find(choice => choice.text === text.trim())
     if (tapped) return tapped.call
     const yes = choices.find(choice => choice.call.name === 'confirm')
-    return isPlainYes(text) ? yes?.call : undefined
+    // "Yes cancel it" is a plain yes only when cancelling is the plan.
+    const answer = chat.draft?.fix === 'return' ? text.replace(/cancel/i, '') : text
+    return isPlainYes(answer) ? yes?.call : undefined
   }
 
   async function answerTap(chat: StoredChat, call: ToolCall) {
@@ -153,12 +157,12 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
     const customerLanguage = readLanguage(text)
     const chat = { ...before, language: customerLanguage ?? before.language }
     const now = clock.now()
-    const isAddress = looksLikeAddress(text) || isMissingLandmark(chat, text)
-    const address = isAddress ? readAddress(text) : {}
+    const marked = isAskingForAddress(before) || hasAddressSign(text) ? await findAddress(text) : []
+    const address = readMessage(text, marked)
     const result = await talk(ask, {
       chat, now, address, customerLanguage,
-      history: toContents(history, chat.customerName),
-      message: isAddress ? describeHiddenAddress(address, chat.language) : hidePrivate(text, chat.customerName),
+      history: await toContents(history, chat.customerName, findAddress),
+      message: hideAddress(text, marked, describeAddress(address, chat.language), chat.customerName),
       isPincodeServed: await isServed(chat, address.pincode),
       quietMs: getQuietMs(chat, now),
       carryOut: (write, next) => carryOut(chat, write, next),
@@ -211,10 +215,9 @@ export function createAgent({ db, ask, getTms, clock }: AgentParts) {
   return { startChat, handleMessage, sendFromDesk }
 }
 
-// "Pipal mandir" alone could be small talk, but not when we just asked for a landmark.
-function isMissingLandmark(chat: StoredChat, text: string) {
-  const isAskedNow = chat.draft?.fix === 'address' && !chat.draft.address?.landmark
-  return isAskedNow && Boolean(readAddress(text).landmark)
+function isAskingForAddress({ draft, outcome, reasonCode }: StoredChat) {
+  const isFirstQuestion = !draft && !outcome && reasonCode === 'ADDRESS_ISSUE'
+  return isFirstQuestion || draft?.fix === 'address'
 }
 
 const getQuietMs = (chat: StoredChat, now: number) => (chat.lastMessageAt ? now - chat.lastMessageAt.getTime() : 0)

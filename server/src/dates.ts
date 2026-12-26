@@ -17,26 +17,18 @@ const SLOT_ENDS: { slot: Slot; hour: number }[] = [
   { slot: 'evening', hour: 21 },
 ]
 
-export const DAY_WORDS = ['today', 'tomorrow', 'day after tomorrow', ...WEEKDAYS] as const
-export type DayWord = (typeof DAY_WORDS)[number]
-
 export type DayCheck = 'ok' | 'past' | 'sunday' | 'too far' | 'no slots left'
 
-export function toDate(now: number, word: DayWord) {
-  if (word === 'today') return dateAfter(now, 0)
-  if (word === 'tomorrow') return dateAfter(now, 1)
-  if (word === 'day after tomorrow') return dateAfter(now, 2)
-
-  const today = weekdayOf(dateAfter(now, 0))
-  const daysUntil = (WEEKDAYS.indexOf(word) - today + 7) % 7
-  return dateAfter(now, daysUntil)
-}
+// Without these the AI took the first day in the list for tomorrow.
+const NICKNAMES = ['today', 'tomorrow, kal', 'day after tomorrow, parso']
 
 // "28 tarikh" is easy to match against a list, and hard to work out without one.
 export function listNextWeek(now: number) {
   return [0, 1, 2, 3, 4, 5, 6].map(days => {
     const date = dateAfter(now, days)
-    return `${WEEKDAYS[weekdayOf(date)]} ${date}`
+    const name = `${WEEKDAYS[weekdayOf(date)]} ${date}`
+    const nickname = NICKNAMES[days]
+    return nickname ? `${name} (${nickname})` : name
   })
 }
 
