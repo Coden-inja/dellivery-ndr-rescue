@@ -7,6 +7,12 @@ export const SENTENCES = {
     hinglish: 'Namaste [NAME], Dellivery se. Hum aapka [BRAND] parcel deliver nahi kar paaye.',
     ta: 'வணக்கம் [NAME], Dellivery-யிலிருந்து. உங்கள் [BRAND] பார்சலை டெலிவரி செய்ய முடியவில்லை.',
   },
+  reminder: {
+    en: 'Your [BRAND] parcel is still waiting for you.',
+    hi: 'आपका [BRAND] पार्सल अभी भी आपका इंतज़ार कर रहा है।',
+    hinglish: 'Aapka [BRAND] parcel abhi bhi aapka intezaar kar raha hai.',
+    ta: 'உங்கள் [BRAND] பார்சல் இன்னும் உங்களுக்காகக் காத்திருக்கிறது.',
+  },
   addressNotFound: {
     en: 'The courier could not find the address.',
     hi: 'कूरियर को पता नहीं मिला।',

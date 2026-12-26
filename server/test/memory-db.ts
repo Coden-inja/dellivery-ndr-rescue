@@ -67,6 +67,14 @@ export function createMemoryDb(now: () => number) {
       await addMessage(chat.id, 'customer', text)
     },
     isStopped: async (phone: string) => stoppedPhones.has(phone),
+    getSilentChats: async (silentSince: Date) =>
+      [...chats.values()]
+        .filter(chat => !chat.needsDesk && !chat.outcome && chat.handledBy === 'agent' && chat.lastMessageAt! < silentSince)
+        .map(({ id }) => {
+          const senders = messages.filter(message => message.chatId === id).map(message => message.sender)
+          return { id, unanswered: senders.length - 1 - senders.lastIndexOf('customer') }
+        })
+        .filter(({ unanswered }) => unanswered > 0),
     markForDesk: async (chatId: string) => {
       chats.get(chatId)!.needsDesk = true
     },

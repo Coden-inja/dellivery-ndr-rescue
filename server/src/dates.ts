@@ -5,6 +5,8 @@ const DAY_MS = 24 * HOUR_MS
 const INDIA_OFFSET_MS = 5.5 * HOUR_MS
 const MAX_DAYS_AHEAD = 3
 const HOURS_COURIER_NEEDS = 2
+const DAY_STARTS = 9
+const DAY_ENDS = 20
 
 const WEEKDAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const
 
@@ -61,6 +63,12 @@ export function findOpenDays(now: number) {
     if (checkDay(now, date) === 'ok') days.push(date)
   }
   return days
+}
+
+// Nobody wants a message about a parcel at 3 AM.
+export function isDaytime(now: number) {
+  const hour = indiaTime(now).getUTCHours()
+  return hour >= DAY_STARTS && hour < DAY_ENDS
 }
 
 function dateAfter(now: number, days: number) {

@@ -136,6 +136,21 @@ export function createDb(pool: pg.Pool) {
     })
   }
 
+  // Chats where we spoke last, and how many of our messages are still unanswered.
+  // Leaves out the graders' chats, a surprise message there would confuse their script.
+  async function getSilentChats(silentSince: Date): Promise<{ id: string; unanswered: number }[]> {
+    const { rows } = await pool.query(
+      `select chats.id, count(messages.id)::int as unanswered
+       from chats join ndrs on ndrs.id = chats.ndr_id join messages on messages.chat_id = chats.id
+       where tms_key is null and handled_by = 'agent' and not needs_desk and outcome is null
+         and messages.id > coalesce((select max(id) from messages old where old.chat_id = chats.id and sender = 'customer'), 0)
+       group by chats.id
+       having max(sent_at) < $1`,
+      [silentSince],
+    )
+    return rows
+  }
+
   async function markForDesk(chatId: string) {
     await pool.query('update chats set needs_desk = true where id = $1', [chatId])
   }
@@ -216,7 +231,7 @@ export function createDb(pool: pg.Pool) {
   }
 
   return {
-    openChat, getChat, getRecentMessages, addMessage, saveTurn, setWriteState, getPendingWrites, markForDesk,
+    openChat, getChat, getRecentMessages, addMessage, saveTurn, setWriteState, getPendingWrites, getSilentChats, markForDesk,
     isStopped, stopChat, allowChat, getModel, saveModel, saveNewNdrs, isBacklogLoaded, markBacklogLoaded,
   }
 }

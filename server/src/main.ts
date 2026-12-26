@@ -8,6 +8,7 @@ import { connect, createDb } from './db.ts'
 import { createTmsClient, type TmsClient } from './tms/client.ts'
 import { createDeskDb } from './desk-db.ts'
 import { createLogin } from './login.ts'
+import { remindSilentCustomers } from './reminders.ts'
 import { syncNdrs } from './sync.ts'
 import { finishWrites } from './unfinished.ts'
 
@@ -36,6 +37,7 @@ app.listen(port, () => console.log(`Listening on ${port}`))
 
 repeat('Finishing writes', 1 * MINUTE_MS, () => finishWrites({ db, getTms, clock: realClock }))
 repeat('Reading new failed deliveries', 5 * MINUTE_MS, () => syncNdrs({ db, tms: getTms(null), startChat: agent.startChat }))
+repeat('Reminding silent customers', 10 * MINUTE_MS, () => remindSilentCustomers({ db, clock: realClock }))
 
 // Waits for the job to end before it counts the minutes, so a slow one never overlaps itself.
 async function repeat(name: string, pauseMs: number, job: () => Promise<void>) {

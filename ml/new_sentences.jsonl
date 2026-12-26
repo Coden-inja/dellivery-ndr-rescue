@@ -1,0 +1,851 @@
+{"text": "Tilak Nagar Patna 540380", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "tilak nagar Patna 153 912", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 18, "end": 25, "label": "P"}]}
+{"text": "station road Patna 610831", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Palm Residency Patna 690257 please", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "Hill Top Society Bhopal 322216 ?", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 30, "label": "P"}]}
+{"text": "hil top society Bhopal 149 870", "spans": [{"start": 0, "end": 15, "label": "H"}, {"start": 23, "end": 30, "label": "P"}]}
+{"text": "station road Patna 146487", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Station Road Bhopal 479402", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 26, "label": "P"}]}
+{"text": "Hil Top Society Patna 517292", "spans": [{"start": 0, "end": 15, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "Tilak Nagar Patna 851865 thanks", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "tilak nagar Bhopal 577135", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Station Road Patna 652145", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "station road Bhopal 591708", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 26, "label": "P"}]}
+{"text": "Palm Residency Patna 344751 thanks", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "tilak nagar Bhopal 689282...", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Station Road Patna 661 803", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "Hil Top Society Patna 189005", "spans": [{"start": 0, "end": 15, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "Tilak Nagar Bhopal 811 068 ?", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "station road Patna 179148", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Palm Residency Bhopal 687985", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "Palm Residency Patna 152 014", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 21, "end": 28, "label": "P"}]}
+{"text": "hill top society Patna 142339", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 23, "end": 29, "label": "P"}]}
+{"text": "hill top society Patna 423033", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 23, "end": 29, "label": "P"}]}
+{"text": "hill top society Bhopal 395946", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 30, "label": "P"}]}
+{"text": "Station Road Bhopal 746452 ok", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 26, "label": "P"}]}
+{"text": "tilak nagar Patna 305185", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "palm residency Bhopal 624 784", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 22, "end": 29, "label": "P"}]}
+{"text": "hil top society Patna 762548", "spans": [{"start": 0, "end": 15, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "Station Road Patna 472343", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "station road Patna 190 985 ok", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "tilak nagar Bhopal 261 790", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "Palm Residency Bhopal 525916", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "Hill Top Society Patna 166896 thanks", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 23, "end": 29, "label": "P"}]}
+{"text": "Palm Residency Patna 453090 please", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "Tilak Nagar Bhopal 364024", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "Palm Residency Patna 212650...", "spans": [{"start": 0, "end": 14, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "hill top society Bhopal 597149...", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 30, "label": "P"}]}
+{"text": "Tilak Nagar Bhopal 444275", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "tilak nagar Patna 195394", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "Tilak Nagar Bhopal 209143", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "it is the house next to fotbal ground", "spans": [{"start": 16, "end": 37, "label": "L"}]}
+{"text": "it is the house next to big bazaar", "spans": [{"start": 16, "end": 34, "label": "L"}]}
+{"text": "it is the house next to hdfc bank ?", "spans": [{"start": 16, "end": 33, "label": "L"}]}
+{"text": "it is the house next to football ground", "spans": [{"start": 16, "end": 39, "label": "L"}]}
+{"text": "it is the house next to HDFC bank", "spans": [{"start": 16, "end": 33, "label": "L"}]}
+{"text": "it is the house next to the blue gate", "spans": [{"start": 16, "end": 37, "label": "L"}]}
+{"text": "it is the house next to hdfc bank", "spans": [{"start": 16, "end": 33, "label": "L"}]}
+{"text": "it is the house next to big bazar", "spans": [{"start": 16, "end": 33, "label": "L"}]}
+{"text": "it is the house next to the blue gate ok", "spans": [{"start": 16, "end": 37, "label": "L"}]}
+{"text": "it is the house next to Big Bazaar", "spans": [{"start": 16, "end": 34, "label": "L"}]}
+{"text": "it is the house next to big bazar ok", "spans": [{"start": 16, "end": 33, "label": "L"}]}
+{"text": "it is the house next to Big Bazaar ok", "spans": [{"start": 16, "end": 34, "label": "L"}]}
+{"text": "it is the house next to Big Bazaar jaldi", "spans": [{"start": 16, "end": 34, "label": "L"}]}
+{"text": "send it to my office, tower 3 flat 1102, Palm Residency, opposite football ground", "spans": [{"start": 22, "end": 55, "label": "H"}, {"start": 57, "end": 81, "label": "L"}]}
+{"text": "send it to my office room 6 Palm Residency opposite football ground", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 43, "end": 67, "label": "L"}]}
+{"text": "send it to my office, room 6, Palm Residency, opposite the blue gate thanks", "spans": [{"start": 22, "end": 44, "label": "H"}, {"start": 46, "end": 68, "label": "L"}]}
+{"text": "send it to my ofice, rom 6, palm residency, oposite the blue gate ?", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 44, "end": 65, "label": "L"}]}
+{"text": "send it to my office room 6 station road opposite the blue gate", "spans": [{"start": 21, "end": 40, "label": "H"}, {"start": 41, "end": 63, "label": "L"}]}
+{"text": "send it to my office, c-9/2, station road, opposite hdfc bank ?", "spans": [{"start": 22, "end": 41, "label": "H"}, {"start": 43, "end": 61, "label": "L"}]}
+{"text": "send it to my ofice, rom 6, Station Road, oposite fotbal ground", "spans": [{"start": 21, "end": 40, "label": "H"}, {"start": 42, "end": 63, "label": "L"}]}
+{"text": "send it to my office, room 6, palm residency, opposite big bazaar", "spans": [{"start": 22, "end": 44, "label": "H"}, {"start": 46, "end": 65, "label": "L"}]}
+{"text": "send it to my office, tower 3 flat 1102, Hill Top Society, opposite Big Bazaar...", "spans": [{"start": 22, "end": 57, "label": "H"}, {"start": 59, "end": 78, "label": "L"}]}
+{"text": "send it to my ofice, tower 3 flat 1102, Palm Residency, oposite fotbal ground", "spans": [{"start": 21, "end": 54, "label": "H"}, {"start": 56, "end": 77, "label": "L"}]}
+{"text": "send it to my office villa 23 Tilak Nagar opposite Big Bazaar ?", "spans": [{"start": 21, "end": 41, "label": "H"}, {"start": 42, "end": 61, "label": "L"}]}
+{"text": "send it to my office, room 6, Hill Top Society, opposite the blue gate", "spans": [{"start": 22, "end": 46, "label": "H"}, {"start": 48, "end": 70, "label": "L"}]}
+{"text": "send it to my office C-9/2 Hill Top Society opposite football ground", "spans": [{"start": 21, "end": 43, "label": "H"}, {"start": 44, "end": 68, "label": "L"}]}
+{"text": "send it to my ofice vila 23 palm residency oposite the blue gate please", "spans": [{"start": 20, "end": 42, "label": "H"}, {"start": 43, "end": 64, "label": "L"}]}
+{"text": "send it to my office, room 6, Hill Top Society, opposite Big Bazaar", "spans": [{"start": 22, "end": 46, "label": "H"}, {"start": 48, "end": 67, "label": "L"}]}
+{"text": "send it to my office, room 6, station road, opposite football ground", "spans": [{"start": 22, "end": 42, "label": "H"}, {"start": 44, "end": 68, "label": "L"}]}
+{"text": "send it to my office, C-9/2, Palm Residency, opposite football ground", "spans": [{"start": 22, "end": 43, "label": "H"}, {"start": 45, "end": 69, "label": "L"}]}
+{"text": "send it to my ofice, rom 6, Hil Top Society, oposite Big Bazar", "spans": [{"start": 21, "end": 43, "label": "H"}, {"start": 45, "end": 62, "label": "L"}]}
+{"text": "send it to my ofice, vila 23, station road, oposite fotbal ground", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 44, "end": 65, "label": "L"}]}
+{"text": "send it to my office room 6 Palm Residency opposite the blue gate ?", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 43, "end": 65, "label": "L"}]}
+{"text": "send it to my ofice, c-9/2, hil top society, oposite big bazar", "spans": [{"start": 21, "end": 43, "label": "H"}, {"start": 45, "end": 62, "label": "L"}]}
+{"text": "send it to my office tower 3 flat 1102 Station Road opposite the blue gate", "spans": [{"start": 21, "end": 51, "label": "H"}, {"start": 52, "end": 74, "label": "L"}]}
+{"text": "send it to my office, tower 3 flat 1102, Station Road, opposite football ground", "spans": [{"start": 22, "end": 53, "label": "H"}, {"start": 55, "end": 79, "label": "L"}]}
+{"text": "send it to my office tower 3 flat 1102 station road opposite the blue gate", "spans": [{"start": 21, "end": 51, "label": "H"}, {"start": 52, "end": 74, "label": "L"}]}
+{"text": "send it to my office c-9/2 hill top society opposite the blue gate ok", "spans": [{"start": 21, "end": 43, "label": "H"}, {"start": 44, "end": 66, "label": "L"}]}
+{"text": "send it to my ofice, rom 6, palm residency, oposite the blue gate", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 44, "end": 65, "label": "L"}]}
+{"text": "send it to my office villa 23 tilak nagar opposite hdfc bank...", "spans": [{"start": 21, "end": 41, "label": "H"}, {"start": 42, "end": 60, "label": "L"}]}
+{"text": "send it to my ofice, tower 3 flat 1102, Hil Top Society, oposite Big Bazar please", "spans": [{"start": 21, "end": 55, "label": "H"}, {"start": 57, "end": 74, "label": "L"}]}
+{"text": "send it to my office, room 6, Palm Residency, opposite the blue gate", "spans": [{"start": 22, "end": 44, "label": "H"}, {"start": 46, "end": 68, "label": "L"}]}
+{"text": "send it to my office, c-9/2, tilak nagar, opposite hdfc bank ok", "spans": [{"start": 22, "end": 40, "label": "H"}, {"start": 42, "end": 60, "label": "L"}]}
+{"text": "send it to my office tower 3 flat 1102 Hill Top Society opposite football ground jaldi", "spans": [{"start": 21, "end": 55, "label": "H"}, {"start": 56, "end": 80, "label": "L"}]}
+{"text": "send it to my office, room 6, hill top society, opposite hdfc bank", "spans": [{"start": 22, "end": 46, "label": "H"}, {"start": 48, "end": 66, "label": "L"}]}
+{"text": "send it to my office c-9/2 station road opposite football ground", "spans": [{"start": 21, "end": 39, "label": "H"}, {"start": 40, "end": 64, "label": "L"}]}
+{"text": "send it to my ofice rom 6 station road oposite hdfc bank", "spans": [{"start": 20, "end": 38, "label": "H"}, {"start": 39, "end": 56, "label": "L"}]}
+{"text": "send it to my office villa 23 tilak nagar opposite hdfc bank", "spans": [{"start": 21, "end": 41, "label": "H"}, {"start": 42, "end": 60, "label": "L"}]}
+{"text": "send it to my ofice, rom 6, Palm Residency, oposite HDFC bank", "spans": [{"start": 21, "end": 42, "label": "H"}, {"start": 44, "end": 61, "label": "L"}]}
+{"text": "it's villa 23, street is palm residency, pin 549 585", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 45, "end": 52, "label": "P"}]}
+{"text": "it's villa 23, street is tilak nagar, pin 597678", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 25, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, stret is Station Road, pin 236 272", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 45, "label": "H"}, {"start": 51, "end": 58, "label": "P"}]}
+{"text": "it's tower 3 flat 1102 street is Palm Residency pin 473073", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 47, "label": "H"}, {"start": 52, "end": 58, "label": "P"}]}
+{"text": "it's room 6, street is Hill Top Society, pin 664184", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 23, "end": 39, "label": "H"}, {"start": 45, "end": 51, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, stret is tilak nagar, pin 502 082", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 44, "label": "H"}, {"start": 50, "end": 57, "label": "P"}]}
+{"text": "it's villa 23 street is Tilak Nagar pin 349550 please", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 35, "label": "H"}, {"start": 40, "end": 46, "label": "P"}]}
+{"text": "it's villa 23 street is Station Road pin 830770", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 36, "label": "H"}, {"start": 41, "end": 47, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is Station Road, pin 637098", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 46, "label": "H"}, {"start": 52, "end": 58, "label": "P"}]}
+{"text": "it's tower 3 flat 1102 street is Hill Top Society pin 166644", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 49, "label": "H"}, {"start": 54, "end": 60, "label": "P"}]}
+{"text": "it's room 6, street is station road, pin 299292", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 47, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is Tilak Nagar, pin 696123", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 51, "end": 57, "label": "P"}]}
+{"text": "it's room 6, street is station road, pin 774 265 ok", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is Palm Residency, pin 214310", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 48, "label": "H"}, {"start": 54, "end": 60, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is tilak nagar, pin 290 999 thanks", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 51, "end": 58, "label": "P"}]}
+{"text": "it's villa 23 street is tilak nagar pin 649 271", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 35, "label": "H"}, {"start": 40, "end": 47, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is hill top society, pin 349076", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 50, "label": "H"}, {"start": 56, "end": 62, "label": "P"}]}
+{"text": "it's villa 23 street is station road pin 611463", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 36, "label": "H"}, {"start": 41, "end": 47, "label": "P"}]}
+{"text": "it's rom 6, stret is Tilak Nagar, pin 284117", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 21, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "it's c-9/2, street is station road, pin 114149 thanks", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 40, "end": 46, "label": "P"}]}
+{"text": "it's villa 23 street is hill top society pin 281 114", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 40, "label": "H"}, {"start": 45, "end": 52, "label": "P"}]}
+{"text": "it's c-9/2, street is palm residency, pin 571433", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102 street is Station Road pin 312516", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 45, "label": "H"}, {"start": 50, "end": 56, "label": "P"}]}
+{"text": "it's C-9/2, street is Palm Residency, pin 635073", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, stret is hil top society, pin 425824", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 48, "label": "H"}, {"start": 54, "end": 60, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, stret is Tilak Nagar, pin 176163", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 44, "label": "H"}, {"start": 50, "end": 56, "label": "P"}]}
+{"text": "it's villa 23, street is palm residency, pin 497390", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 45, "end": 51, "label": "P"}]}
+{"text": "it's villa 23 street is Tilak Nagar pin 300 941 ?", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 24, "end": 35, "label": "H"}, {"start": 40, "end": 47, "label": "P"}]}
+{"text": "it's tower 3 flat 1102 stret is Tilak Nagar pin 227 240 thanks", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 32, "end": 43, "label": "H"}, {"start": 48, "end": 55, "label": "P"}]}
+{"text": "it's villa 23, street is hill top society, pin 277161", "spans": [{"start": 5, "end": 13, "label": "H"}, {"start": 25, "end": 41, "label": "H"}, {"start": 47, "end": 53, "label": "P"}]}
+{"text": "it's C-9/2, street is Palm Residency, pin 367211 jaldi", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's room 6 street is Station Road pin 142549", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 39, "end": 45, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is Palm Residency, pin 256752 please", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 48, "label": "H"}, {"start": 54, "end": 60, "label": "P"}]}
+{"text": "it's room 6, street is Station Road, pin 549 328", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, stret is Tilak Nagar, pin 110476", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 33, "end": 44, "label": "H"}, {"start": 50, "end": 56, "label": "P"}]}
+{"text": "it's C-9/2, street is Palm Residency, pin 385123", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's tower 3 flat 1102, street is Hill Top Society, pin 833523", "spans": [{"start": 5, "end": 22, "label": "H"}, {"start": 34, "end": 50, "label": "H"}, {"start": 56, "end": 62, "label": "P"}]}
+{"text": "it's C-9/2, street is Hill Top Society, pin 547688", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 38, "label": "H"}, {"start": 44, "end": 50, "label": "P"}]}
+{"text": "it's c-9/2, street is palm residency, pin 564794 thanks", "spans": [{"start": 5, "end": 10, "label": "H"}, {"start": 22, "end": 36, "label": "H"}, {"start": 42, "end": 48, "label": "P"}]}
+{"text": "it's room 6, street is tilak nagar, pin 689933 ok", "spans": [{"start": 5, "end": 11, "label": "H"}, {"start": 23, "end": 34, "label": "H"}, {"start": 40, "end": 46, "label": "P"}]}
+{"text": "the lane is right after HDFC bank, C-9/2", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar villa 23 ?", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 35, "end": 43, "label": "H"}]}
+{"text": "the lane is right after the blue gate, C-9/2", "spans": [{"start": 24, "end": 37, "label": "L"}, {"start": 39, "end": 44, "label": "H"}]}
+{"text": "the lane is right after football ground room 6", "spans": [{"start": 24, "end": 39, "label": "L"}, {"start": 40, "end": 46, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar C-9/2 jaldi", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after HDFC bank, villa 23 jaldi", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 43, "label": "H"}]}
+{"text": "the lane is right after hdfc bank, c-9/2", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after big bazaar, tower 3 flat 1102", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 36, "end": 53, "label": "H"}]}
+{"text": "the lane is right after big bazaar, tower 3 flat 1102 please", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 36, "end": 53, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar, room 6", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 36, "end": 42, "label": "H"}]}
+{"text": "the lane is right after HDFC bank, tower 3 flat 1102", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 52, "label": "H"}]}
+{"text": "the lane is right after HDFC bank, C-9/2 thanks", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after big bazar tower 3 flat 1102", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 34, "end": 51, "label": "H"}]}
+{"text": "the lane is right after the blue gate, room 6", "spans": [{"start": 24, "end": 37, "label": "L"}, {"start": 39, "end": 45, "label": "H"}]}
+{"text": "the lane is right after football ground, villa 23", "spans": [{"start": 24, "end": 39, "label": "L"}, {"start": 41, "end": 49, "label": "H"}]}
+{"text": "the lane is right after the blue gate, tower 3 flat 1102", "spans": [{"start": 24, "end": 37, "label": "L"}, {"start": 39, "end": 56, "label": "H"}]}
+{"text": "the lane is right after HDFC bank, tower 3 flat 1102 thanks", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 52, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar C-9/2", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after the blue gate C-9/2", "spans": [{"start": 24, "end": 37, "label": "L"}, {"start": 38, "end": 43, "label": "H"}]}
+{"text": "the lane is right after football ground tower 3 flat 1102", "spans": [{"start": 24, "end": 39, "label": "L"}, {"start": 40, "end": 57, "label": "H"}]}
+{"text": "the lane is right after football ground, tower 3 flat 1102", "spans": [{"start": 24, "end": 39, "label": "L"}, {"start": 41, "end": 58, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar, tower 3 flat 1102", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 36, "end": 53, "label": "H"}]}
+{"text": "the lane is right after Big Bazar, tower 3 flat 1102", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 52, "label": "H"}]}
+{"text": "the lane is right after Big Bazaar tower 3 flat 1102", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 35, "end": 52, "label": "H"}]}
+{"text": "the lane is right after big bazar, tower 3 flat 1102", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 52, "label": "H"}]}
+{"text": "the lane is right after big bazar, c-9/2", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "the lane is right after HDFC bank, villa 23", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 35, "end": 43, "label": "H"}]}
+{"text": "the lane is right after HDFC bank room 6", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 34, "end": 40, "label": "H"}]}
+{"text": "the lane is right after big bazaar, villa 23", "spans": [{"start": 24, "end": 34, "label": "L"}, {"start": 36, "end": 44, "label": "H"}]}
+{"text": "the lane is right after HDFC bank C-9/2 please", "spans": [{"start": 24, "end": 33, "label": "L"}, {"start": 34, "end": 39, "label": "H"}]}
+{"text": "my new place is rom 6 in Tilak Nagar cal me when you reach the blue gate", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 36, "label": "H"}, {"start": 59, "end": 72, "label": "L"}]}
+{"text": "my new place is room 6 in tilak nagar, call me when you reach the blue gate", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 37, "label": "H"}, {"start": 62, "end": 75, "label": "L"}]}
+{"text": "my new place is rom 6 in Palm Residency cal me when you reach HDFC bank", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 62, "end": 71, "label": "L"}]}
+{"text": "my new place is c-9/2 in tilak nagar, call me when you reach the blue gate jaldi", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 36, "label": "H"}, {"start": 61, "end": 74, "label": "L"}]}
+{"text": "my new place is room 6 in tilak nagar call me when you reach football ground", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 37, "label": "H"}, {"start": 61, "end": 76, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Hill Top Society, call me when you reach Big Bazaar", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 53, "label": "H"}, {"start": 78, "end": 88, "label": "L"}]}
+{"text": "my new place is C-9/2 in Palm Residency, call me when you reach football ground", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 64, "end": 79, "label": "L"}]}
+{"text": "my new place is c-9/2 in hill top society call me when you reach hdfc bank", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 41, "label": "H"}, {"start": 65, "end": 74, "label": "L"}]}
+{"text": "my new place is rom 6 in Hil Top Society, cal me when you reach HDFC bank", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 40, "label": "H"}, {"start": 64, "end": 73, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Station Road, call me when you reach the blue gate", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 49, "label": "H"}, {"start": 74, "end": 87, "label": "L"}]}
+{"text": "my new place is room 6 in Station Road, call me when you reach Big Bazaar", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 38, "label": "H"}, {"start": 63, "end": 73, "label": "L"}]}
+{"text": "my new place is room 6 in Tilak Nagar, call me when you reach Big Bazaar", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 37, "label": "H"}, {"start": 62, "end": 72, "label": "L"}]}
+{"text": "my new place is vila 23 in Palm Residency, cal me when you reach fotbal ground please", "spans": [{"start": 16, "end": 23, "label": "H"}, {"start": 27, "end": 41, "label": "H"}, {"start": 65, "end": 78, "label": "L"}]}
+{"text": "my new place is C-9/2 in Station Road cal me when you reach fotbal ground", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 37, "label": "H"}, {"start": 60, "end": 73, "label": "L"}]}
+{"text": "my new place is villa 23 in palm residency call me when you reach hdfc bank", "spans": [{"start": 16, "end": 24, "label": "H"}, {"start": 28, "end": 42, "label": "H"}, {"start": 66, "end": 75, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Hill Top Society, call me when you reach football ground", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 53, "label": "H"}, {"start": 78, "end": 93, "label": "L"}]}
+{"text": "my new place is room 6 in Tilak Nagar, call me when you reach football ground...", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 37, "label": "H"}, {"start": 62, "end": 77, "label": "L"}]}
+{"text": "my new place is villa 23 in Hill Top Society, call me when you reach football ground ok", "spans": [{"start": 16, "end": 24, "label": "H"}, {"start": 28, "end": 44, "label": "H"}, {"start": 69, "end": 84, "label": "L"}]}
+{"text": "my new place is rom 6 in Palm Residency, cal me when you reach Big Bazar", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 63, "end": 72, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Tilak Nagar, call me when you reach HDFC bank", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 48, "label": "H"}, {"start": 73, "end": 82, "label": "L"}]}
+{"text": "my new place is c-9/2 in tilak nagar call me when you reach the blue gate ok", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 36, "label": "H"}, {"start": 60, "end": 73, "label": "L"}]}
+{"text": "my new place is room 6 in Hill Top Society, call me when you reach HDFC bank", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 42, "label": "H"}, {"start": 67, "end": 76, "label": "L"}]}
+{"text": "my new place is vila 23 in Palm Residency, cal me when you reach the blue gate", "spans": [{"start": 16, "end": 23, "label": "H"}, {"start": 27, "end": 41, "label": "H"}, {"start": 65, "end": 78, "label": "L"}]}
+{"text": "my new place is c-9/2 in station road, call me when you reach the blue gate", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 37, "label": "H"}, {"start": 62, "end": 75, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Palm Residency call me when you reach football ground", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 51, "label": "H"}, {"start": 75, "end": 90, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Station Road, call me when you reach HDFC bank...", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 49, "label": "H"}, {"start": 74, "end": 83, "label": "L"}]}
+{"text": "my new place is C-9/2 in Palm Residency call me when you reach football ground", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 39, "label": "H"}, {"start": 63, "end": 78, "label": "L"}]}
+{"text": "my new place is room 6 in Palm Residency, call me when you reach football ground jaldi", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 40, "label": "H"}, {"start": 65, "end": 80, "label": "L"}]}
+{"text": "my new place is room 6 in Station Road call me when you reach the blue gate...", "spans": [{"start": 16, "end": 22, "label": "H"}, {"start": 26, "end": 38, "label": "H"}, {"start": 62, "end": 75, "label": "L"}]}
+{"text": "my new place is C-9/2 in Station Road, call me when you reach football ground", "spans": [{"start": 16, "end": 21, "label": "H"}, {"start": 25, "end": 37, "label": "H"}, {"start": 62, "end": 77, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Station Road, call me when you reach Big Bazaar", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 49, "label": "H"}, {"start": 74, "end": 84, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Station Road, call me when you reach HDFC bank ok", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 49, "label": "H"}, {"start": 74, "end": 83, "label": "L"}]}
+{"text": "my new place is vila 23 in Station Road, cal me when you reach HDFC bank", "spans": [{"start": 16, "end": 23, "label": "H"}, {"start": 27, "end": 39, "label": "H"}, {"start": 63, "end": 72, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in hill top society call me when you reach hdfc bank", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 53, "label": "H"}, {"start": 77, "end": 86, "label": "L"}]}
+{"text": "my new place is villa 23 in Tilak Nagar, call me when you reach football ground", "spans": [{"start": 16, "end": 24, "label": "H"}, {"start": 28, "end": 39, "label": "H"}, {"start": 64, "end": 79, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in tilak nagar, call me when you reach football ground jaldi", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 48, "label": "H"}, {"start": 73, "end": 88, "label": "L"}]}
+{"text": "my new place is tower 3 flat 1102 in Station Road cal me when you reach HDFC bank", "spans": [{"start": 16, "end": 33, "label": "H"}, {"start": 37, "end": 49, "label": "H"}, {"start": 72, "end": 81, "label": "L"}]}
+{"text": "fotbal ground, hil top society, 491377, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 30, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "Big Bazaar Station Road 716123 come after 5", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 11, "end": 23, "label": "H"}, {"start": 24, "end": 30, "label": "P"}]}
+{"text": "big bazar, palm residency, 430461, come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 11, "end": 25, "label": "H"}, {"start": 27, "end": 33, "label": "P"}]}
+{"text": "football ground Hill Top Society 314482 come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 16, "end": 32, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "football ground, Palm Residency, 706416, come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 17, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "the blue gate, Station Road, 557 122, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 27, "label": "H"}, {"start": 29, "end": 36, "label": "P"}]}
+{"text": "Big Bazaar, Station Road, 207 048, come after 5 ok", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 12, "end": 24, "label": "H"}, {"start": 26, "end": 33, "label": "P"}]}
+{"text": "HDFC bank, Palm Residency, 679565, come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 11, "end": 25, "label": "H"}, {"start": 27, "end": 33, "label": "P"}]}
+{"text": "football ground, Palm Residency, 488 416, come after 5 thanks", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 17, "end": 31, "label": "H"}, {"start": 33, "end": 40, "label": "P"}]}
+{"text": "the blue gate, tilak nagar, 805 328, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 26, "label": "H"}, {"start": 28, "end": 35, "label": "P"}]}
+{"text": "the blue gate, palm residency, 354677, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 29, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "football ground Tilak Nagar 507970 come after 5...", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 16, "end": 27, "label": "H"}, {"start": 28, "end": 34, "label": "P"}]}
+{"text": "hdfc bank, station road, 263861, come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 11, "end": 23, "label": "H"}, {"start": 25, "end": 31, "label": "P"}]}
+{"text": "the blue gate Station Road 689 636 come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 14, "end": 26, "label": "H"}, {"start": 27, "end": 34, "label": "P"}]}
+{"text": "big bazaar hill top society 117 520 come after 5", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 11, "end": 27, "label": "H"}, {"start": 28, "end": 35, "label": "P"}]}
+{"text": "fotbal ground, station road, 608 742, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 27, "label": "H"}, {"start": 29, "end": 36, "label": "P"}]}
+{"text": "HDFC bank, Palm Residency, 226301, come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 11, "end": 25, "label": "H"}, {"start": 27, "end": 33, "label": "P"}]}
+{"text": "football ground Palm Residency 653991 come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 16, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "HDFC bank, Palm Residency, 122 495, come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 11, "end": 25, "label": "H"}, {"start": 27, "end": 34, "label": "P"}]}
+{"text": "football ground Hill Top Society 550 332 come after 5 please", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 16, "end": 32, "label": "H"}, {"start": 33, "end": 40, "label": "P"}]}
+{"text": "Big Bazaar Station Road 493 205 come after 5", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 11, "end": 23, "label": "H"}, {"start": 24, "end": 31, "label": "P"}]}
+{"text": "football ground, palm residency, 570598, come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 17, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "the blue gate, tilak nagar, 164436, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 26, "label": "H"}, {"start": 28, "end": 34, "label": "P"}]}
+{"text": "the blue gate, Station Road, 497 382, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 27, "label": "H"}, {"start": 29, "end": 36, "label": "P"}]}
+{"text": "the blue gate, palm residency, 780 384, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 29, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "big bazaar, hill top society, 708633, come after 5", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 12, "end": 28, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "the blue gate, station road, 746 306, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 27, "label": "H"}, {"start": 29, "end": 36, "label": "P"}]}
+{"text": "hdfc bank station road 730286 come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 10, "end": 22, "label": "H"}, {"start": 23, "end": 29, "label": "P"}]}
+{"text": "the blue gate, hil top society, 832573, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 30, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "hdfc bank hill top society 325291 come after 5", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 10, "end": 26, "label": "H"}, {"start": 27, "end": 33, "label": "P"}]}
+{"text": "football ground, Hill Top Society, 172 210, come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 17, "end": 33, "label": "H"}, {"start": 35, "end": 42, "label": "P"}]}
+{"text": "fotbal ground, Palm Residency, 854 894, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 29, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "big bazaar, hill top society, 824510, come after 5...", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 12, "end": 28, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "the blue gate station road 262055 come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 14, "end": 26, "label": "H"}, {"start": 27, "end": 33, "label": "P"}]}
+{"text": "the blue gate tilak nagar 427879 come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 14, "end": 25, "label": "H"}, {"start": 26, "end": 32, "label": "P"}]}
+{"text": "football ground, Hill Top Society, 292168, come after 5", "spans": [{"start": 0, "end": 15, "label": "L"}, {"start": 17, "end": 33, "label": "H"}, {"start": 35, "end": 41, "label": "P"}]}
+{"text": "Big Bazaar, Palm Residency, 357 423, come after 5", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 12, "end": 26, "label": "H"}, {"start": 28, "end": 35, "label": "P"}]}
+{"text": "the blue gate, station road, 839365, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 27, "label": "H"}, {"start": 29, "end": 35, "label": "P"}]}
+{"text": "fotbal ground, palm residency, 127273, come after 5 please", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 29, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "the blue gate, tilak nagar, 653 688, come after 5", "spans": [{"start": 0, "end": 13, "label": "L"}, {"start": 15, "end": 26, "label": "H"}, {"start": 28, "end": 35, "label": "P"}]}
+{"text": "krishna vihar agra 855124", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "krishna vihar agra 719138", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "krishna vihar nagpur 556 084 thanks", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 28, "label": "P"}]}
+{"text": "krishna vihar agra 251390", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "patel chowk road agra 584931 please", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "azad mohalla agra 796313", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "krishna vihar nagpur 389120", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "krishna vihar nagpur 253283", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "azad mohala nagpur 691 319 please", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "azad mohalla agra 809 409", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 18, "end": 25, "label": "P"}]}
+{"text": "patel chowk road agra 478 219", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 22, "end": 29, "label": "P"}]}
+{"text": "patel chowk road nagpur 376 755", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 31, "label": "P"}]}
+{"text": "azad mohalla nagpur 157 516 ok", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 27, "label": "P"}]}
+{"text": "azad mohalla agra 126 744", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 18, "end": 25, "label": "P"}]}
+{"text": "krishna vihar agra 142501", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "azad mohala agra 342617 ?", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 17, "end": 23, "label": "P"}]}
+{"text": "krishna vihar nagpur 303267", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "krishna vihar agra 610057", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "patel chowk road nagpur 256174", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 30, "label": "P"}]}
+{"text": "krishna vihar nagpur 800407", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "krishna vihar nagpur 155984", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "patel chowk road agra 377945 ?", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "patel chowk road nagpur 823 831 thanks", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 31, "label": "P"}]}
+{"text": "krishna vihar agra 137 416 please", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "rampur gaon nagpur 495 484 ?", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 19, "end": 26, "label": "P"}]}
+{"text": "patel chowk road agra 708655", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 22, "end": 28, "label": "P"}]}
+{"text": "rampur gaon agra 656803", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 17, "end": 23, "label": "P"}]}
+{"text": "patel chowk road nagpur 312 355", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 31, "label": "P"}]}
+{"text": "krishna vihar agra 411112 ?", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "azad mohalla nagpur 241637...", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 26, "label": "P"}]}
+{"text": "azad mohalla agra 222326", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 18, "end": 24, "label": "P"}]}
+{"text": "azad mohalla nagpur 202077...", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 20, "end": 26, "label": "P"}]}
+{"text": "patel chowk road agra 566 341 jaldi", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 22, "end": 29, "label": "P"}]}
+{"text": "krishna vihar nagpur 290628", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "patel chowk road nagpur 596 650", "spans": [{"start": 0, "end": 16, "label": "H"}, {"start": 24, "end": 31, "label": "P"}]}
+{"text": "krishna vihar agra 381545", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "krishna vihar nagpur 235848", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 21, "end": 27, "label": "P"}]}
+{"text": "rampur gaon agra 791359", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 17, "end": 23, "label": "P"}]}
+{"text": "krishna vihar agra 190172", "spans": [{"start": 0, "end": 13, "label": "H"}, {"start": 19, "end": 25, "label": "P"}]}
+{"text": "azad mohala agra 411 351", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 17, "end": 24, "label": "P"}]}
+{"text": "neela gate pucho koi bhi bata dega, a 404", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 36, "end": 41, "label": "H"}]}
+{"text": "nela gate pucho koi bhi bata dega ghar 3 ok", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 34, "end": 40, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega, A 404", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 36, "end": 41, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega ghar 3", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 39, "end": 45, "label": "H"}]}
+{"text": "nela gate pucho koi bhi bata dega, A 404", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega tisra floor ok", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 35, "end": 46, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, ghar 3", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 46, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega, makaan no 88", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 49, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega, a 404", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 42, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega, ghar 3", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 43, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega a 404", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 35, "end": 40, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, makaan no 88 please", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 52, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega, ghar 3", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 43, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega tisra floor", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 36, "end": 47, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega tisra floor", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 36, "end": 47, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega, makaan no 88", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 49, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, ghar 3 please", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 46, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega, tisra floor", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 48, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, makaan no 88", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 52, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega ghar 3", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 36, "end": 42, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega, makaan no 88", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 36, "end": 48, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega ghar 3 jaldi", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 35, "end": 41, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega tisra flor", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 36, "end": 46, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega makaan no 88", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 39, "end": 51, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, tisra flor", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 50, "label": "H"}]}
+{"text": "neela gate pucho koi bhi bata dega ghar 3", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 35, "end": 41, "label": "H"}]}
+{"text": "aata chakki pucho koi bhi bata dega tisra floor please", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 36, "end": 47, "label": "H"}]}
+{"text": "jama masjid pucho koi bhi bata dega, A 404", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 37, "end": 42, "label": "H"}]}
+{"text": "sharma medical pucho koi bhi bata dega, a 404", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 40, "end": 45, "label": "H"}]}
+{"text": "pata likho A 404 patel chowk road neela gate ke saamne", "spans": [{"start": 11, "end": 33, "label": "H"}, {"start": 34, "end": 54, "label": "L"}]}
+{"text": "pata likho ghar 3 krishna vihar sharma medical ke saamne", "spans": [{"start": 11, "end": 31, "label": "H"}, {"start": 32, "end": 56, "label": "L"}]}
+{"text": "pata likho A 404 krishna vihar jama masjid ke saamne", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 52, "label": "L"}]}
+{"text": "pata likho makan no 88 rampur gaon jama masjid ke samne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 55, "label": "L"}]}
+{"text": "pata likho A 404 rampur gaon jama masjid ke saamne", "spans": [{"start": 11, "end": 28, "label": "H"}, {"start": 29, "end": 50, "label": "L"}]}
+{"text": "pata likho ghar 3 krishna vihar aata chakki ke saamne", "spans": [{"start": 11, "end": 31, "label": "H"}, {"start": 32, "end": 53, "label": "L"}]}
+{"text": "pata likho tisra floor patel chowk road neela gate ke saamne", "spans": [{"start": 11, "end": 39, "label": "H"}, {"start": 40, "end": 60, "label": "L"}]}
+{"text": "pata likho tisra floor krishna vihar neela gate ke saamne ?", "spans": [{"start": 11, "end": 36, "label": "H"}, {"start": 37, "end": 57, "label": "L"}]}
+{"text": "pata likho tisra floor azad mohalla sharma medical ke saamne", "spans": [{"start": 11, "end": 35, "label": "H"}, {"start": 36, "end": 60, "label": "L"}]}
+{"text": "pata likho ghar 3 patel chowk road jama masjid ke saamne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 56, "label": "L"}]}
+{"text": "pata likho makaan no 88 krishna vihar neela gate ke saamne", "spans": [{"start": 11, "end": 37, "label": "H"}, {"start": 38, "end": 58, "label": "L"}]}
+{"text": "pata likho ghar 3 krishna vihar jama masjid ke saamne", "spans": [{"start": 11, "end": 31, "label": "H"}, {"start": 32, "end": 53, "label": "L"}]}
+{"text": "pata likho ghar 3 azad mohalla sharma medical ke saamne", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 55, "label": "L"}]}
+{"text": "pata likho makaan no 88 patel chowk road aata chakki ke saamne", "spans": [{"start": 11, "end": 40, "label": "H"}, {"start": 41, "end": 62, "label": "L"}]}
+{"text": "pata likho makaan no 88 rampur gaon aata chakki ke saamne", "spans": [{"start": 11, "end": 35, "label": "H"}, {"start": 36, "end": 57, "label": "L"}]}
+{"text": "pata likho A 404 krishna vihar aata chakki ke saamne ok", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 52, "label": "L"}]}
+{"text": "pata likho A 404 krishna vihar sharma medical ke saamne", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 55, "label": "L"}]}
+{"text": "pata likho A 404 azad mohalla aata chakki ke saamne ok", "spans": [{"start": 11, "end": 29, "label": "H"}, {"start": 30, "end": 51, "label": "L"}]}
+{"text": "pata likho A 404 krishna vihar jama masjid ke samne", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 51, "label": "L"}]}
+{"text": "pata likho ghar 3 azad mohala jama masjid ke samne", "spans": [{"start": 11, "end": 29, "label": "H"}, {"start": 30, "end": 50, "label": "L"}]}
+{"text": "pata likho tisra floor rampur gaon sharma medical ke saamne thanks", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 59, "label": "L"}]}
+{"text": "pata likho ghar 3 patel chowk road aata chakki ke saamne...", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 56, "label": "L"}]}
+{"text": "pata likho a 404 krishna vihar neela gate ke saamne", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 51, "label": "L"}]}
+{"text": "pata likho a 404 patel chowk road neela gate ke saamne", "spans": [{"start": 11, "end": 33, "label": "H"}, {"start": 34, "end": 54, "label": "L"}]}
+{"text": "pata likho A 404 patel chowk road sharma medical ke saamne jaldi", "spans": [{"start": 11, "end": 33, "label": "H"}, {"start": 34, "end": 58, "label": "L"}]}
+{"text": "pata likho ghar 3 azad mohalla neela gate ke saamne...", "spans": [{"start": 11, "end": 30, "label": "H"}, {"start": 31, "end": 51, "label": "L"}]}
+{"text": "pata likho ghar 3 rampur gaon neela gate ke saamne ?", "spans": [{"start": 11, "end": 29, "label": "H"}, {"start": 30, "end": 50, "label": "L"}]}
+{"text": "pata likho makaan no 88 azad mohalla aata chakki ke saamne", "spans": [{"start": 11, "end": 36, "label": "H"}, {"start": 37, "end": 58, "label": "L"}]}
+{"text": "pata likho tisra flor krishna vihar ata chaki ke samne", "spans": [{"start": 11, "end": 35, "label": "H"}, {"start": 36, "end": 54, "label": "L"}]}
+{"text": "pata likho tisra floor rampur gaon neela gate ke saamne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 55, "label": "L"}]}
+{"text": "pata likho makaan no 88 patel chowk road neela gate ke saamne ok", "spans": [{"start": 11, "end": 40, "label": "H"}, {"start": 41, "end": 61, "label": "L"}]}
+{"text": "pata likho tisra floor rampur gaon aata chakki ke saamne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 56, "label": "L"}]}
+{"text": "pata likho tisra floor patel chowk road sharma medical ke saamne", "spans": [{"start": 11, "end": 39, "label": "H"}, {"start": 40, "end": 64, "label": "L"}]}
+{"text": "pata likho ghar 3 patel chowk road sharma medical ke saamne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 59, "label": "L"}]}
+{"text": "pata likho ghar 3 rampur gaon jama masjid ke saamne", "spans": [{"start": 11, "end": 29, "label": "H"}, {"start": 30, "end": 51, "label": "L"}]}
+{"text": "pata likho makan no 88 azad mohala jama masjid ke samne", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 55, "label": "L"}]}
+{"text": "pata likho makan no 88 azad mohala sharma medical ke samne ?", "spans": [{"start": 11, "end": 34, "label": "H"}, {"start": 35, "end": 58, "label": "L"}]}
+{"text": "pata likho makaan no 88 azad mohalla neela gate ke saamne", "spans": [{"start": 11, "end": 36, "label": "H"}, {"start": 37, "end": 57, "label": "L"}]}
+{"text": "sharma medical se age tisra flor, pin 349601", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "jama masjid se aage ghar 3, pin 772 757 jaldi", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 26, "label": "H"}, {"start": 32, "end": 39, "label": "P"}]}
+{"text": "neela gate se aage ghar 3, pin 346 188", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 25, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "jama masjid se aage A 404 pin 500 627", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 25, "label": "H"}, {"start": 30, "end": 37, "label": "P"}]}
+{"text": "neela gate se aage makaan no 88 pin 806455...", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 31, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "sharma medical se age makan no 88, pin 850660", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 33, "label": "H"}, {"start": 39, "end": 45, "label": "P"}]}
+{"text": "nela gate se age tisra flor pin 732 896", "spans": [{"start": 0, "end": 9, "label": "L"}, {"start": 17, "end": 27, "label": "H"}, {"start": 32, "end": 39, "label": "P"}]}
+{"text": "aata chakki se aage makaan no 88 pin 242297", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "sharma medical se aage ghar 3 pin 829040 jaldi", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 29, "label": "H"}, {"start": 34, "end": 40, "label": "P"}]}
+{"text": "neela gate se aage A 404 pin 438869", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 24, "label": "H"}, {"start": 29, "end": 35, "label": "P"}]}
+{"text": "neela gate se aage tisra floor, pin 444476", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 30, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "neela gate se aage tisra floor, pin 508 366", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 30, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "jama masjid se aage makaan no 88, pin 322725", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "sharma medical se aage makaan no 88 pin 232098", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 35, "label": "H"}, {"start": 40, "end": 46, "label": "P"}]}
+{"text": "sharma medical se age tisra flor, pin 722 839", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 32, "label": "H"}, {"start": 38, "end": 45, "label": "P"}]}
+{"text": "jama masjid se aage A 404 pin 501 404", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 25, "label": "H"}, {"start": 30, "end": 37, "label": "P"}]}
+{"text": "aata chakki se aage makaan no 88, pin 241 221", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 45, "label": "P"}]}
+{"text": "aata chakki se aage makaan no 88, pin 366932 jaldi", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "aata chakki se aage makaan no 88, pin 256924", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "sharma medical se aage ghar 3, pin 502 204", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 29, "label": "H"}, {"start": 35, "end": 42, "label": "P"}]}
+{"text": "neela gate se aage makaan no 88, pin 646840", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 31, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "neela gate se aage makaan no 88 pin 589 975 please", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 31, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "sharma medical se age tisra flor, pin 194 051 thanks", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 32, "label": "H"}, {"start": 38, "end": 45, "label": "P"}]}
+{"text": "sharma medical se aage ghar 3, pin 647962 thanks", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 29, "label": "H"}, {"start": 35, "end": 41, "label": "P"}]}
+{"text": "jama masjid se age makan no 88, pin 440617", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 19, "end": 30, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "neela gate se aage a 404, pin 613 681", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 24, "label": "H"}, {"start": 30, "end": 37, "label": "P"}]}
+{"text": "jama masjid se aage makaan no 88, pin 379767", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "jama masjid se aage makaan no 88, pin 158 926", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 45, "label": "P"}]}
+{"text": "neela gate se aage a 404 pin 730645", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 24, "label": "H"}, {"start": 29, "end": 35, "label": "P"}]}
+{"text": "sharma medical se aage makaan no 88, pin 780783 thanks", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 47, "label": "P"}]}
+{"text": "neela gate se aage tisra floor, pin 587 317", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 30, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "sharma medical se aage makaan no 88, pin 498 630", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 48, "label": "P"}]}
+{"text": "sharma medical se aage makaan no 88, pin 372056", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 35, "label": "H"}, {"start": 41, "end": 47, "label": "P"}]}
+{"text": "jama masjid se aage tisra floor, pin 698 157 ?", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 31, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "jama masjid se aage ghar 3, pin 853 379", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 26, "label": "H"}, {"start": 32, "end": 39, "label": "P"}]}
+{"text": "aata chakki se aage makaan no 88, pin 510670 ok", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 32, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "sharma medical se aage tisra floor, pin 192252", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 23, "end": 34, "label": "H"}, {"start": 40, "end": 46, "label": "P"}]}
+{"text": "neela gate se aage makaan no 88, pin 482 477 please", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 31, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "jama masjid se aage ghar 3, pin 262243 thanks", "spans": [{"start": 0, "end": 11, "label": "L"}, {"start": 20, "end": 26, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "neela gate se aage ghar 3, pin 708282", "spans": [{"start": 0, "end": 10, "label": "L"}, {"start": 19, "end": 25, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "mera ghar aata chakki ke theek paas hai jaldi", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar neela gate ke theek paas hai", "spans": [{"start": 10, "end": 20, "label": "L"}]}
+{"text": "mera ghar aata chakki ke theek paas hai", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar jama masjid ke theek paas hai", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar sharma medical ke theek paas hai ok", "spans": [{"start": 10, "end": 24, "label": "L"}]}
+{"text": "mera ghar sharma medical ke theek paas hai", "spans": [{"start": 10, "end": 24, "label": "L"}]}
+{"text": "mera ghar sharma medical ke theek paas hai thanks", "spans": [{"start": 10, "end": 24, "label": "L"}]}
+{"text": "mera ghar aata chakki ke theek paas hai thanks", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar jama masjid ke theek paas hai jaldi", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar ata chaki ke thek pas hai", "spans": [{"start": 10, "end": 19, "label": "L"}]}
+{"text": "mera ghar jama masjid ke theek paas hai ok", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "mera ghar jama masjid ke thek pas hai", "spans": [{"start": 10, "end": 21, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye, tisra floor, sharma medical wahi hai ok", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 36, "end": 47, "label": "H"}, {"start": 49, "end": 63, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye makaan no 88 jama masjid wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 33, "end": 45, "label": "H"}, {"start": 46, "end": 57, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, a 404, jama masjid wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 44, "label": "H"}, {"start": 46, "end": 57, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, tisra flor, sharma medical wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 44, "label": "H"}, {"start": 46, "end": 60, "label": "L"}]}
+{"text": "ab hum azad mohala shift ho gaye, tisra flor, nela gate wahi hai ?", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 44, "label": "H"}, {"start": 46, "end": 55, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, makan no 88, ata chaki wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 50, "label": "H"}, {"start": 52, "end": 61, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye ghar 3 jama masjid wahi hai...", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 35, "end": 41, "label": "H"}, {"start": 42, "end": 53, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye A 404 sharma medical wahi hai", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 35, "end": 40, "label": "H"}, {"start": 41, "end": 55, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye tisra flor nela gate wahi hai", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 35, "end": 45, "label": "H"}, {"start": 46, "end": 55, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye, makaan no 88, sharma medical wahi hai", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 35, "end": 47, "label": "H"}, {"start": 49, "end": 63, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, tisra floor, sharma medical wahi hai please", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 47, "end": 61, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye A 404 jama masjid wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 33, "end": 38, "label": "H"}, {"start": 39, "end": 50, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye tisra floor jama masjid wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 33, "end": 44, "label": "H"}, {"start": 45, "end": 56, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, tisra floor, neela gate wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 47, "end": 57, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye, tisra floor, aata chakki wahi hai thanks", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 36, "end": 47, "label": "H"}, {"start": 49, "end": 60, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye, makaan no 88, neela gate wahi hai", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 36, "end": 48, "label": "H"}, {"start": 50, "end": 60, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye makaan no 88 sharma medical wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 33, "end": 45, "label": "H"}, {"start": 46, "end": 60, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, ghar 3, aata chakki wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 45, "label": "H"}, {"start": 47, "end": 58, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye, A 404, jama masjid wahi hai", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 35, "end": 40, "label": "H"}, {"start": 42, "end": 53, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, makaan no 88, aata chakki wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 46, "label": "H"}, {"start": 48, "end": 59, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, tisra floor, sharma medical wahi hai ?", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 47, "end": 61, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye A 404 aata chakki wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 38, "end": 43, "label": "H"}, {"start": 44, "end": 55, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye tisra floor neela gate wahi hai", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 35, "end": 46, "label": "H"}, {"start": 47, "end": 57, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye ghar 3 neela gate wahi hai ok", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 38, "end": 44, "label": "H"}, {"start": 45, "end": 55, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, ghar 3, aata chakki wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 40, "label": "H"}, {"start": 42, "end": 53, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye A 404 neela gate wahi hai ok", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 34, "end": 39, "label": "H"}, {"start": 40, "end": 50, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye, ghar 3, jama masjid wahi hai", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 35, "end": 41, "label": "H"}, {"start": 43, "end": 54, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye, tisra floor, jama masjid wahi hai jaldi", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 35, "end": 46, "label": "H"}, {"start": 48, "end": 59, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye, ghar 3, sharma medical wahi hai", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 35, "end": 41, "label": "H"}, {"start": 43, "end": 57, "label": "L"}]}
+{"text": "ab hum azad mohalla shift ho gaye tisra floor neela gate wahi hai...", "spans": [{"start": 7, "end": 19, "label": "H"}, {"start": 34, "end": 45, "label": "H"}, {"start": 46, "end": 56, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye, makaan no 88, neela gate wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 34, "end": 46, "label": "H"}, {"start": 48, "end": 58, "label": "L"}]}
+{"text": "ab hum krishna vihar shift ho gaye, makaan no 88, jama masjid wahi hai", "spans": [{"start": 7, "end": 20, "label": "H"}, {"start": 36, "end": 48, "label": "H"}, {"start": 50, "end": 61, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, A 404, jama masjid wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 44, "label": "H"}, {"start": 46, "end": 57, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, tisra floor, aata chakki wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 50, "label": "H"}, {"start": 52, "end": 63, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye, tisra floor, jama masjid wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 39, "end": 50, "label": "H"}, {"start": 52, "end": 63, "label": "L"}]}
+{"text": "ab hum patel chowk road shift ho gaye A 404 sharma medical wahi hai", "spans": [{"start": 7, "end": 23, "label": "H"}, {"start": 38, "end": 43, "label": "H"}, {"start": 44, "end": 58, "label": "L"}]}
+{"text": "ab hum rampur gaon shift ho gaye ghar 3 aata chakki wahi hai", "spans": [{"start": 7, "end": 18, "label": "H"}, {"start": 33, "end": 39, "label": "H"}, {"start": 40, "end": 51, "label": "L"}]}
+{"text": "ghar 3 likh lo aur sharma medical landmark daal do ok", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 33, "label": "L"}]}
+{"text": "a 404 likh lo aur aata chakki landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 29, "label": "L"}]}
+{"text": "A 404 likh lo aur sharma medical landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 32, "label": "L"}]}
+{"text": "ghar 3 likh lo aur neela gate landmark daal do", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 29, "label": "L"}]}
+{"text": "tisra floor likh lo aur neela gate landmark daal do", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 34, "label": "L"}]}
+{"text": "makaan no 88 likh lo aur aata chakki landmark daal do", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 25, "end": 36, "label": "L"}]}
+{"text": "a 404 likh lo aur neela gate landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 28, "label": "L"}]}
+{"text": "A 404 likh lo aur aata chakki landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 29, "label": "L"}]}
+{"text": "tisra floor likh lo aur sharma medical landmark daal do", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 38, "label": "L"}]}
+{"text": "ghar 3 likh lo aur aata chakki landmark daal do thanks", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 30, "label": "L"}]}
+{"text": "ghar 3 likh lo aur jama masjid landmark daal do", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 30, "label": "L"}]}
+{"text": "A 404 likh lo aur sharma medical landmark dal do...", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 32, "label": "L"}]}
+{"text": "makaan no 88 likh lo aur neela gate landmark daal do", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 25, "end": 35, "label": "L"}]}
+{"text": "ghar 3 likh lo aur jama masjid landmark dal do", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 30, "label": "L"}]}
+{"text": "A 404 likh lo aur neela gate landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 28, "label": "L"}]}
+{"text": "makan no 88 likh lo aur ata chaki landmark dal do thanks", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 33, "label": "L"}]}
+{"text": "ghar 3 likh lo aur aata chakki landmark daal do", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 30, "label": "L"}]}
+{"text": "ghar 3 likh lo aur sharma medical landmark dal do", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 19, "end": 33, "label": "L"}]}
+{"text": "makan no 88 likh lo aur nela gate landmark dal do", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 33, "label": "L"}]}
+{"text": "makaan no 88 likh lo aur jama masjid landmark daal do thanks", "spans": [{"start": 0, "end": 12, "label": "H"}, {"start": 25, "end": 36, "label": "L"}]}
+{"text": "a 404 likh lo aur jama masjid landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 29, "label": "L"}]}
+{"text": "tisra flor likh lo aur ata chaki landmark dal do", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 23, "end": 32, "label": "L"}]}
+{"text": "A 404 likh lo aur jama masjid landmark daal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 29, "label": "L"}]}
+{"text": "makan no 88 likh lo aur jama masjid landmark dal do", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 35, "label": "L"}]}
+{"text": "a 404 likh lo aur ata chaki landmark dal do", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 27, "label": "L"}]}
+{"text": "A 404 likh lo aur sharma medical landmark daal do please", "spans": [{"start": 0, "end": 5, "label": "H"}, {"start": 18, "end": 32, "label": "L"}]}
+{"text": "tisra floor likh lo aur neela gate landmark daal do jaldi", "spans": [{"start": 0, "end": 11, "label": "H"}, {"start": 24, "end": 34, "label": "L"}]}
+{"text": "मेरा घर बस अड्डा के पास है", "spans": [{"start": 8, "end": 16, "label": "L"}]}
+{"text": "मेरा घर शिव चौक के पास है", "spans": [{"start": 8, "end": 15, "label": "L"}]}
+{"text": "मेरा घर बस अड्डा के पास है thanks", "spans": [{"start": 8, "end": 16, "label": "L"}]}
+{"text": "मेरा घर शिव चौक के पास है...", "spans": [{"start": 8, "end": 15, "label": "L"}]}
+{"text": "मेरा घर शिव चौक के पास है ?", "spans": [{"start": 8, "end": 15, "label": "L"}]}
+{"text": "मेरा घर बस अड्डा के पास है...", "spans": [{"start": 8, "end": 16, "label": "L"}]}
+{"text": "मेरा घर बस अड्डा के पास है please", "spans": [{"start": 8, "end": 16, "label": "L"}]}
+{"text": "मेरा घर शिव चौक के पास है ok", "spans": [{"start": 8, "end": 15, "label": "L"}]}
+{"text": "घर 221 आज़ाद मोहल्ला पर कल भेज दो", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 20, "label": "H"}]}
+{"text": "घर 221 पुरानी बस्ती पर कल भेज दो", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 19, "label": "H"}]}
+{"text": "घर 221 पुरानी बस्ती पर कल भेज दो please", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 19, "label": "H"}]}
+{"text": "क्वार्टर 8 पुरानी बस्ती पर कल भेज दो", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 11, "end": 23, "label": "H"}]}
+{"text": "क्वार्टर 8 आज़ाद मोहल्ला पर कल भेज दो", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 11, "end": 24, "label": "H"}]}
+{"text": "घर 221 आज़ाद मोहल्ला पर कल भेज दो thanks", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 20, "label": "H"}]}
+{"text": "घर 221 पुरानी बस्ती पर कल भेज दो jaldi", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 19, "label": "H"}]}
+{"text": "घर 221 पुरानी बस्ती पर कल भेज दो...", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 19, "label": "H"}]}
+{"text": "घर 221 आज़ाद मोहल्ला पर कल भेज दो...", "spans": [{"start": 0, "end": 6, "label": "H"}, {"start": 7, "end": 20, "label": "H"}]}
+{"text": "क्वार्टर 8 पुरानी बस्ती पर कल भेज दो...", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 11, "end": 23, "label": "H"}]}
+{"text": "क्वार्टर 8 पुरानी बस्ती पर कल भेज दो ?", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 11, "end": 23, "label": "H"}]}
+{"text": "क्वार्टर 8 आज़ाद मोहल्ला पर कल भेज दो thanks", "spans": [{"start": 0, "end": 10, "label": "H"}, {"start": 11, "end": 24, "label": "H"}]}
+{"text": "बस अड्डा से आगे क्वार्टर 8", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 26, "label": "H"}]}
+{"text": "शिव चौक से आगे घर 221", "spans": [{"start": 0, "end": 7, "label": "L"}, {"start": 15, "end": 21, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221 please", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "शिव चौक से आगे क्वार्टर 8", "spans": [{"start": 0, "end": 7, "label": "L"}, {"start": 15, "end": 25, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221...", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "बस अड्डा से आगे क्वार्टर 8 ok", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 26, "label": "H"}]}
+{"text": "बस अड्डा से आगे क्वार्टर 8 thanks", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 26, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221 jaldi", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221 ?", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "बस अड्डा से आगे घर 221 thanks", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 22, "label": "H"}]}
+{"text": "बस अड्डा से आगे क्वार्टर 8 please", "spans": [{"start": 0, "end": 8, "label": "L"}, {"start": 16, "end": 26, "label": "H"}]}
+{"text": "लिख लीजिए क्वार्टर 8 पुरानी बस्ती 680 308", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 21, "end": 33, "label": "H"}, {"start": 34, "end": 41, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 638540 thanks", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 795 039", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, आज़ाद मोहल्ला, 304 874 ?", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 31, "label": "H"}, {"start": 33, "end": 40, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 पुरानी बस्ती 302 601", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 29, "label": "H"}, {"start": 30, "end": 37, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 पुरानी बस्ती 771309", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 29, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, आज़ाद मोहल्ला, 339774", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 708 888", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 436 370", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 268 068", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 456187", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 243843", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 386 890", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 847625", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 पुरानी बस्ती 520562 jaldi", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 29, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 120650", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8 आज़ाद मोहल्ला 847965 ok", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 21, "end": 34, "label": "H"}, {"start": 35, "end": 41, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 162 328", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, पुरानी बस्ती, 790035", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 30, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 429 492", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 306 602 ok", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 पुरानी बस्ती 563483", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 29, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 195412", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 380 062...", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 पुरानी बस्ती 587373", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 29, "label": "H"}, {"start": 30, "end": 36, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, पुरानी बस्ती, 132722", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 30, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 155868", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 847210", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, पुरानी बस्ती, 418 261", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 30, "label": "H"}, {"start": 32, "end": 39, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8 पुरानी बस्ती 416708", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 21, "end": 33, "label": "H"}, {"start": 34, "end": 40, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8 आज़ाद मोहल्ला 243901...", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 21, "end": 34, "label": "H"}, {"start": 35, "end": 41, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 341750", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, आज़ाद मोहल्ला, 243841 ok", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, आज़ाद मोहल्ला, 337 706", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 843 882", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8 आज़ाद मोहल्ला 503 760", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 21, "end": 34, "label": "H"}, {"start": 35, "end": 42, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, आज़ाद मोहल्ला, 782356", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "लिख लीजिए घर 221 आज़ाद मोहल्ला 456 562", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 17, "end": 30, "label": "H"}, {"start": 31, "end": 38, "label": "P"}]}
+{"text": "लिख लीजिए क्वार्टर 8, पुरानी बस्ती, 350004 ?", "spans": [{"start": 10, "end": 20, "label": "H"}, {"start": 22, "end": 34, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "लिख लीजिए घर 221, पुरानी बस्ती, 262321 jaldi", "spans": [{"start": 10, "end": 16, "label": "H"}, {"start": 18, "end": 30, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "என் வீடு அப்போலோ மருத்துவமனை பக்கத்தில் இருக்கு", "spans": [{"start": 9, "end": 28, "label": "L"}]}
+{"text": "என் வீடு தண்ணீர் தொட்டி பக்கத்தில் இருக்கு", "spans": [{"start": 9, "end": 23, "label": "L"}]}
+{"text": "என் வீடு அப்போலோ மருத்துவமனை பக்கத்தில் இருக்கு please", "spans": [{"start": 9, "end": 28, "label": "L"}]}
+{"text": "என் வீடு அப்போலோ மருத்துவமனை பக்கத்தில் இருக்கு thanks", "spans": [{"start": 9, "end": 28, "label": "L"}]}
+{"text": "என் வீடு தண்ணீர் தொட்டி பக்கத்தில் இருக்கு...", "spans": [{"start": 9, "end": 23, "label": "L"}]}
+{"text": "என் வீடு அப்போலோ மருத்துவமனை பக்கத்தில் இருக்கு ?", "spans": [{"start": 9, "end": 28, "label": "L"}]}
+{"text": "என் வீடு தண்ணீர் தொட்டி பக்கத்தில் இருக்கு ok", "spans": [{"start": 9, "end": 23, "label": "L"}]}
+{"text": "என் வீடு தண்ணீர் தொட்டி பக்கத்தில் இருக்கு jaldi", "spans": [{"start": 9, "end": 23, "label": "L"}]}
+{"text": "என் வீடு தண்ணீர் தொட்டி பக்கத்தில் இருக்கு ?", "spans": [{"start": 9, "end": 23, "label": "L"}]}
+{"text": "வீடு 221 பழைய தெரு நாளை அனுப்புங்க ?", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 18, "label": "H"}]}
+{"text": "எண் 5/2 பழைய தெரு நாளை அனுப்புங்க", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 17, "label": "H"}]}
+{"text": "வீடு 221 லட்சுமி காலனி நாளை அனுப்புங்க", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 22, "label": "H"}]}
+{"text": "வீடு 221 பழைய தெரு நாளை அனுப்புங்க", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 18, "label": "H"}]}
+{"text": "எண் 5/2 லட்சுமி காலனி நாளை அனுப்புங்க", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 21, "label": "H"}]}
+{"text": "வீடு 221 பழைய தெரு நாளை அனுப்புங்க ok", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 18, "label": "H"}]}
+{"text": "எண் 5/2 பழைய தெரு நாளை அனுப்புங்க ok", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 17, "label": "H"}]}
+{"text": "எண் 5/2 லட்சுமி காலனி நாளை அனுப்புங்க ?", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 21, "label": "H"}]}
+{"text": "வீடு 221 லட்சுமி காலனி நாளை அனுப்புங்க ?", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 22, "label": "H"}]}
+{"text": "எண் 5/2 பழைய தெரு நாளை அனுப்புங்க please", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 17, "label": "H"}]}
+{"text": "வீடு 221 லட்சுமி காலனி நாளை அனுப்புங்க ok", "spans": [{"start": 0, "end": 8, "label": "H"}, {"start": 9, "end": 22, "label": "H"}]}
+{"text": "எண் 5/2 பழைய தெரு நாளை அனுப்புங்க thanks", "spans": [{"start": 0, "end": 7, "label": "H"}, {"start": 8, "end": 17, "label": "H"}]}
+{"text": "அப்போலோ மருத்துவமனை தாண்டி வீடு 221", "spans": [{"start": 0, "end": 19, "label": "L"}, {"start": 27, "end": 35, "label": "H"}]}
+{"text": "அப்போலோ மருத்துவமனை தாண்டி எண் 5/2", "spans": [{"start": 0, "end": 19, "label": "L"}, {"start": 27, "end": 34, "label": "H"}]}
+{"text": "தண்ணீர் தொட்டி தாண்டி எண் 5/2", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 29, "label": "H"}]}
+{"text": "தண்ணீர் தொட்டி தாண்டி வீடு 221 please", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 30, "label": "H"}]}
+{"text": "தண்ணீர் தொட்டி தாண்டி வீடு 221", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 30, "label": "H"}]}
+{"text": "அப்போலோ மருத்துவமனை தாண்டி எண் 5/2 thanks", "spans": [{"start": 0, "end": 19, "label": "L"}, {"start": 27, "end": 34, "label": "H"}]}
+{"text": "தண்ணீர் தொட்டி தாண்டி எண் 5/2 ok", "spans": [{"start": 0, "end": 14, "label": "L"}, {"start": 22, "end": 29, "label": "H"}]}
+{"text": "அப்போலோ மருத்துவமனை தாண்டி எண் 5/2 please", "spans": [{"start": 0, "end": 19, "label": "L"}, {"start": 27, "end": 34, "label": "H"}]}
+{"text": "அப்போலோ மருத்துவமனை தாண்டி வீடு 221 ok", "spans": [{"start": 0, "end": 19, "label": "L"}, {"start": 27, "end": 35, "label": "H"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 496 160", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 41, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 பழைய தெரு 461 477", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 32, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 461 126", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 41, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, லட்சுமி காலனி, 447 798 ?", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 36, "label": "H"}, {"start": 38, "end": 45, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 லட்சுமி காலனி 799714", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 824 243", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 40, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 179494", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 541 707", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 618876", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 40, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 லட்சுமி காலனி 521631", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 36, "end": 42, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2 லட்சுமி காலனி 401732", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 21, "end": 34, "label": "H"}, {"start": 35, "end": 41, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 247740", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 342014", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 643 767", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, லட்சுமி காலனி, 212593 ?", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 36, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2 பழைய தெரு 553967", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 21, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, லட்சுமி காலனி, 382507", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 36, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 271605", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 607499", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 151653", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2 பழைய தெரு 143883 ok", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 21, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 266 764", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 41, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 463795", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2 பழைய தெரு 606115 jaldi", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 21, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 லட்சுமி காலனி 203 413 please", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 432742", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 479272 thanks", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 188 787", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 40, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 289322", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 40, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 பழைய தெரு 637149", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 575 137", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, லட்சுமி காலனி, 141054", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 36, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, லட்சுமி காலனி, 296806", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 36, "label": "H"}, {"start": 38, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 பழைய தெரு 339500", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 32, "end": 38, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 359 787", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 44, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2 பழைய தெரு 417302 ok", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 21, "end": 30, "label": "H"}, {"start": 31, "end": 37, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, பழைய தெரு, 331805", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 31, "label": "H"}, {"start": 33, "end": 39, "label": "P"}]}
+{"text": "எழுதிக்கோங்க எண் 5/2, லட்சுமி காலனி, 386483", "spans": [{"start": 13, "end": 20, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 37, "end": 43, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221 லட்சுமி காலனி 498 586", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 22, "end": 35, "label": "H"}, {"start": 36, "end": 43, "label": "P"}]}
+{"text": "எழுதிக்கோங்க வீடு 221, பழைய தெரு, 303717", "spans": [{"start": 13, "end": 21, "label": "H"}, {"start": 23, "end": 32, "label": "H"}, {"start": 34, "end": 40, "label": "P"}]}
+{"text": "17 தேதி வாங்க...", "spans": []}
+{"text": "27 தேதி வாங்க", "spans": []}
+{"text": "30 தேதி வாங்க", "spans": []}
+{"text": "5 தேதி வாங்க", "spans": []}
+{"text": "2 தேதி வாங்க", "spans": []}
+{"text": "1 தேதி வாங்க", "spans": []}
+{"text": "15 தேதி வாங்க", "spans": []}
+{"text": "5 தேதி வாங்க ?", "spans": []}
+{"text": "21 தேதி வாங்க", "spans": []}
+{"text": "30 தேதி வாங்க ok", "spans": []}
+{"text": "29 தேதி வாங்க", "spans": []}
+{"text": "17 தேதி வாங்க thanks", "spans": []}
+{"text": "3 தேதி வாங்க", "spans": []}
+{"text": "11 தேதி வாங்க", "spans": []}
+{"text": "28 தேதி வாங்க", "spans": []}
+{"text": "6 தேதி வாங்க ok", "spans": []}
+{"text": "bhai 10 baje tak ruko", "spans": []}
+{"text": "bhai 1 baje tak ruko", "spans": []}
+{"text": "bhai 7 baje tak ruko", "spans": []}
+{"text": "bhai 5 baje tak ruko", "spans": []}
+{"text": "bhai 10 baje tak ruko jaldi", "spans": []}
+{"text": "bhai 3 baje tak ruko", "spans": []}
+{"text": "bhai 9 baje tak ruko", "spans": []}
+{"text": "bhai 9 baje tak ruko thanks", "spans": []}
+{"text": "bhai 11 baje tak ruko", "spans": []}
+{"text": "bhai 4 baje tak ruko ?", "spans": []}
+{"text": "मैं मंदिर में था", "spans": []}
+{"text": "मैं मंदिर में था jaldi", "spans": []}
+{"text": "मैं मंदिर में था please", "spans": []}
+{"text": "मैं मंदिर में था ok", "spans": []}
+{"text": "649 online kar du?", "spans": []}
+{"text": "50 online kar du?", "spans": []}
+{"text": "50 online kar du? please", "spans": []}
+{"text": "1299 online kar du?", "spans": []}
+{"text": "399 online kar du?", "spans": []}
+{"text": "399 online kar du? thanks", "spans": []}
+{"text": "50 online kar du?...", "spans": []}
+{"text": "100 online kar du?", "spans": []}
+{"text": "100 online kar du?...", "spans": []}
+{"text": "50 online kar du? jaldi", "spans": []}
+{"text": "my number is 9795332353", "spans": []}
+{"text": "my number is 9090121935", "spans": []}
+{"text": "my number is 7266972872", "spans": []}
+{"text": "my number is 6205708192", "spans": []}
+{"text": "my number is 7877300569", "spans": []}
+{"text": "my number is 7875254057", "spans": []}
+{"text": "my number is 6433215184", "spans": []}
+{"text": "my number is 9572038600", "spans": []}
+{"text": "my number is 7933640156", "spans": []}
+{"text": "my number is 7432812235", "spans": []}
+{"text": "my number is 8407405305", "spans": []}
+{"text": "my number is 9487741308", "spans": []}
+{"text": "my number is 8393263625", "spans": []}
+{"text": "my number is 8094605713", "spans": []}
+{"text": "my number is 8913867683 ?", "spans": []}
+{"text": "my number is 8560881379", "spans": []}
+{"text": "my number is 7077228886", "spans": []}
+{"text": "my number is 7763831938", "spans": []}
+{"text": "my number is 8405109058", "spans": []}
+{"text": "my number is 8895182757 ?", "spans": []}
+{"text": "பள்ளி முடிந்து வாங்க", "spans": []}
+{"text": "பள்ளி முடிந்து வாங்க ?", "spans": []}
+{"text": "பள்ளி முடிந்து வாங்க thanks", "spans": []}
+{"text": "பள்ளி முடிந்து வாங்க...", "spans": []}
+{"text": "not 2 28 please", "spans": []}
+{"text": "not 18 2 please ?", "spans": []}
+{"text": "not 1 30 please", "spans": []}
+{"text": "not 16, 11 please", "spans": []}
+{"text": "not 16, 8 please thanks", "spans": []}
+{"text": "not 4, 4 please", "spans": []}
+{"text": "not 14, 14 please...", "spans": []}
+{"text": "not 24 12 please", "spans": []}
+{"text": "not 26, 11 please", "spans": []}
+{"text": "not 22, 25 please", "spans": []}
+{"text": "not 8 7 please", "spans": []}
+{"text": "not 31, 27 please please", "spans": []}
+{"text": "not 4, 31 please", "spans": []}
+{"text": "not 9, 10 please", "spans": []}
+{"text": "not 23 9 please ok", "spans": []}
+{"text": "not 23, 20 please", "spans": []}
+{"text": "not 22, 11 please", "spans": []}
+{"text": "not 1, 6 please please", "spans": []}
+{"text": "not 26 11 please", "spans": []}
+{"text": "not 3, 17 please", "spans": []}
+{"text": "adres galat hai bhai", "spans": []}
+{"text": "address galat hai bhai", "spans": []}
+{"text": "adres galat hai bhai ok", "spans": []}
+{"text": "address galat hai bhai ?", "spans": []}
+{"text": "address galat hai bhai ok", "spans": []}
+{"text": "my office closes at 4", "spans": []}
+{"text": "my office closes at 9", "spans": []}
+{"text": "my ofice closes at 8", "spans": []}
+{"text": "my office closes at 10", "spans": []}
+{"text": "my ofice closes at 6", "spans": []}
+{"text": "my ofice closes at 10", "spans": []}
+{"text": "my office closes at 2 ?", "spans": []}
+{"text": "my office closes at 2", "spans": []}
+{"text": "my office closes at 8", "spans": []}
+{"text": "my office closes at 7", "spans": []}
+{"text": "my ofice closes at 5 ok", "spans": []}
+{"text": "my office closes at 1", "spans": []}
+{"text": "my office closes at 5", "spans": []}
+{"text": "is the date confirmed? ok", "spans": []}
+{"text": "is the date confirmed?", "spans": []}
+{"text": "is the date confirmed? thanks", "spans": []}
+{"text": "masjid me tha jab aaye", "spans": []}
+{"text": "masjid me tha jab aye", "spans": []}
+{"text": "masjid me tha jab aaye ?", "spans": []}
+{"text": "4 baje ghar aata hu", "spans": []}
+{"text": "8 baje ghar aata hu", "spans": []}
+{"text": "7 baje ghar ata hu", "spans": []}
+{"text": "9 baje ghar aata hu please", "spans": []}
+{"text": "6 baje ghar aata hu ?", "spans": []}
+{"text": "10 baje ghar aata hu", "spans": []}
+{"text": "5 baje ghar aata hu ok", "spans": []}
+{"text": "3 baje ghar aata hu...", "spans": []}
+{"text": "8 baje ghar ata hu", "spans": []}
+{"text": "3 baje ghar aata hu", "spans": []}
+{"text": "1 baje ghar ata hu", "spans": []}
+{"text": "6 baje ghar ata hu", "spans": []}
+{"text": "5 baje ghar aata hu...", "spans": []}
+{"text": "after 9 pm only", "spans": []}
+{"text": "after 1 pm only", "spans": []}
+{"text": "after 7 pm only", "spans": []}
+{"text": "after 5 pm only please", "spans": []}
+{"text": "after 5 pm only", "spans": []}
+{"text": "after 8 pm only", "spans": []}
+{"text": "after 4 pm only", "spans": []}
+{"text": "after 10 pm only", "spans": []}
+{"text": "after 11 pm only", "spans": []}
+{"text": "after 3 pm only", "spans": []}
+{"text": "after 2 pm only", "spans": []}
+{"text": "leave it with the guard ok", "spans": []}
+{"text": "leave it with the guard...", "spans": []}
+{"text": "leave it with the guard", "spans": []}
+{"text": "leave it with the guard ?", "spans": []}
+{"text": "leave it with the guard jaldi", "spans": []}
+{"text": "leave it with the guard please", "spans": []}
+{"text": "I am at the hospital, come tomorow", "spans": []}
+{"text": "I am at the hospital, come tomorrow", "spans": []}
+{"text": "I am at the hospital, come tomorrow...", "spans": []}
+{"text": "I am at the hospital, come tomorrow please", "spans": []}
+{"text": "I am at the hospital come tomorrow", "spans": []}
+{"text": "I am at the hospital come tomorrow thanks", "spans": []}
+{"text": "I am at the hospital come tomorow", "spans": []}
+{"text": "I am at the hospital, come tomorrow ok", "spans": []}
+{"text": "kids come from school at 2", "spans": []}
+{"text": "kids come from school at 7...", "spans": []}
+{"text": "kids come from schol at 5", "spans": []}
+{"text": "kids come from school at 5", "spans": []}
+{"text": "kids come from school at 11", "spans": []}
+{"text": "kids come from schol at 6", "spans": []}
+{"text": "kids come from schol at 2", "spans": []}
+{"text": "kids come from school at 3", "spans": []}
+{"text": "kids come from school at 6 thanks", "spans": []}
+{"text": "kids come from school at 8", "spans": []}
+{"text": "kids come from school at 7", "spans": []}
+{"text": "kids come from school at 6 ok", "spans": []}
+{"text": "kids come from school at 2 thanks", "spans": []}
+{"text": "school ke baad aana please", "spans": []}
+{"text": "school ke baad aana", "spans": []}
+{"text": "school ke baad aana ?", "spans": []}
+{"text": "school ke baad aana jaldi", "spans": []}
+{"text": "school ke baad aana thanks", "spans": []}
+{"text": "schol ke bad ana", "spans": []}
+{"text": "school ke baad aana ok", "spans": []}
+{"text": "schol ke bad ana please", "spans": []}
+{"text": "parso 10 baje ke bad", "spans": []}
+{"text": "parso 1 baje ke baad", "spans": []}
+{"text": "parso 8 baje ke bad", "spans": []}
+{"text": "parso 8 baje ke bad ?", "spans": []}
+{"text": "parso 6 baje ke bad", "spans": []}
+{"text": "parso 3 baje ke baad", "spans": []}
+{"text": "parso 8 baje ke baad please", "spans": []}
+{"text": "parso 10 baje ke baad", "spans": []}
+{"text": "parso 9 baje ke baad", "spans": []}
+{"text": "parso 6 baje ke baad", "spans": []}
+{"text": "parso 5 baje ke baad", "spans": []}
+{"text": "parso 9 baje ke bad", "spans": []}
+{"text": "parso 1 baje ke bad", "spans": []}
+{"text": "parso 11 baje ke baad", "spans": []}
+{"text": "parso 2 baje ke baad", "spans": []}
+{"text": "office se 8 baje nikalta hu", "spans": []}
+{"text": "ofice se 8 baje nikalta hu", "spans": []}
+{"text": "office se 4 baje nikalta hu", "spans": []}
+{"text": "office se 2 baje nikalta hu", "spans": []}
+{"text": "ofice se 1 baje nikalta hu thanks", "spans": []}
+{"text": "office se 11 baje nikalta hu", "spans": []}
+{"text": "ofice se 1 baje nikalta hu", "spans": []}
+{"text": "office se 7 baje nikalta hu", "spans": []}
+{"text": "office se 9 baje nikalta hu please", "spans": []}
+{"text": "office se 10 baje nikalta hu", "spans": []}
+{"text": "office se 1 baje nikalta hu", "spans": []}
+{"text": "office se 3 baje nikalta hu", "spans": []}
+{"text": "office se 11 baje nikalta hu ok", "spans": []}
+{"text": "office se 5 baje nikalta hu", "spans": []}
+{"text": "ofice se 11 baje nikalta hu", "spans": []}
+{"text": "station pe hu abhi", "spans": []}
+{"text": "station pe hu abhi ok", "spans": []}
+{"text": "station pe hu abhi ?", "spans": []}
+{"text": "station pe hu abhi jaldi", "spans": []}
+{"text": "station pe hu abhi please", "spans": []}
+{"text": "station pe hu abhi thanks", "spans": []}
+{"text": "I want to change the address...", "spans": []}
+{"text": "I want to change the address", "spans": []}
+{"text": "I want to change the address jaldi", "spans": []}
+{"text": "I want to change the adres", "spans": []}
+{"text": "I want to change the adres...", "spans": []}
+{"text": "give me 649 off jaldi", "spans": []}
+{"text": "give me 50 off jaldi", "spans": []}
+{"text": "give me 649 off", "spans": []}
+{"text": "give me 499 off", "spans": []}
+{"text": "give me 50 of", "spans": []}
+{"text": "give me 399 off", "spans": []}
+{"text": "give me 399 of", "spans": []}
+{"text": "give me 100 of", "spans": []}
+{"text": "give me 50 off", "spans": []}
+{"text": "give me 1299 off", "spans": []}
+{"text": "give me 649 off thanks", "spans": []}
+{"text": "kitna paisa dena hai, 1299?", "spans": []}
+{"text": "kitna paisa dena hai, 1299? thanks", "spans": []}
+{"text": "kitna paisa dena hai, 499?", "spans": []}
+{"text": "kitna paisa dena hai, 50? ?", "spans": []}
+{"text": "kitna paisa dena hai, 50?", "spans": []}
+{"text": "kitna paisa dena hai, 50? jaldi", "spans": []}
+{"text": "kitna paisa dena hai, 100?", "spans": []}
+{"text": "kitna paisa dena hai, 649?", "spans": []}
+{"text": "kitna paisa dena hai, 399?", "spans": []}
+{"text": "kitna paisa dena hai 100?", "spans": []}
+{"text": "kitna paisa dena hai 399?", "spans": []}
+{"text": "order 6324331 kab aayega ok", "spans": []}
+{"text": "order 7129679 kab aayega", "spans": []}
+{"text": "order 1238696 kab aayega", "spans": []}
+{"text": "order 2685411 kab aayega", "spans": []}
+{"text": "order 3121493 kab aayega", "spans": []}
+{"text": "order 1470915 kab aayega...", "spans": []}
+{"text": "order 3638142 kab aayega", "spans": []}
+{"text": "order 7129699 kab aayega", "spans": []}
+{"text": "order 3107093 kab aayega", "spans": []}
+{"text": "order 4187736 kab ayega", "spans": []}
+{"text": "order 6833173 kab ayega", "spans": []}
+{"text": "order 5946703 kab ayega", "spans": []}
+{"text": "order 837454 kab ayega", "spans": []}
+{"text": "order 4491040 kab aayega", "spans": []}
+{"text": "order 9562446 kab ayega", "spans": []}
+{"text": "order 1258788 kab aayega", "spans": []}
+{"text": "order 4723576 kab aayega", "spans": []}
+{"text": "order 369830 kab aayega", "spans": []}
+{"text": "order 8184989 kab aayega", "spans": []}
+{"text": "order 363367 kab aayega", "spans": []}

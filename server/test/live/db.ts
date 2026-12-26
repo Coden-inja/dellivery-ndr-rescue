@@ -88,6 +88,18 @@ test('STOP covers the phone for our own chats, but only one chat for a grader', 
   assert.equal((await db.getChat(ours.id))?.outcome, null)
 })
 
+test('finds chats where we wait for the customer', async () => {
+  const { id } = await db.openChat({ ...ndr, ndr_id: 'N7', awb: 'A7' }, null, 'en')
+  const find = async () => (await db.getSilentChats(new Date(Date.now() + 60_000))).find(chat => chat.id === id)
+  await db.addMessage(id, 'agent', 'Hello')
+  assert.equal((await find())?.unanswered, 1)
+  await db.addMessage(id, 'customer', 'hi')
+  assert.equal(await find(), undefined)
+  await db.addMessage(id, 'agent', 'Which day?')
+  assert.equal((await find())?.unanswered, 1)
+  assert.equal((await db.getSilentChats(new Date(Date.now() - 60_000))).length, 0)
+})
+
 test('remembers the newest model only', async () => {
   assert.equal(await db.getModel('gemini'), undefined)
   await db.saveModel('gemini', 'gemini-3.5-flash-lite')

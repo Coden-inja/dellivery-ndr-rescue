@@ -5,6 +5,7 @@ import { guessLanguage, isPlainYes } from '../src/agent/language.ts'
 import type { ToolCall } from '../src/agent/plan.ts'
 import { createTmsClient } from '../src/tms/client.ts'
 import { startFakeTms } from './fake-tms.ts'
+import { remindSilentCustomers } from '../src/reminders.ts'
 import { finishWrites } from '../src/unfinished.ts'
 import { createFakeGemini, createTestClock } from './helpers.ts'
 import { createMemoryDb } from './memory-db.ts'
@@ -112,6 +113,27 @@ test('fixes an address without showing it to the LLM', async () => {
   const { line1, landmark, pincode } = tms.getParcel(chat.awb).address
   assert.deepEqual({ line1, landmark, pincode }, { line1: 'Plot 9, Lane 4, Shivaji Colony', landmark: 'SBI ATM', pincode: '600020' })
   assert.doesNotMatch(JSON.stringify(gemini.questions), /Shivaji|SBI|60002/)
+})
+
+test('a silent customer gets one reminder, then the desk takes it', async () => {
+  const chat = await openChat()
+  const remind = () => remindSilentCustomers({ db, clock })
+  await remind()
+  assert.equal(db.messages.length, 1) // too early
+
+  await clock.sleep(4.5 * 3_600_000) // Monday, 4 PM
+  await remind()
+  await remind()
+  assert.match(db.messages.at(-1)!.text, /still waiting for you\. Which day/)
+  assert.equal(db.messages.length, 2)
+
+  await clock.sleep(6 * 3_600_000) // 10 PM, everyone is asleep
+  await remind()
+  assert.equal(db.chats.get(chat.id)!.needsDesk, false)
+  await clock.sleep(12 * 3_600_000)
+  await remind()
+  assert.equal(db.chats.get(chat.id)!.needsDesk, true)
+  assert.equal(db.messages.length, 2)
 })
 
 test('cancels only after a yes', async () => {

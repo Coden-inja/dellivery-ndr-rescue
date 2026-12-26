@@ -1,0 +1,2 @@
+{"stage":"word lists","test":"new_sentences.jsonl","house":0.01,"landmark":0.1,"pincode":0.99,"noticed":"488/601","false alarms":"20/250"}
+{"stage":"word lists","test":"by_hand.jsonl","house":0.3,"landmark":0.29,"pincode":1,"noticed":"27/35","false alarms":"2/31"}

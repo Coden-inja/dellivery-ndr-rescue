@@ -23,6 +23,10 @@ export function writeQuestion(question: OpenQuestion, language: Language) {
   return fillIn(joinSentences(pickQuestion(question), language), collectFacts(question, language))
 }
 
+export function writeReminder(brand: string, question: OpenQuestion, language: Language) {
+  return `${fillIn(SENTENCES.reminder[language], { BRAND: brand })} ${writeQuestion(question, language)}`
+}
+
 export function writeNoMoneyOff(question: OpenQuestion, language: Language) {
   return `${SENTENCES.noMoneyOff[language]} ${writeQuestion(question, language)}`
 }
