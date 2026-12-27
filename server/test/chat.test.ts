@@ -123,6 +123,29 @@ test('the TMS saves the booking but loses the answer: still one booking', async 
   assert.equal(tms.countBookings(chat.awb), 1)
 })
 
+test('a second yes to the same visit, while the first has no answer, is still one booking', async () => {
+  const chat = await openChat()
+  await chat.say('kal subah aa jao')
+  tms.trouble.push(...Array(6).fill('lose-answer'))
+  assert.match((await chat.say('haan'))!, /noted/)
+  await chat.say('kal subah aa jao')
+  assert.match((await chat.say('haan'))!, /is booked|book hai/)
+  await chat.finish()
+  assert.equal(tms.countBookings(chat.awb), 1)
+})
+
+test('morning, evening, morning is three bookings, also when no answer comes', async () => {
+  const chat = await openChat()
+  for (const slot of ['morning', 'evening', 'morning']) {
+    toolsFor[`come in the ${slot}`] = visit({ date: '2026-12-29', slot })
+    await chat.say(`come in the ${slot}`)
+    tms.trouble.push(...Array(6).fill('lose-answer'))
+    await chat.say('haan')
+  }
+  assert.equal(tms.countBookings(chat.awb), 3)
+  assert.equal(tms.getParcel(chat.awb).next_attempt.slot, 'morning')
+})
+
 test('never says booked while the TMS is down', async () => {
   const chat = await openChat()
   await chat.say('kal subah aa jao')

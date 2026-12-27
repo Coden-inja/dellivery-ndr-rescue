@@ -86,7 +86,11 @@ export function createDeskDb(pool: pg.Pool) {
   }
 
   async function setHandler(chatId: string, handledBy: 'agent' | 'desk') {
-    await pool.query('update chats set handled_by = $2, needs_desk = false where id = $1', [chatId, handledBy])
+    // The next "haan" may answer the desk's question, so an old plan has to be shown again first.
+    await pool.query(
+      `update chats set handled_by = $2, needs_desk = false, draft = draft || '{"isShown": false}' where id = $1`,
+      [chatId, handledBy],
+    )
   }
 
   return { listParcels, getParcel, getMessages, getWrites, getNumbers, setHandler }

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import pg from 'pg'
 import type { Language } from './agent/language.ts'
 import type { Chat, Draft } from './agent/plan.ts'
-import type { Address, Ndr } from './tms/types.ts'
+import type { Address, Ndr, Write } from './tms/types.ts'
 import type { SavedWrite } from './tms/writes.ts'
 
 type Sender = 'customer' | 'agent' | 'desk'
@@ -192,6 +192,17 @@ export function createDb(pool: pg.Pool) {
     }))
   }
 
+  // The key of this same change, when the TMS hasn't answered yet and nothing newer replaced it.
+  async function findWaitingKey(chatId: string, { action, body }: Write): Promise<string | undefined> {
+    const { rows } = await pool.query(
+      `select key, state = 'pending' and action = $2 and body = $3 as "isSameAndWaiting"
+       from writes where chat_id = $1 and action in ($2, 'rto', 'opt-out')
+       order by created_at desc limit 1`,
+      [chatId, action, body],
+    )
+    return rows[0]?.isSameAndWaiting ? rows[0].key : undefined
+  }
+
   async function isStopped(phone: string) {
     const { rowCount } = await pool.query('select 1 from stopped_phones where phone = $1', [phone])
     return rowCount === 1
@@ -231,7 +242,7 @@ export function createDb(pool: pg.Pool) {
   }
 
   return {
-    openChat, getChat, getRecentMessages, addMessage, saveTurn, setWriteState, getPendingWrites, getSilentChats, markForDesk,
+    openChat, getChat, getRecentMessages, addMessage, saveTurn, setWriteState, getPendingWrites, findWaitingKey, getSilentChats, markForDesk,
     isStopped, stopChat, allowChat, getModel, saveModel, saveNewNdrs, isBacklogLoaded, markBacklogLoaded,
   }
 }

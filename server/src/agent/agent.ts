@@ -17,7 +17,7 @@ import { isStop } from './stop.ts'
 import { talk } from './talk.ts'
 
 type AgentParts = {
-  db: Pick<Db, 'openChat' | 'getChat' | 'getRecentMessages' | 'addMessage' | 'saveTurn' | 'stopChat' | 'allowChat' | 'isStopped' | 'setWriteState' | 'markForDesk'>
+  db: Pick<Db, 'openChat' | 'getChat' | 'getRecentMessages' | 'addMessage' | 'saveTurn' | 'stopChat' | 'allowChat' | 'isStopped' | 'setWriteState' | 'findWaitingKey' | 'markForDesk'>
   ask: AskLlm
   findAddress: FindAddress
   getTms: (tmsKey: string | null) => TmsClient
@@ -186,6 +186,12 @@ export function createAgent({ db, ask, findAddress, getTms, clock }: AgentParts)
 
   // The plan and its write are saved together before the TMS hears of it, so a crash loses neither.
   async function carryOut(chat: StoredChat, write: Write, next: Draft | null) {
+    // "Haan" again while the TMS is still silent: the old key, or it could book the same visit twice.
+    const waitingKey = await db.findWaitingKey(chat.id, write)
+    if (waitingKey) {
+      await saveDraft(chat, next)
+      return sendFix(chat, { key: waitingKey, awb: chat.awb, write })
+    }
     const saved = prepareWrite(chat.awb, write)
     await saveDraft(chat, next, saved)
     return sendFix(chat, saved)

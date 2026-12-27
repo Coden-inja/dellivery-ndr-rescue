@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import type { Message, StoredChat } from '../src/db.ts'
-import type { Ndr } from '../src/tms/types.ts'
+import type { Ndr, Write } from '../src/tms/types.ts'
 import type { SavedWrite } from '../src/tms/writes.ts'
 
 // The same functions as db.ts for the agent, kept in memory.
@@ -77,6 +78,11 @@ export function createMemoryDb(now: () => number) {
         .filter(({ unanswered }) => unanswered > 0),
     markForDesk: async (chatId: string) => {
       chats.get(chatId)!.needsDesk = true
+    },
+    findWaitingKey: async (chatId: string, { action, body }: Write) => {
+      const newest = writes.findLast(row => row.chatId === chatId && [action, 'rto', 'opt-out'].includes(row.saved.write.action))
+      const isSame = newest?.saved.write.action === action && isDeepStrictEqual(newest.saved.write.body, body)
+      return isSame && newest.state === 'pending' ? newest.saved.key : undefined
     },
     getPendingWrites: async () =>
       writes

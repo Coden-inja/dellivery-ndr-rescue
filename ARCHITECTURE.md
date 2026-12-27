@@ -36,6 +36,7 @@ The TMS sometimes saves a booking and loses the answer. Then nobody can know if 
 - Each change gets a random key and is saved in `writes` before it is sent.
 - A retry sends the same key, and the TMS does it once.
 - After six tries the agent tells the customer it's noted, and flags the chat for the desk. A job tries again every minute, also after a restart, with the same key.
+- If the customer says yes to the same visit again before the TMS answered, the old key is used again.
 - That job only sends the newest plan of a chat, and only if its day hasn't passed.
 
 The key is random because a key made from the date and slot breaks for someone who goes morning, evening, morning. The parcel's AWB is in the key because the TMS remembers keys per account and not per parcel. The client also checks that the answer is about the right parcel.
@@ -81,6 +82,7 @@ The timeline in the console is the TMS's own timeline, plus the chat and the cha
 
 ## Known gaps
 
+- Nothing goes to the customer's phone yet. The first message waits on the chat page, and the desk has to open or share the link. A real rollout would send the link by SMS or WhatsApp, and the TMS already gives us the number.
 - An address without a number or a word like "nagar" or "ke paas", written when nobody asked for one, can reach the AI. My model used to hide "tmrw mrng" as a place, so outside address questions it now needs that second sign.
 - "kya hua?" can still get an English answer. The code only checks the letters, the AI picks the language.
 - If the AI asks "which day?" again without naming the days, the buttons can still show times.

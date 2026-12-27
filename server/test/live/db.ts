@@ -73,6 +73,27 @@ test('forgets an unsent morning once the customer moved to evening', async () =>
   assert.ok(!(await db.getPendingWrites()).some(row => row.saved.key === morning.key))
 })
 
+test('finds the key of the same change only while it waits and is the newest', async () => {
+  const { id } = await db.openChat({ ...ndr, ndr_id: 'N8', awb: 'A8' }, null, 'en')
+  const morning = prepareWrite('A8', visit)
+  const evening = prepareWrite('A8', { action: 'reattempt', body: { date: '2026-12-28', slot: 'evening' } })
+  await db.saveTurn(id, booked, morning)
+  assert.equal(await db.findWaitingKey(id, visit), morning.key)
+  await db.saveTurn(id, booked, evening)
+  assert.equal(await db.findWaitingKey(id, visit), undefined)
+  await db.setWriteState(evening, 'done')
+  assert.equal(await db.findWaitingKey(id, evening.write), undefined)
+})
+
+test('a plan from before the desk took over has to be shown again', async () => {
+  const { id } = await db.openChat({ ...ndr, ndr_id: 'N9', awb: 'A9' }, null, 'en')
+  await deskDb.setHandler(id, 'desk')
+  assert.equal((await db.getChat(id))?.draft, null)
+  await db.saveTurn(id, { ...booked, draft: { fix: 'visit', ...visit.body, isShown: true } })
+  await deskDb.setHandler(id, 'agent')
+  assert.deepEqual((await db.getChat(id))?.draft, { fix: 'visit', ...visit.body, isShown: false })
+})
+
 test('STOP covers the phone for our own chats, but only one chat for a tester', async () => {
   const optOut = () => prepareWrite('A1', { action: 'opt-out', body: {} })
   const theirs = (await db.getChat((await db.openChat(ndr, 'tester key', 'en')).id))!
